@@ -224,5 +224,23 @@ export function createSessionsRepository(db: DatabasePool) {
         ]
       );
     },
+
+    async deleteById(sessionId: string): Promise<boolean> {
+      const res = await db.query(`DELETE FROM exam_sessions WHERE id = $1`, [sessionId]);
+      return (res.rowCount ?? 0) > 0;
+    },
+
+    async deleteAllByUserId(userId: number): Promise<number> {
+      const res = await db.query(`DELETE FROM exam_sessions WHERE user_id = $1`, [userId]);
+      return res.rowCount ?? 0;
+    },
+
+    async deleteAllByGuestTokenHash(guestTokenHash: string): Promise<number> {
+      const res = await db.query(
+        `DELETE FROM exam_sessions WHERE user_id IS NULL AND guest_token_hash = $1`,
+        [guestTokenHash]
+      );
+      return res.rowCount ?? 0;
+    },
   };
 }

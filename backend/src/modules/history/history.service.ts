@@ -11,6 +11,14 @@ export function createHistoryService(deps: {
       const rows = await deps.sessionsService.listOwnedSessions(owner);
       return Promise.all(rows.map((row) => deps.resultsService.formatSessionSummary(row)));
     },
+
+    async deleteSession(owner: SessionOwner, sessionId: string) {
+      await deps.sessionsService.deleteOwnedSession(owner, sessionId);
+    },
+
+    async clearUserSessions(owner: SessionOwner) {
+      return deps.sessionsService.deleteAllOwnedSessions(owner);
+    },
   };
 }
 

@@ -6,6 +6,7 @@ interface ExamHeaderProps {
   sessionTitle: string;
   sessionMode: 'SIMULATION' | 'PRACTICE';
   remainingSeconds: number | null;
+  subjectLabel?: string;
   questionNumber: number;
   totalQuestions: number;
   isOffline: boolean;
@@ -18,6 +19,7 @@ export function ExamHeader({
   sessionTitle,
   sessionMode,
   remainingSeconds,
+  subjectLabel,
   questionNumber,
   totalQuestions,
   isOffline,
@@ -192,7 +194,7 @@ export function ExamHeader({
           >
             <LayoutGrid className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
             <span className="font-mono tabular-nums">
-              Soal {questionNumber}/{totalQuestions}
+              {subjectLabel ? `${subjectLabel} ${questionNumber}/${totalQuestions}` : `Soal ${questionNumber}/${totalQuestions}`}
             </span>
           </button>
         </div>

@@ -1,9 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { ArrowRight, CheckCircle2, Clock } from 'lucide-react';
+import { buttonClasses } from '../../../shared/components/Button';
 import { ErrorAlert } from '../../../shared/components/ErrorAlert';
 import { PreExamModal, type PreExamTarget } from '../../../shared/components/PreExamModal';
 import { CardSkeleton, SkeletonBlock } from '../../../shared/components/Skeleton';
+import { UserAvatar } from '../../../shared/components/UserAvatar';
 import { ApiClientError } from '../../../shared/services/httpClient';
 import type { SubjectCode } from '../../../shared/types/domain';
 import { computePracticeProgress } from '../../../shared/utils/practiceProgress';
@@ -180,16 +182,26 @@ export function DashboardPage() {
         {authMode === 'USER' && user ? (
           <Link
             to="/profil"
-            className="text-[14px] leading-[20px] font-semibold text-on-surface-variant hover:text-primary transition-colors duration-100 ease-out truncate max-w-[180px]"
+            aria-label={`Buka profil ${user.name}`}
+            title={user.name}
+            className="md:hidden inline-flex items-center gap-2 rounded-full py-1 pl-1 pr-3 border border-outline bg-surface hover:border-primary/60 hover:bg-canvas transition-colors duration-100 ease-out"
           >
-            {user.name}
+            <UserAvatar name={user.name} size="sm" />
+            <span className="text-[14px] leading-[20px] font-semibold text-on-surface truncate max-w-[120px]">
+              {user.name}
+            </span>
           </Link>
         ) : (
           <Link
             to="/masuk"
-            className="text-[14px] leading-[20px] font-semibold text-on-surface-variant hover:text-primary transition-colors duration-100 ease-out"
+            aria-label="Masuk ke akun"
+            title="Masuk"
+            className="md:hidden inline-flex items-center gap-2 rounded-full py-1 pl-1 pr-3 border border-outline bg-surface hover:border-primary/60 hover:bg-canvas transition-colors duration-100 ease-out"
           >
-            Masuk
+            <UserAvatar size="sm" />
+            <span className="text-[14px] leading-[20px] font-semibold text-on-surface">
+              Masuk
+            </span>
           </Link>
         )}
       </header>
@@ -202,19 +214,19 @@ export function DashboardPage() {
         />
       )}
 
-      {/* Conditional Resume Strip */}
+      {/* Conditional Resume Strip (subtle left-accent bar so Simulation Desk remains dominant) */}
       {activeSession && (
         <section
           aria-label="Lanjutkan sesi"
-          className="rounded-lg border border-warning/40 bg-warning-tint px-4 sm:px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4"
+          className="rounded-lg border border-outline border-l-4 border-l-warning bg-surface px-4 sm:px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4"
         >
           <div className="flex flex-col gap-1 min-w-0">
             <div className="flex flex-wrap items-center gap-x-2.5 gap-y-0.5">
-              <span className="inline-flex items-center gap-1.5 text-[12px] leading-[16px] font-semibold text-on-warning-tint shrink-0">
+              <span className="inline-flex items-center gap-1.5 text-[12px] leading-[16px] font-semibold text-warning shrink-0">
                 <Clock className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                 Sesi berlangsung
               </span>
-              <span className="font-mono text-[12px] leading-[16px] font-semibold text-on-surface tabular-nums shrink-0">
+              <span className="font-mono text-[12px] leading-[16px] font-semibold text-on-surface-variant tabular-nums shrink-0">
                 {activeSession.answeredCount}/{activeSession.totalQuestions} dijawab
               </span>
             </div>
@@ -225,7 +237,11 @@ export function DashboardPage() {
 
           <Link
             to={`/ujian/${activeSession.id}`}
-            className="w-full sm:w-auto inline-flex items-center justify-center min-h-[42px] rounded-lg bg-primary text-on-primary px-4 py-2 text-[14px] leading-[20px] font-semibold hover:bg-primary-hover transition-colors duration-100 ease-out shrink-0 whitespace-nowrap"
+            className={buttonClasses({
+              variant: 'secondary',
+              size: 'md',
+              className: 'w-full sm:w-auto border-primary/40 text-primary hover:bg-primary-tint shrink-0',
+            })}
           >
             Lanjutkan
           </Link>
@@ -307,12 +323,6 @@ export function DashboardPage() {
                 Pilih subtes untuk latihan per topik tanpa timer dengan jumlah soal fleksibel.
               </p>
             </div>
-            <Link
-              to="/latihan"
-              className="text-[13px] leading-[18px] font-semibold text-practice hover:underline whitespace-nowrap shrink-0"
-            >
-              Semua topik latihan
-            </Link>
           </div>
 
           <div className="rounded-lg border border-outline bg-surface divide-y divide-outline sm:divide-y-0 sm:divide-x sm:grid sm:grid-cols-3">

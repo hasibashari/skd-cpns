@@ -1,7 +1,5 @@
 import type { OptionKey, SessionSummary, SubjectCode } from '../../../shared/types/domain';
 
-export type ReviewFilter = 'ALL' | 'WRONG' | 'CORRECT' | 'EMPTY' | 'TKP_LOW';
-
 export interface ReviewOption {
   id: number;
   optionKey: OptionKey;

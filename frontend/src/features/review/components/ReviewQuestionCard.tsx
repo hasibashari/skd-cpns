@@ -52,7 +52,7 @@ export function ReviewQuestionCard({ item }: { item: ReviewItem }) {
   return (
     <article
       id={`review-soal-${item.number}`}
-      className="scroll-mt-8 rounded-lg border border-outline bg-surface p-4 sm:p-6 flex flex-col gap-3.5 sm:gap-4"
+      className="scroll-mt-8 rounded-lg border border-outline bg-surface p-4 sm:p-6 flex flex-col gap-3.5 sm:gap-4 [content-visibility:auto] [contain-intrinsic-size:auto_320px]"
     >
       {/* Top Row: Structured Question Header + Unboxed Icon+Text Status */}
       <div className="flex items-center justify-between gap-2 pb-3 border-b border-outline">

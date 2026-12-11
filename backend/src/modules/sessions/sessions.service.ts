@@ -89,6 +89,21 @@ export function createSessionsService(
       return [];
     },
 
+    async deleteOwnedSession(owner: SessionOwner, sessionId: string): Promise<void> {
+      await verifyOwnership(owner, sessionId);
+      await repo.deleteById(sessionId);
+    },
+
+    async deleteAllOwnedSessions(owner: SessionOwner): Promise<number> {
+      if (owner.userId !== null) {
+        return repo.deleteAllByUserId(owner.userId);
+      }
+      if (owner.guestTokenHash) {
+        return repo.deleteAllByGuestTokenHash(owner.guestTokenHash);
+      }
+      return 0;
+    },
+
     async startSession(
       owner: SessionOwner,
       input: {

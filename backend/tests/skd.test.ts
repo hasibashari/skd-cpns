@@ -493,4 +493,54 @@ describe('SKD CPNS 2026 Modular Backend Unit & Integration Suite', () => {
     const traversal = await client.request('/images/questions/..%2F..%2Fpackage.json');
     assert.ok(traversal.status === 400 || traversal.status === 404);
   });
+
+  it('supports deleting single history item and clearing all history with ownership isolation', async () => {
+    const clientA = new CookieClient(baseUrl);
+    const clientB = new CookieClient(baseUrl);
+
+    const s1 = await clientA.request('/api/sessions/start', {
+      method: 'POST',
+      body: JSON.stringify({ subject: 'TWK', limit: 2 }),
+    });
+    const s2 = await clientA.request('/api/sessions/start', {
+      method: 'POST',
+      body: JSON.stringify({ subject: 'TIU', limit: 2 }),
+    });
+    const sOther = await clientB.request('/api/sessions/start', {
+      method: 'POST',
+      body: JSON.stringify({ subject: 'TKP', limit: 2 }),
+    });
+    assert.equal(s1.status, 201);
+    assert.equal(s2.status, 201);
+    assert.equal(sOther.status, 201);
+
+    // Client B cannot delete Client A's session
+    const forbiddenDel = await clientB.request(`/api/sessions/${s1.body.session.id}`, {
+      method: 'DELETE',
+    });
+    assert.equal(forbiddenDel.status, 404);
+
+    // Client A deletes one session
+    const delOne = await clientA.request(`/api/sessions/${s1.body.session.id}`, {
+      method: 'DELETE',
+    });
+    assert.equal(delOne.status, 200);
+    assert.equal(delOne.body.deleted, true);
+
+    const listAfterOne = await clientA.request('/api/sessions');
+    assert.equal(listAfterOne.body.sessions.length, 1);
+    assert.equal(listAfterOne.body.sessions[0].id, s2.body.session.id);
+
+    // Client A clears all remaining sessions
+    const delAll = await clientA.request('/api/sessions', { method: 'DELETE' });
+    assert.equal(delAll.status, 200);
+    assert.equal(delAll.body.deletedCount, 1);
+
+    const listAfterClear = await clientA.request('/api/sessions');
+    assert.equal(listAfterClear.body.sessions.length, 0);
+
+    // Client B's session remains untouched
+    const listB = await clientB.request('/api/sessions');
+    assert.equal(listB.body.sessions.length, 1);
+  });
 });

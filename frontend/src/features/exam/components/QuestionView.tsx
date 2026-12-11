@@ -6,6 +6,8 @@ import type { ActiveQuestion } from '../types/exam.types';
 
 interface QuestionViewProps {
   question: ActiveQuestion;
+  displayNumber?: number;
+  displayTotal?: number;
   totalQuestions: number;
   currentIndex: number;
   draftOptionId: number | null;
@@ -23,6 +25,8 @@ interface QuestionViewProps {
 
 export function QuestionView({
   question,
+  displayNumber,
+  displayTotal,
   totalQuestions,
   currentIndex,
   draftOptionId,
@@ -50,9 +54,12 @@ export function QuestionView({
       ? 'text-[16.5px] leading-[26px]'
       : 'text-[15px] leading-[22px]';
 
+  const shownNumber = displayNumber ?? question.number;
+  const shownTotal = displayTotal ?? totalQuestions;
+
   return (
     <section
-      aria-label={`Soal nomor ${question.number}`}
+      aria-label={`${question.subject} soal nomor ${shownNumber}`}
       className="lg:col-span-8 flex justify-center"
     >
       <article className="w-full max-w-[720px] rounded-lg border border-outline bg-surface p-4 sm:p-8 flex flex-col gap-5 sm:gap-6">
@@ -60,7 +67,7 @@ export function QuestionView({
         <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 pb-3 sm:pb-4 border-b border-outline">
           <div className="flex items-center gap-3 min-w-0">
             <span className="font-mono text-[13px] sm:text-[14px] leading-[20px] font-semibold text-on-surface tabular-nums whitespace-nowrap">
-              Soal {question.number} / {totalQuestions}
+              Soal {shownNumber} / {shownTotal}
             </span>
             <span className="h-3.5 w-px bg-outline shrink-0" aria-hidden="true" />
             <span className="font-mono text-[12px] sm:text-[13px] leading-[18px] font-medium text-on-surface-variant whitespace-nowrap">
@@ -241,13 +248,18 @@ export function QuestionView({
             </button>
 
             <Button
-              variant="primary"
+              variant={draftOptionId !== null ? 'primary' : 'secondary'}
               size="md"
               loading={saving}
+              disabled={draftOptionId === null && currentIndex >= totalQuestions - 1}
               onClick={onSaveAndContinue}
               className="w-full sm:w-auto"
             >
-              {currentIndex < totalQuestions - 1 ? 'Simpan & Lanjut' : 'Simpan Jawaban'}
+              {draftOptionId !== null
+                ? currentIndex < totalQuestions - 1
+                  ? 'Simpan & Lanjutkan'
+                  : 'Simpan Jawaban'
+                : 'Lewatkan'}
             </Button>
           </div>
         </footer>

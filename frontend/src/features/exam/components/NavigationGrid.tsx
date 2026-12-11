@@ -1,4 +1,5 @@
-import type { OptionKey } from '../../../shared/types/domain';
+import { useEffect, useMemo, useState } from 'react';
+import type { OptionKey, SubjectCode } from '../../../shared/types/domain';
 import type { ActiveQuestion } from '../types/exam.types';
 
 interface NavigationGridProps {
@@ -12,6 +13,12 @@ interface NavigationGridProps {
   showHeader?: boolean;
 }
 
+interface ModuleGroup {
+  subject: SubjectCode;
+  items: Array<{ question: ActiveQuestion; globalIndex: number }>;
+  answeredCount: number;
+}
+
 export function NavigationGrid({
   questions,
   answers,
@@ -22,8 +29,48 @@ export function NavigationGrid({
   onOpenFinishModal,
   showHeader = true,
 }: NavigationGridProps) {
+  const currentSubject = questions[currentIndex]?.subject ?? questions[0]?.subject ?? 'TWK';
+  const [selectedSubject, setSelectedSubject] = useState<SubjectCode>(currentSubject);
+
+  useEffect(() => {
+    setSelectedSubject(currentSubject);
+  }, [currentSubject]);
+
+  const moduleGroups = useMemo<ModuleGroup[]>(() => {
+    const order: SubjectCode[] = [];
+    const bySubject = new Map<
+      SubjectCode,
+      Array<{ question: ActiveQuestion; globalIndex: number }>
+    >();
+
+    questions.forEach((question, globalIndex) => {
+      if (!bySubject.has(question.subject)) {
+        order.push(question.subject);
+        bySubject.set(question.subject, []);
+      }
+      bySubject.get(question.subject)!.push({
+        question,
+        globalIndex,
+      });
+    });
+
+    return order.map((subject) => {
+      const items = bySubject.get(subject)!;
+      const modAnswered = items.filter((item) => Boolean(answers[item.question.id]?.selectedOptionId)).length;
+      return {
+        subject,
+        items,
+        answeredCount: modAnswered,
+      };
+    });
+  }, [questions, answers]);
+
+  const isMultiModule = moduleGroups.length > 1;
+  const activeGroup =
+    moduleGroups.find((g) => g.subject === selectedSubject) ?? moduleGroups[0];
+
   return (
-    <div className="flex flex-col gap-5">
+    <div className="flex flex-col gap-4">
       {showHeader && (
         <div className="flex items-center justify-between">
           <h2 className="text-[16px] leading-[24px] font-semibold text-on-surface">
@@ -35,12 +82,45 @@ export function NavigationGrid({
         </div>
       )}
 
-      <div className="grid grid-cols-5 gap-2 max-h-[55vh] lg:max-h-[calc(100vh-300px)] overflow-y-auto pr-0.5">
-        {questions.map((q, idx) => {
+      {isMultiModule && (
+        <div
+          role="tablist"
+          aria-label="Pilih modul ujian"
+          className="grid grid-cols-3 gap-1 rounded-lg border border-outline bg-canvas p-1"
+        >
+          {moduleGroups.map((group) => {
+            const active = group.subject === activeGroup?.subject;
+            return (
+              <button
+                key={group.subject}
+                role="tab"
+                type="button"
+                aria-selected={active}
+                onClick={() => setSelectedSubject(group.subject)}
+                className={`rounded-md px-2 py-1.5 text-center transition-colors duration-100 ease-out cursor-pointer ${
+                  active
+                    ? 'bg-surface text-primary shadow-xs border border-outline/60'
+                    : 'text-on-surface-variant hover:text-on-surface'
+                }`}
+              >
+                <span className="block text-[12px] leading-[16px] font-semibold">
+                  {group.subject}
+                </span>
+                <span className="block font-mono text-[11px] leading-[14px] tabular-nums opacity-85">
+                  {group.answeredCount}/{group.items.length}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      )}
+
+      <div className="grid grid-cols-5 gap-2 max-h-[55vh] lg:max-h-[calc(100vh-340px)] overflow-y-auto pr-0.5">
+        {activeGroup?.items.map(({ question: q, globalIndex }) => {
           const savedAns = answers[q.id];
           const isAnswered = Boolean(savedAns?.selectedOptionId);
           const isFlagged = Boolean(flaggedIds[q.id]);
-          const isActive = idx === currentIndex;
+          const isActive = globalIndex === currentIndex;
 
           const tileClass = isActive
             ? 'border-2 border-primary bg-primary-tint text-on-primary-tint font-semibold'
@@ -54,8 +134,8 @@ export function NavigationGrid({
             <button
               key={q.id}
               type="button"
-              onClick={() => onSelectQuestion(idx)}
-              aria-label={`Soal ${q.number}, ${
+              onClick={() => onSelectQuestion(globalIndex)}
+              aria-label={`${q.subject} Soal ${q.number}, ${
                 isAnswered ? `dijawab ${savedAns?.optionKey}` : 'kosong'
               }${isFlagged ? ', ragu-ragu' : ''}${isActive ? ', sedang aktif' : ''}`}
               aria-current={isActive ? 'step' : undefined}

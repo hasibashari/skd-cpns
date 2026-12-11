@@ -12,5 +12,25 @@ export function createHistoryController(historyService: HistoryService) {
         next(err);
       }
     },
+
+    async remove(req: Request, res: Response, next: NextFunction) {
+      try {
+        await historyService.deleteSession(identityToOwner(req.identity), req.params.id);
+        res.json({ deleted: true, sessionId: req.params.id });
+      } catch (err) {
+        next(err);
+      }
+    },
+
+    async clearAll(req: Request, res: Response, next: NextFunction) {
+      try {
+        const deletedCount = await historyService.clearUserSessions(
+          identityToOwner(req.identity)
+        );
+        res.json({ deleted: true, deletedCount });
+      } catch (err) {
+        next(err);
+      }
+    },
   };
 }

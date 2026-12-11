@@ -76,12 +76,16 @@ export function ExamPage() {
     setShowFinishModal(true);
   };
 
+  const isMultiModule =
+    new Set(exam.session.questions.map((q) => q.subject)).size > 1;
+
   return (
     <>
       <ExamHeader
         sessionTitle={exam.session.title}
         sessionMode={exam.session.mode}
         remainingSeconds={exam.remainingSeconds}
+        subjectLabel={isMultiModule ? exam.currentQuestion.subject : undefined}
         questionNumber={exam.currentQuestion.number}
         totalQuestions={exam.totalQuestions}
         isOffline={!isOnline}

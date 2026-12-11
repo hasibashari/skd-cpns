@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Check, ChevronRight, Info, LogOut, User } from 'lucide-react';
-import { Button } from '../../../shared/components/Button';
+import { Check, ChevronRight, Info, LogOut } from 'lucide-react';
+import { Button, buttonClasses } from '../../../shared/components/Button';
+import { UserAvatar } from '../../../shared/components/UserAvatar';
 import { useReadingPreference } from '../../../shared/hooks/useReadingPreference';
 import { AboutAppSheet } from '../components/AboutAppSheet';
 import { useAuth } from '../hooks/AuthProvider';
@@ -34,16 +35,7 @@ export function ProfilePage() {
       {/* Account / Guest Card */}
       <section className="rounded-lg border border-outline bg-surface p-5 sm:p-6 flex flex-col gap-5">
         <div className="flex items-start gap-4">
-          <div
-            aria-hidden="true"
-            className="w-11 h-11 rounded-lg bg-primary-tint text-on-primary-tint font-semibold text-[16px] flex items-center justify-center shrink-0"
-          >
-            {mode === 'USER' && user ? (
-              user.name.slice(0, 1).toUpperCase()
-            ) : (
-              <User className="w-5 h-5" />
-            )}
-          </div>
+          <UserAvatar name={mode === 'USER' && user ? user.name : null} size="lg" />
 
           <div className="min-w-0 flex-1 flex flex-col gap-0.5">
             <span className="text-[12px] leading-[16px] font-medium text-on-surface-variant">
@@ -76,7 +68,11 @@ export function ProfilePage() {
             <Link
               to="/masuk"
               state={{ from: '/profil' }}
-              className="w-full sm:w-auto inline-flex items-center justify-center rounded-lg bg-primary text-on-primary px-4 py-2.5 text-[14px] leading-[20px] font-semibold hover:bg-primary-hover transition-colors duration-100 ease-out"
+              className={buttonClasses({
+                variant: 'primary',
+                size: 'md',
+                className: 'w-full sm:w-auto',
+              })}
             >
               Masuk atau Daftar
             </Link>

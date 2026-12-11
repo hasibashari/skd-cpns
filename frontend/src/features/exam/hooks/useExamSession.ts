@@ -274,11 +274,16 @@ export function useExamSession(
     if (!session || !currentQuestion) return;
 
     if (draftOptionId === null) {
-      setSaveErrorByQuestion((prev) => ({
-        ...prev,
-        [currentQuestion.id]:
-          'Pilih salah satu opsi A–E terlebih dahulu, atau klik "Lewatkan".',
-      }));
+      if (currentIndex < session.questions.length - 1) {
+        setSaveErrorByQuestion((prev) => {
+          if (!(currentQuestion.id in prev)) return prev;
+          const next = { ...prev };
+          delete next[currentQuestion.id];
+          return next;
+        });
+        setCurrentIndex(currentIndex + 1);
+        setLastSavedNotice(null);
+      }
       return;
     }
 

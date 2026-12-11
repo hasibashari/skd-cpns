@@ -1,8 +1,11 @@
 import { Link, useLocation } from 'react-router-dom';
+import { useAuth } from '../../features/auth';
+import { UserAvatar } from '../../shared/components/UserAvatar';
 import { PRIMARY_NAV_ITEMS } from './navItems';
 
 export function DesktopSidebar() {
   const { pathname, search } = useLocation();
+  const { mode, user } = useAuth();
 
   return (
     <aside
@@ -44,6 +47,41 @@ export function DesktopSidebar() {
             );
           })}
         </nav>
+      </div>
+
+      {/* Sidebar Account Footer */}
+      <div className="pt-3 border-t border-outline">
+        {mode === 'USER' && user ? (
+          <Link
+            to="/profil"
+            className="flex items-center gap-2.5 rounded-lg p-2 hover:bg-canvas transition-colors duration-100 ease-out"
+          >
+            <UserAvatar name={user.name} size="sm" />
+            <div className="min-w-0 flex-1">
+              <p className="text-[13px] leading-[18px] font-semibold text-on-surface truncate">
+                {user.name}
+              </p>
+              <p className="text-[11px] leading-[14px] text-on-surface-variant truncate">
+                {user.email}
+              </p>
+            </div>
+          </Link>
+        ) : (
+          <Link
+            to="/masuk"
+            className="flex items-center gap-2.5 rounded-lg p-2 hover:bg-canvas transition-colors duration-100 ease-out"
+          >
+            <UserAvatar size="sm" />
+            <div className="min-w-0 flex-1">
+              <p className="text-[13px] leading-[18px] font-semibold text-on-surface">
+                Masuk
+              </p>
+              <p className="text-[11px] leading-[14px] text-on-surface-variant">
+                Mode Tamu
+              </p>
+            </div>
+          </Link>
+        )}
       </div>
     </aside>
   );

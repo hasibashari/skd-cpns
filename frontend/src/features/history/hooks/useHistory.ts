@@ -7,10 +7,13 @@ export function useHistory(dependencyKey: string) {
   const [sessions, setSessions] = useState<SessionSummary[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [actionError, setActionError] = useState<string | null>(null);
+  const [deleting, setDeleting] = useState(false);
 
   const reload = useCallback(async () => {
     setLoading(true);
     setError(null);
+    setActionError(null);
     try {
       const data = await historyApi.listSessions();
       setSessions(data.sessions);
@@ -25,5 +28,48 @@ export function useHistory(dependencyKey: string) {
     void reload();
   }, [reload, dependencyKey]);
 
-  return { sessions, loading, error, reload };
+  const deleteSession = useCallback(async (sessionId: string): Promise<boolean> => {
+    setDeleting(true);
+    setActionError(null);
+    try {
+      await historyApi.deleteSession(sessionId);
+      setSessions((prev) => prev.filter((s) => s.id !== sessionId));
+      return true;
+    } catch (err) {
+      setActionError(
+        err instanceof ApiClientError ? err.message : 'Gagal menghapus riwayat ujian.'
+      );
+      return false;
+    } finally {
+      setDeleting(false);
+    }
+  }, []);
+
+  const clearSessions = useCallback(async (): Promise<boolean> => {
+    setDeleting(true);
+    setActionError(null);
+    try {
+      await historyApi.clearSessions();
+      setSessions([]);
+      return true;
+    } catch (err) {
+      setActionError(
+        err instanceof ApiClientError ? err.message : 'Gagal menghapus semua riwayat ujian.'
+      );
+      return false;
+    } finally {
+      setDeleting(false);
+    }
+  }, []);
+
+  return {
+    sessions,
+    loading,
+    error,
+    actionError,
+    deleting,
+    reload,
+    deleteSession,
+    clearSessions,
+  };
 }

@@ -1,9 +1,16 @@
 import { Link } from 'react-router-dom';
+import { Trash2 } from 'lucide-react';
+import { buttonClasses } from '../../../shared/components/Button';
 import type { SessionSummary } from '../../../shared/types/domain';
 import { formatDateTimeId } from '../../../shared/utils/formatters';
 import { SessionStatusLabel } from './SessionStatusLabel';
 
-export function HistoryTable({ sessions }: { sessions: SessionSummary[] }) {
+interface HistoryTableProps {
+  sessions: SessionSummary[];
+  onRequestDelete: (session: SessionSummary) => void;
+}
+
+export function HistoryTable({ sessions, onRequestDelete }: HistoryTableProps) {
   return (
     <>
       {/* Desktop Table */}
@@ -50,21 +57,32 @@ export function HistoryTable({ sessions }: { sessions: SessionSummary[] }) {
                     <SessionStatusLabel session={s} />
                   </td>
                   <td className="py-3.5 px-4 text-right whitespace-nowrap">
-                    {s.status === 'FINISHED' ? (
-                      <Link
-                        to={`/hasil/${s.id}`}
-                        className="text-[14px] font-semibold text-primary hover:underline"
+                    <div className="inline-flex items-center justify-end gap-3">
+                      {s.status === 'FINISHED' ? (
+                        <Link
+                          to={`/hasil/${s.id}`}
+                          className="text-[14px] font-semibold text-primary hover:underline"
+                        >
+                          Hasil &amp; Pembahasan
+                        </Link>
+                      ) : (
+                        <Link
+                          to={`/ujian/${s.id}`}
+                          className={buttonClasses({ variant: 'primary', size: 'sm' })}
+                        >
+                          Lanjutkan
+                        </Link>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => onRequestDelete(s)}
+                        aria-label={`Hapus riwayat ${s.title}`}
+                        title="Hapus riwayat"
+                        className="inline-flex items-center justify-center min-h-[34px] min-w-[34px] rounded-lg text-on-surface-variant hover:text-error hover:bg-error-tint transition-colors duration-100 ease-out cursor-pointer"
                       >
-                        Hasil &amp; Pembahasan
-                      </Link>
-                    ) : (
-                      <Link
-                        to={`/ujian/${s.id}`}
-                        className="inline-flex items-center justify-center rounded-lg bg-primary text-on-primary px-3 py-1.5 text-[13px] font-semibold hover:bg-primary-hover transition-colors duration-100 ease-out"
-                      >
-                        Lanjutkan
-                      </Link>
-                    )}
+                        <Trash2 className="w-4 h-4" aria-hidden="true" />
+                      </button>
+                    </div>
                   </td>
                 </tr>
               ))}
@@ -119,21 +137,36 @@ export function HistoryTable({ sessions }: { sessions: SessionSummary[] }) {
               </div>
             </div>
 
-            {s.status === 'FINISHED' ? (
-              <Link
-                to={`/hasil/${s.id}`}
-                className="w-full inline-flex items-center justify-center rounded-lg border border-outline bg-surface text-primary px-4 py-2 text-[14px] font-semibold hover:bg-primary-tint hover:border-primary transition-colors duration-100 ease-out"
+            <div className="flex items-center gap-2">
+              {s.status === 'FINISHED' ? (
+                <Link
+                  to={`/hasil/${s.id}`}
+                  className={buttonClasses({
+                    variant: 'secondary',
+                    size: 'md',
+                    className: 'flex-1 text-primary hover:bg-primary-tint hover:border-primary',
+                  })}
+                >
+                  Hasil &amp; Pembahasan
+                </Link>
+              ) : (
+                <Link
+                  to={`/ujian/${s.id}`}
+                  className={buttonClasses({ variant: 'primary', size: 'md', className: 'flex-1' })}
+                >
+                  Lanjutkan
+                </Link>
+              )}
+              <button
+                type="button"
+                onClick={() => onRequestDelete(s)}
+                aria-label={`Hapus riwayat ${s.title}`}
+                title="Hapus riwayat"
+                className="inline-flex items-center justify-center min-h-[42px] min-w-[42px] rounded-lg border border-outline bg-surface text-on-surface-variant hover:text-error hover:border-error hover:bg-error-tint transition-colors duration-100 ease-out cursor-pointer shrink-0"
               >
-                Hasil &amp; Pembahasan
-              </Link>
-            ) : (
-              <Link
-                to={`/ujian/${s.id}`}
-                className="w-full inline-flex items-center justify-center rounded-lg bg-primary text-on-primary px-4 py-2 text-[14px] font-semibold hover:bg-primary-hover transition-colors duration-100 ease-out"
-              >
-                Lanjutkan
-              </Link>
-            )}
+                <Trash2 className="w-4 h-4" aria-hidden="true" />
+              </button>
+            </div>
           </article>
         ))}
       </div>
