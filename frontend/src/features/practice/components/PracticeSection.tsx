@@ -42,32 +42,30 @@ export function PracticeSection({
   return (
     <div className="flex flex-col gap-6">
       {/* Architectural Segmented Tab Bar */}
-      <div className="overflow-x-auto no-scrollbar">
-        <div
-          role="tablist"
-          aria-label="Filter subtes"
-          className="inline-flex items-center gap-1 rounded-lg border border-outline bg-surface p-1"
-        >
-          {SUBJECT_TABS.map((tab) => {
-            const active = selectedSubject === tab.id;
-            return (
-              <button
-                key={tab.id}
-                role="tab"
-                type="button"
-                aria-selected={active}
-                onClick={() => onSelectSubject(tab.id)}
-                className={`min-h-[36px] rounded-md px-4 py-1.5 text-[13px] leading-[18px] font-semibold whitespace-nowrap transition-colors duration-100 ease-out cursor-pointer ${
-                  active
-                    ? 'bg-practice text-on-practice'
-                    : 'text-on-surface-variant hover:text-on-surface hover:bg-canvas'
-                }`}
-              >
-                {tab.label}
-              </button>
-            );
-          })}
-        </div>
+      <div
+        role="tablist"
+        aria-label="Filter subtes"
+        className="inline-flex flex-wrap items-center gap-1 rounded-lg border border-outline bg-surface p-1 self-start max-w-full"
+      >
+        {SUBJECT_TABS.map((tab) => {
+          const active = selectedSubject === tab.id;
+          return (
+            <button
+              key={tab.id}
+              role="tab"
+              type="button"
+              aria-selected={active}
+              onClick={() => onSelectSubject(tab.id)}
+              className={`min-h-[36px] rounded-md px-4 py-1.5 text-[13px] leading-[18px] font-semibold whitespace-nowrap transition-colors duration-100 ease-out cursor-pointer ${
+                active
+                  ? 'bg-practice text-on-practice'
+                  : 'text-on-surface-variant hover:text-on-surface hover:bg-canvas'
+              }`}
+            >
+              {tab.label}
+            </button>
+          );
+        })}
       </div>
 
       {!hasAnyResults ? (

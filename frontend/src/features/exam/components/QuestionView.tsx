@@ -57,7 +57,7 @@ export function QuestionView({
     >
       <article className="w-full max-w-[720px] rounded-lg border border-outline bg-surface p-4 sm:p-8 flex flex-col gap-5 sm:gap-6">
         {/* Structured Exam Sheet Strip */}
-        <div className="flex items-center justify-between gap-3 pb-3 sm:pb-4 border-b border-outline">
+        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 pb-3 sm:pb-4 border-b border-outline">
           <div className="flex items-center gap-3 min-w-0">
             <span className="font-mono text-[13px] sm:text-[14px] leading-[20px] font-semibold text-on-surface tabular-nums whitespace-nowrap">
               Soal {question.number} / {totalQuestions}

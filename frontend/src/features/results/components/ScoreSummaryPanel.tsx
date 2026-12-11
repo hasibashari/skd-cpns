@@ -47,9 +47,9 @@ export function ScoreSummaryPanel({ session }: ScoreSummaryPanelProps) {
       className="rounded-lg border border-outline bg-surface p-5 sm:p-6 grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-6 items-center"
     >
       {/* Left: Title + Big Mono Score + Clean Icon+Text Status */}
-      <div className="md:col-span-5 flex md:flex-col items-center md:items-start justify-between gap-3 pb-4 md:pb-0 md:pr-6 border-b md:border-b-0 md:border-r border-outline">
-        <div className="flex flex-col gap-1 min-w-0">
-          <span className="text-[13px] leading-[18px] font-medium text-on-surface-variant truncate">
+      <div className="md:col-span-5 flex flex-col items-start gap-2.5 pb-4 md:pb-0 md:pr-6 border-b md:border-b-0 md:border-r border-outline min-w-0">
+        <div className="flex flex-col gap-1 w-full min-w-0">
+          <span className="text-[13px] leading-[18px] font-medium text-on-surface-variant line-clamp-2">
             {session.title}
           </span>
           <span className="font-mono text-[34px] md:text-[42px] leading-[40px] md:leading-[48px] tracking-[-0.5px] font-semibold text-on-surface tabular-nums">
@@ -60,7 +60,7 @@ export function ScoreSummaryPanel({ session }: ScoreSummaryPanelProps) {
         {isSimulation && session.isPassed !== null ? (
           <div
             role="status"
-            className={`inline-flex items-center gap-1.5 text-[13px] leading-[18px] font-semibold shrink-0 ${
+            className={`inline-flex items-center gap-1.5 text-[13px] leading-[18px] font-semibold whitespace-nowrap ${
               session.isPassed ? 'text-success' : 'text-error'
             }`}
           >
@@ -74,7 +74,7 @@ export function ScoreSummaryPanel({ session }: ScoreSummaryPanelProps) {
         ) : (
           <div
             role="status"
-            className="inline-flex items-center gap-1.5 text-[13px] leading-[18px] font-semibold text-practice shrink-0"
+            className="inline-flex items-center gap-1.5 text-[13px] leading-[18px] font-semibold text-practice whitespace-nowrap"
           >
             <CheckCircle2 className="w-4 h-4 shrink-0" aria-hidden="true" />
             <span>

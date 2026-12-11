@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Check, LogOut, User } from 'lucide-react';
+import { Check, ChevronRight, Info, LogOut, User } from 'lucide-react';
 import { Button } from '../../../shared/components/Button';
 import { useReadingPreference } from '../../../shared/hooks/useReadingPreference';
+import { AboutAppSheet } from '../components/AboutAppSheet';
 import { useAuth } from '../hooks/AuthProvider';
 
 export function ProfilePage() {
@@ -10,6 +11,7 @@ export function ProfilePage() {
   const navigate = useNavigate();
   const { fontSize, setFontSize } = useReadingPreference();
   const [loggingOut, setLoggingOut] = useState(false);
+  const [aboutOpen, setAboutOpen] = useState(false);
 
   const handleLogout = async () => {
     setLoggingOut(true);
@@ -135,6 +137,41 @@ export function ProfilePage() {
           })}
         </fieldset>
       </section>
+
+      {/* About App Menu Section */}
+      <section aria-label="Informasi aplikasi" className="rounded-lg border border-outline bg-surface overflow-hidden">
+        <button
+          type="button"
+          onClick={() => setAboutOpen(true)}
+          className="w-full min-h-[56px] px-5 sm:px-6 py-4 flex items-center justify-between gap-4 text-left hover:bg-canvas transition-colors duration-100 ease-out cursor-pointer"
+        >
+          <div className="flex items-center gap-3.5 min-w-0">
+            <div
+              aria-hidden="true"
+              className="w-9 h-9 rounded-lg bg-primary-tint text-on-primary-tint flex items-center justify-center shrink-0"
+            >
+              <Info className="w-[18px] h-[18px]" />
+            </div>
+            <div className="min-w-0">
+              <span className="block text-[15px] leading-[21px] font-semibold text-on-surface">
+                Tentang Aplikasi
+              </span>
+              <span className="block text-[12px] leading-[16px] text-on-surface-variant truncate">
+                Versi 1.0.0, pengembang, dan hak cipta
+              </span>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-2 shrink-0">
+            <span className="hidden sm:inline font-mono text-[12px] leading-[16px] text-on-surface-variant tabular-nums">
+              v1.0.0
+            </span>
+            <ChevronRight className="w-4 h-4 text-on-surface-variant" aria-hidden="true" />
+          </div>
+        </button>
+      </section>
+
+      <AboutAppSheet open={aboutOpen} onClose={() => setAboutOpen(false)} />
     </main>
   );
 }
