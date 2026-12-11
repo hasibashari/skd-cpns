@@ -8,11 +8,11 @@ export function createAnswersController(
   onExpired: ExpireSessionCallback
 ) {
   return {
-    saveByBody(req: Request, res: Response, next: NextFunction) {
+    async saveByBody(req: Request, res: Response, next: NextFunction) {
       try {
         const questionId = Number(req.body?.questionId);
         const selectedOptionId = Number(req.body?.selectedOptionId);
-        const saved = answersService.saveAnswer(
+        const saved = await answersService.saveAnswer(
           identityToOwner(req.identity),
           req.params.id,
           questionId,
@@ -25,11 +25,11 @@ export function createAnswersController(
       }
     },
 
-    saveByParam(req: Request, res: Response, next: NextFunction) {
+    async saveByParam(req: Request, res: Response, next: NextFunction) {
       try {
         const questionId = Number(req.params.questionId);
         const selectedOptionId = Number(req.body?.selectedOptionId);
-        const saved = answersService.saveAnswer(
+        const saved = await answersService.saveAnswer(
           identityToOwner(req.identity),
           req.params.id,
           questionId,

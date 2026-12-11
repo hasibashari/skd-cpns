@@ -1,4 +1,4 @@
-import type Database from 'better-sqlite3';
+import type { DatabasePool, QueryExecutor } from '../../infrastructure/database/connection.js';
 import { SKD_2026_POLICY } from '../../shared/constants/policy.js';
 import type { SessionOwner } from '../../shared/types/identity.js';
 import type { AnswersService } from '../answers/index.js';
@@ -6,15 +6,17 @@ import type { SessionRecord, SessionsService } from '../sessions/index.js';
 import { computeTotalScore, evaluateSimulationPass } from './results.scoring.js';
 
 export function createResultsService(
-  db: Database.Database,
+  db: DatabasePool,
   deps: {
     sessionsService: SessionsService;
     answersService: AnswersService;
   }
 ) {
-  function formatSessionSummary(row: SessionRecord) {
-    const { totalQuestions, distribution } = deps.sessionsService.getQuestionDistribution(row.id);
-    const answeredCount = deps.answersService.countAnswered(row.id);
+  async function formatSessionSummary(row: SessionRecord, executor?: QueryExecutor) {
+    const [{ totalQuestions, distribution }, answeredCount] = await Promise.all([
+      deps.sessionsService.getQuestionDistribution(row.id, executor),
+      deps.answersService.countAnswered(row.id, executor),
+    ]);
 
     return {
       id: row.id,
@@ -43,18 +45,18 @@ export function createResultsService(
   return {
     formatSessionSummary,
 
-    finishSession(owner: SessionOwner, sessionId: string, nowMs: number = Date.now()) {
-      deps.sessionsService.verifyOwnership(owner, sessionId);
+    async finishSession(owner: SessionOwner, sessionId: string, nowMs: number = Date.now()) {
+      await deps.sessionsService.verifyOwnership(owner, sessionId);
 
-      const tx = db.transaction(() => {
-        const fresh = deps.sessionsService.findById(sessionId)!;
+      return db.withTransaction(async (client) => {
+        const fresh = (await deps.sessionsService.findById(sessionId, client, true))!;
 
         // Idempotent: return persisted final score if already finished
         if (fresh.status === 'FINISHED') {
-          return formatSessionSummary(fresh);
+          return formatSessionSummary(fresh, client);
         }
 
-        const scores = deps.answersService.calculateSubtestScores(sessionId);
+        const scores = await deps.answersService.calculateSubtestScores(sessionId, client);
         const totalScore = computeTotalScore(scores.TWK, scores.TIU, scores.TKP);
         const isPassed =
           fresh.mode === 'SIMULATION'
@@ -63,21 +65,22 @@ export function createResultsService(
               : 0
             : null;
 
-        deps.sessionsService.markFinished({
-          sessionId,
-          finishedAt: new Date(nowMs).toISOString(),
-          scoreTwk: scores.TWK,
-          scoreTiu: scores.TIU,
-          scoreTkp: scores.TKP,
-          totalScore,
-          isPassed,
-        });
+        await deps.sessionsService.markFinished(
+          {
+            sessionId,
+            finishedAt: new Date(nowMs).toISOString(),
+            scoreTwk: scores.TWK,
+            scoreTiu: scores.TIU,
+            scoreTkp: scores.TKP,
+            totalScore,
+            isPassed,
+          },
+          client
+        );
 
-        const updated = deps.sessionsService.findById(sessionId)!;
-        return formatSessionSummary(updated);
+        const updated = (await deps.sessionsService.findById(sessionId, client))!;
+        return formatSessionSummary(updated, client);
       });
-
-      return tx();
     },
   };
 }

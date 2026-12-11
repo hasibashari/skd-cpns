@@ -1,6 +1,6 @@
 import express from 'express';
 import cookieParser from 'cookie-parser';
-import type Database from 'better-sqlite3';
+import type { DatabasePool } from '../infrastructure/database/connection.js';
 import type { CallerIdentity } from '../shared/types/identity.js';
 import { csrfProtectionMiddleware } from '../shared/middleware/csrf.js';
 import { errorHandlerMiddleware } from '../shared/middleware/errorHandler.js';
@@ -21,7 +21,7 @@ export interface CreateAppOptions {
   corsOrigins?: readonly string[];
 }
 
-export function createApiApp(db: Database.Database, options: CreateAppOptions = {}) {
+export function createApiApp(db: DatabasePool, options: CreateAppOptions = {}) {
   const app = express();
   app.set('trust proxy', 1);
   app.use(express.json({ limit: '128kb' }));

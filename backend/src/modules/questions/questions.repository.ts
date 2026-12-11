@@ -1,4 +1,4 @@
-import type Database from 'better-sqlite3';
+import type { DatabasePool } from '../../infrastructure/database/connection.js';
 import type { OptionKey, SubjectCode } from '../../shared/constants/policy.js';
 
 export interface TopicCountRecord {
@@ -12,79 +12,84 @@ export interface OptionValidationRecord {
   option_key: OptionKey;
 }
 
-export function createQuestionsRepository(db: Database.Database) {
-  const listTopicsStmt = db.prepare(`
-    SELECT subject, topic, COUNT(*) AS question_count
-    FROM questions
-    WHERE content_status = 'PUBLISHED'
-    GROUP BY subject, topic
-    ORDER BY
-      CASE subject WHEN 'TWK' THEN 1 WHEN 'TIU' THEN 2 ELSE 3 END,
-      MIN(id) ASC
-  `);
-
-  const findPublishedIdsBySubjectStmt = db.prepare(`
-    SELECT id FROM questions
-    WHERE subject = ? AND content_status = 'PUBLISHED'
-    ORDER BY id ASC
-  `);
-
-  const findPublishedIdsBySubjectAndTopicStmt = db.prepare(`
-    SELECT id FROM questions
-    WHERE subject = ? AND topic = ? AND content_status = 'PUBLISHED'
-    ORDER BY id ASC
-  `);
-
-  const findOptionByIdAndQuestionStmt = db.prepare(`
-    SELECT id, option_key FROM options WHERE id = ? AND question_id = ?
-  `);
-
+export function createQuestionsRepository(db: DatabasePool) {
   return {
-    listPublishedTopicCounts(): TopicCountRecord[] {
-      return listTopicsStmt.all() as TopicCountRecord[];
+    async listPublishedTopicCounts(): Promise<TopicCountRecord[]> {
+      const { rows } = await db.query<TopicCountRecord>(`
+        SELECT subject, topic, COUNT(*)::int AS question_count
+        FROM questions
+        WHERE content_status = 'PUBLISHED'
+        GROUP BY subject, topic
+        ORDER BY
+          CASE subject WHEN 'TWK' THEN 1 WHEN 'TIU' THEN 2 ELSE 3 END,
+          MIN(id) ASC
+      `);
+      return rows;
     },
 
-    findPublishedQuestionIds(
+    async findPublishedQuestionIds(
       subject: SubjectCode,
       topicOrTopics: string | string[] | null
-    ): number[] {
+    ): Promise<number[]> {
       if (Array.isArray(topicOrTopics)) {
         const uniqueTopics = Array.from(
           new Set(topicOrTopics.map((t) => t.trim()).filter((t) => t.length > 0))
         );
         if (uniqueTopics.length === 0) {
-          const rows = findPublishedIdsBySubjectStmt.all(subject) as { id: number }[];
+          const { rows } = await db.query<{ id: number }>(
+            `SELECT id FROM questions
+             WHERE subject = $1 AND content_status = 'PUBLISHED'
+             ORDER BY id ASC`,
+            [subject]
+          );
           return rows.map((r) => r.id);
         }
         if (uniqueTopics.length === 1) {
-          const rows = findPublishedIdsBySubjectAndTopicStmt.all(subject, uniqueTopics[0]) as {
-            id: number;
-          }[];
+          const { rows } = await db.query<{ id: number }>(
+            `SELECT id FROM questions
+             WHERE subject = $1 AND topic = $2 AND content_status = 'PUBLISHED'
+             ORDER BY id ASC`,
+            [subject, uniqueTopics[0]]
+          );
           return rows.map((r) => r.id);
         }
-        const placeholders = uniqueTopics.map(() => '?').join(', ');
-        const rows = db
-          .prepare(
-            `SELECT id FROM questions
-             WHERE subject = ? AND topic IN (${placeholders}) AND content_status = 'PUBLISHED'
-             ORDER BY id ASC`
-          )
-          .all(subject, ...uniqueTopics) as { id: number }[];
+        const { rows } = await db.query<{ id: number }>(
+          `SELECT id FROM questions
+           WHERE subject = $1 AND topic = ANY($2::text[]) AND content_status = 'PUBLISHED'
+           ORDER BY id ASC`,
+          [subject, uniqueTopics]
+        );
         return rows.map((r) => r.id);
       }
 
-      const rows = (
-        topicOrTopics
-          ? findPublishedIdsBySubjectAndTopicStmt.all(subject, topicOrTopics)
-          : findPublishedIdsBySubjectStmt.all(subject)
-      ) as { id: number }[];
+      if (topicOrTopics) {
+        const { rows } = await db.query<{ id: number }>(
+          `SELECT id FROM questions
+           WHERE subject = $1 AND topic = $2 AND content_status = 'PUBLISHED'
+           ORDER BY id ASC`,
+          [subject, topicOrTopics]
+        );
+        return rows.map((r) => r.id);
+      }
+
+      const { rows } = await db.query<{ id: number }>(
+        `SELECT id FROM questions
+         WHERE subject = $1 AND content_status = 'PUBLISHED'
+         ORDER BY id ASC`,
+        [subject]
+      );
       return rows.map((r) => r.id);
     },
 
-    findOptionForQuestion(optionId: number, questionId: number): OptionValidationRecord | undefined {
-      return findOptionByIdAndQuestionStmt.get(optionId, questionId) as
-        | OptionValidationRecord
-        | undefined;
+    async findOptionForQuestion(
+      optionId: number,
+      questionId: number
+    ): Promise<OptionValidationRecord | undefined> {
+      const { rows } = await db.query<OptionValidationRecord>(
+        `SELECT id, option_key FROM options WHERE id = $1 AND question_id = $2`,
+        [optionId, questionId]
+      );
+      return rows[0];
     },
   };
 }

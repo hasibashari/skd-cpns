@@ -16,11 +16,11 @@ function shuffleIds(ids: number[]): number[] {
 
 export function createPracticeService(questionsService: QuestionsService) {
   return {
-    listAvailableTopics() {
+    async listAvailableTopics() {
       return questionsService.listTopicSummaries();
     },
 
-    resolvePracticeQuestionSet(input: {
+    async resolvePracticeQuestionSet(input: {
       subject: SubjectCode;
       topic?: string | null;
       topics?: string[] | null;
@@ -48,8 +48,8 @@ export function createPracticeService(questionsService: QuestionsService) {
         normalizedTopics = [input.topic.trim()];
       }
 
-      const allSubjectTopics = questionsService
-        .listTopicSummaries()
+      const topicSummaries = await questionsService.listTopicSummaries();
+      const allSubjectTopics = topicSummaries
         .filter((t) => t.subject === input.subject)
         .map((t) => t.topic);
 
@@ -59,7 +59,10 @@ export function createPracticeService(questionsService: QuestionsService) {
           allSubjectTopics.every((t) => normalizedTopics.includes(t)));
 
       const queryTopics = normalizedTopics.length > 0 ? normalizedTopics : null;
-      const baseQuestionIds = questionsService.getPublishedQuestionIds(input.subject, queryTopics);
+      const baseQuestionIds = await questionsService.getPublishedQuestionIds(
+        input.subject,
+        queryTopics
+      );
 
       if (baseQuestionIds.length === 0) {
         throw new AppError(

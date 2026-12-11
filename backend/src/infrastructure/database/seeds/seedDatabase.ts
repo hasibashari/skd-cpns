@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import type Database from 'better-sqlite3';
+import type { DatabasePool } from '../connection.js';
 import {
   SKD_2026_POLICY,
   type OptionKey,
@@ -273,118 +273,101 @@ export function validateSeedData(bundle: SeedBundle): void {
 
 export const ALL_SEED_QUESTIONS: SeedQuestion[] = loadSeedData().questions;
 
-export function seedDatabase(
-  db: Database.Database,
+export async function seedDatabase(
+  db: DatabasePool,
   dataDir: string = DEFAULT_SEED_DATA_DIR
-): {
+): Promise<{
   questionsSeeded: number;
   packagesSeeded: number;
-} {
+}> {
   const bundle = loadSeedData(dataDir);
   validateSeedData(bundle);
 
-  const upsertQuestion = db.prepare(`
-    INSERT INTO questions (slug, subject, topic, difficulty, content, explanation, asset_path, source_reference, content_status)
-    VALUES (@slug, @subject, @topic, @difficulty, @content, @explanation, @asset_path, @source_reference, 'PUBLISHED')
-    ON CONFLICT(slug) DO UPDATE SET
-      subject = excluded.subject,
-      topic = excluded.topic,
-      difficulty = excluded.difficulty,
-      content = excluded.content,
-      explanation = excluded.explanation,
-      asset_path = excluded.asset_path,
-      source_reference = excluded.source_reference
-  `);
-
-  const selectQuestionId = db.prepare(`SELECT id FROM questions WHERE slug = ?`);
-
-  const upsertOption = db.prepare(`
-    INSERT INTO options (question_id, option_key, content, score)
-    VALUES (@question_id, @option_key, @content, @score)
-    ON CONFLICT(question_id, option_key) DO UPDATE SET
-      content = excluded.content,
-      score = excluded.score
-  `);
-
-  const upsertPackage = db.prepare(`
-    INSERT INTO packages (slug, title, description, mode, subject, topic, duration_seconds, question_count, policy_version, is_active)
-    VALUES (@slug, @title, @description, @mode, @subject, @topic, @duration_seconds, @question_count, @policy_version, 1)
-    ON CONFLICT(slug) DO UPDATE SET
-      title = excluded.title,
-      description = excluded.description,
-      mode = excluded.mode,
-      subject = excluded.subject,
-      topic = excluded.topic,
-      duration_seconds = excluded.duration_seconds,
-      question_count = excluded.question_count,
-      policy_version = excluded.policy_version,
-      is_active = 1
-  `);
-
-  const selectPackageId = db.prepare(`SELECT id FROM packages WHERE slug = ?`);
-  const deletePackageQuestions = db.prepare(`DELETE FROM package_questions WHERE package_id = ?`);
-  const insertPackageQuestion = db.prepare(`
-    INSERT INTO package_questions (package_id, question_id, sort_order)
-    VALUES (@package_id, @question_id, @sort_order)
-  `);
-
-  const runTransaction = db.transaction(() => {
+  await db.withTransaction(async (client) => {
     const slugToId = new Map<string, number>();
 
     for (const q of bundle.questions) {
-      upsertQuestion.run({
-        slug: q.slug,
-        subject: q.subject,
-        topic: q.topic,
-        difficulty: q.difficulty ?? 'SEDANG',
-        content: q.content,
-        explanation: q.explanation,
-        asset_path: q.assetPath ?? null,
-        source_reference: `Bank Soal SKD 2026 (${SKD_2026_POLICY.version})`,
-      });
-      const row = selectQuestionId.get(q.slug) as { id: number };
-      slugToId.set(q.slug, row.id);
+      const qRes = await client.query<{ id: number }>(
+        `INSERT INTO questions (slug, subject, topic, difficulty, content, explanation, asset_path, source_reference, content_status)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, 'PUBLISHED')
+         ON CONFLICT(slug) DO UPDATE SET
+           subject = EXCLUDED.subject,
+           topic = EXCLUDED.topic,
+           difficulty = EXCLUDED.difficulty,
+           content = EXCLUDED.content,
+           explanation = EXCLUDED.explanation,
+           asset_path = EXCLUDED.asset_path,
+           source_reference = EXCLUDED.source_reference
+         RETURNING id`,
+        [
+          q.slug,
+          q.subject,
+          q.topic,
+          q.difficulty ?? 'SEDANG',
+          q.content,
+          q.explanation,
+          q.assetPath ?? null,
+          `Bank Soal SKD 2026 (${SKD_2026_POLICY.version})`,
+        ]
+      );
+      const questionId = qRes.rows[0].id;
+      slugToId.set(q.slug, questionId);
 
       for (const opt of q.options) {
-        upsertOption.run({
-          question_id: row.id,
-          option_key: opt.key,
-          content: opt.content,
-          score: opt.score,
-        });
+        await client.query(
+          `INSERT INTO options (question_id, option_key, content, score)
+           VALUES ($1, $2, $3, $4)
+           ON CONFLICT(question_id, option_key) DO UPDATE SET
+             content = EXCLUDED.content,
+             score = EXCLUDED.score`,
+          [questionId, opt.key, opt.content, opt.score]
+        );
       }
     }
 
     for (const pkg of bundle.packages) {
-      upsertPackage.run({
-        slug: pkg.slug,
-        title: pkg.title,
-        description: pkg.description,
-        mode: pkg.mode,
-        subject: pkg.subject,
-        topic: pkg.topic,
-        duration_seconds: pkg.durationSeconds,
-        question_count: pkg.questionSlugs.length,
-        policy_version: SKD_2026_POLICY.version,
-      });
+      const pkgRes = await client.query<{ id: number }>(
+        `INSERT INTO packages (slug, title, description, mode, subject, topic, duration_seconds, question_count, policy_version, is_active)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, 1)
+         ON CONFLICT(slug) DO UPDATE SET
+           title = EXCLUDED.title,
+           description = EXCLUDED.description,
+           mode = EXCLUDED.mode,
+           subject = EXCLUDED.subject,
+           topic = EXCLUDED.topic,
+           duration_seconds = EXCLUDED.duration_seconds,
+           question_count = EXCLUDED.question_count,
+           policy_version = EXCLUDED.policy_version,
+           is_active = 1
+         RETURNING id`,
+        [
+          pkg.slug,
+          pkg.title,
+          pkg.description,
+          pkg.mode,
+          pkg.subject,
+          pkg.topic,
+          pkg.durationSeconds,
+          pkg.questionSlugs.length,
+          SKD_2026_POLICY.version,
+        ]
+      );
 
-      const pkgRow = selectPackageId.get(pkg.slug) as { id: number };
-      deletePackageQuestions.run(pkgRow.id);
+      const packageId = pkgRes.rows[0].id;
+      await client.query(`DELETE FROM package_questions WHERE package_id = $1`, [packageId]);
 
-      pkg.questionSlugs.forEach((questionSlug, idx) => {
-        const qId = slugToId.get(questionSlug);
+      for (let idx = 0; idx < pkg.questionSlugs.length; idx++) {
+        const qId = slugToId.get(pkg.questionSlugs[idx]);
         if (qId !== undefined) {
-          insertPackageQuestion.run({
-            package_id: pkgRow.id,
-            question_id: qId,
-            sort_order: idx + 1,
-          });
+          await client.query(
+            `INSERT INTO package_questions (package_id, question_id, sort_order)
+             VALUES ($1, $2, $3)`,
+            [packageId, qId, idx + 1]
+          );
         }
-      });
+      }
     }
   });
-
-  runTransaction();
 
   return {
     questionsSeeded: bundle.questions.length,

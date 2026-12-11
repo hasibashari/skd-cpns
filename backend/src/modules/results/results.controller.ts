@@ -4,9 +4,9 @@ import type { ResultsService } from './results.service.js';
 
 export function createResultsController(resultsService: ResultsService) {
   return {
-    finish(req: Request, res: Response, next: NextFunction) {
+    async finish(req: Request, res: Response, next: NextFunction) {
       try {
-        const summary = resultsService.finishSession(
+        const summary = await resultsService.finishSession(
           identityToOwner(req.identity),
           req.params.id
         );

@@ -1,6 +1,6 @@
 import fs from 'fs';
 import path from 'path';
-import type Database from 'better-sqlite3';
+import type { DatabasePool } from '../../infrastructure/database/connection.js';
 import type { SubjectCode } from '../../shared/constants/policy.js';
 import { AppError } from '../../shared/errors/AppError.js';
 import { createQuestionsRepository } from './questions.repository.js';
@@ -11,28 +11,29 @@ export interface TopicSummaryDTO {
   questionCount: number;
 }
 
-export function createQuestionsService(db: Database.Database, assetsDir: string) {
+export function createQuestionsService(db: DatabasePool, assetsDir: string) {
   const repo = createQuestionsRepository(db);
   const resolvedAssetsBaseDir = path.resolve(assetsDir);
 
   return {
-    listTopicSummaries(): TopicSummaryDTO[] {
-      return repo.listPublishedTopicCounts().map((t) => ({
+    async listTopicSummaries(): Promise<TopicSummaryDTO[]> {
+      const counts = await repo.listPublishedTopicCounts();
+      return counts.map((t) => ({
         subject: t.subject,
         topic: t.topic,
         questionCount: t.question_count,
       }));
     },
 
-    getPublishedQuestionIds(
+    async getPublishedQuestionIds(
       subject: SubjectCode,
       topicOrTopics: string | string[] | null
-    ): number[] {
+    ): Promise<number[]> {
       return repo.findPublishedQuestionIds(subject, topicOrTopics);
     },
 
-    verifyOptionBelongsToQuestion(optionId: number, questionId: number) {
-      const opt = repo.findOptionForQuestion(optionId, questionId);
+    async verifyOptionBelongsToQuestion(optionId: number, questionId: number) {
+      const opt = await repo.findOptionForQuestion(optionId, questionId);
       if (!opt) {
         throw new AppError(
           400,

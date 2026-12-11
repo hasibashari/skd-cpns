@@ -1,5 +1,5 @@
 import { Router, type Request, type Response } from 'express';
-import type Database from 'better-sqlite3';
+import type { DatabasePool } from '../infrastructure/database/connection.js';
 import { SKD_2026_POLICY } from '../shared/constants/policy.js';
 import type { SessionOwner } from '../shared/types/identity.js';
 import { createUsersService } from '../modules/users/index.js';
@@ -25,7 +25,7 @@ export interface RouteModuleConfig {
   rateLimitMax?: number;
 }
 
-export function createModularRoutes(db: Database.Database, config: RouteModuleConfig) {
+export function createModularRoutes(db: DatabasePool, config: RouteModuleConfig) {
   // Instantiate domain services in strict acyclic dependency order
   const usersService = createUsersService(db);
   const authService = createAuthService(usersService);
@@ -54,8 +54,12 @@ export function createModularRoutes(db: Database.Database, config: RouteModuleCo
   });
 
   // Callback injected into sessions & answers to auto-finalize expired sessions without circular imports
-  const finalizeExpiredSession = (owner: SessionOwner, sessionId: string, nowMs: number) => {
-    resultsService.finishSession(owner, sessionId, nowMs);
+  const finalizeExpiredSession = async (
+    owner: SessionOwner,
+    sessionId: string,
+    nowMs: number
+  ) => {
+    await resultsService.finishSession(owner, sessionId, nowMs);
   };
 
   const apiRouter = Router();

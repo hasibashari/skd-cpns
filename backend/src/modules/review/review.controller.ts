@@ -4,9 +4,9 @@ import type { ReviewService } from './review.service.js';
 
 export function createReviewController(reviewService: ReviewService) {
   return {
-    getReview(req: Request, res: Response, next: NextFunction) {
+    async getReview(req: Request, res: Response, next: NextFunction) {
       try {
-        const review = reviewService.getSessionReview(
+        const review = await reviewService.getSessionReview(
           identityToOwner(req.identity),
           req.params.id
         );

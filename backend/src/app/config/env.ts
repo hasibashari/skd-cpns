@@ -26,9 +26,8 @@ export const envConfig = {
   isProduction: process.env.NODE_ENV === 'production',
   backendRoot,
   repoRoot,
-  sqliteDbPath:
-    process.env.SQLITE_DB_PATH ||
-    path.resolve(repoRoot, 'data', 'skd_cpns_2026.sqlite'),
+  databaseUrl: process.env.DATABASE_URL || '',
+  testDatabaseUrl: process.env.TEST_DATABASE_URL || process.env.DATABASE_URL || '',
   questionAssetsDir: path.resolve(backendRoot, 'public', 'images', 'questions'),
   corsOrigins,
   jwtSecret: resolvedJwtSecret,

@@ -1,8 +1,9 @@
+import 'dotenv/config';
 import { describe, it, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
 import type { AddressInfo } from 'node:net';
-import { createDatabase } from '../src/infrastructure/database/connection.js';
+import { createDatabase, type DatabasePool } from '../src/infrastructure/database/connection.js';
 import { seedDatabase } from '../src/infrastructure/database/seeds/seedDatabase.js';
 import { SKD_2026_POLICY } from '../src/shared/constants/policy.js';
 import { createApiApp } from '../src/app/app.js';
@@ -59,12 +60,17 @@ class CookieClient {
 }
 
 describe('SKD CPNS 2026 Modular Backend Unit & Integration Suite', () => {
-  const db = createDatabase(':memory:');
+  const testSchema = `test_skd_${Date.now()}`;
+  let db: DatabasePool;
   let server: http.Server;
   let baseUrl = '';
 
   before(async () => {
-    seedDatabase(db);
+    db = await createDatabase({
+      connectionString: envConfig.testDatabaseUrl,
+      schema: testSchema,
+    });
+    await seedDatabase(db);
     const app = createApiApp(db, { rateLimitMax: 100 });
     server = http.createServer(app);
     await new Promise<void>((resolve) => {
@@ -76,19 +82,22 @@ describe('SKD CPNS 2026 Modular Backend Unit & Integration Suite', () => {
 
   after(async () => {
     await new Promise<void>((resolve) => server.close(() => resolve()));
-    db.close();
+    if (db) {
+      await db.query(`DROP SCHEMA IF EXISTS "${testSchema}" CASCADE`);
+      await db.close();
+    }
   });
 
-  it('seed is idempotent and contains full 110 SKD 2026 questions with required new subtopics', () => {
-    const firstCount = (db.prepare(`SELECT COUNT(*) AS c FROM questions`).get() as { c: number }).c;
-    const firstOptCount = (db.prepare(`SELECT COUNT(*) AS c FROM options`).get() as { c: number }).c;
-    const firstPkgCount = (db.prepare(`SELECT COUNT(*) AS c FROM packages`).get() as { c: number }).c;
+  it('seed is idempotent and contains full 110 SKD 2026 questions with required new subtopics', async () => {
+    const firstCount = (await db.query<{ c: number }>(`SELECT COUNT(*)::int AS c FROM questions`)).rows[0].c;
+    const firstOptCount = (await db.query<{ c: number }>(`SELECT COUNT(*)::int AS c FROM options`)).rows[0].c;
+    const firstPkgCount = (await db.query<{ c: number }>(`SELECT COUNT(*)::int AS c FROM packages`)).rows[0].c;
 
-    seedDatabase(db);
+    await seedDatabase(db);
 
-    const secondCount = (db.prepare(`SELECT COUNT(*) AS c FROM questions`).get() as { c: number }).c;
-    const secondOptCount = (db.prepare(`SELECT COUNT(*) AS c FROM options`).get() as { c: number }).c;
-    const secondPkgCount = (db.prepare(`SELECT COUNT(*) AS c FROM packages`).get() as { c: number }).c;
+    const secondCount = (await db.query<{ c: number }>(`SELECT COUNT(*)::int AS c FROM questions`)).rows[0].c;
+    const secondOptCount = (await db.query<{ c: number }>(`SELECT COUNT(*)::int AS c FROM options`)).rows[0].c;
+    const secondPkgCount = (await db.query<{ c: number }>(`SELECT COUNT(*)::int AS c FROM packages`)).rows[0].c;
 
     assert.equal(firstCount, 110);
     assert.equal(secondCount, 110);
@@ -96,9 +105,11 @@ describe('SKD CPNS 2026 Modular Backend Unit & Integration Suite', () => {
     assert.equal(secondOptCount, 550);
     assert.equal(firstPkgCount, secondPkgCount);
 
-    const bySubject = db
-      .prepare(`SELECT subject, COUNT(*) AS c FROM questions GROUP BY subject`)
-      .all() as { subject: string; c: number }[];
+    const bySubject = (
+      await db.query<{ subject: string; c: number }>(
+        `SELECT subject, COUNT(*)::int AS c FROM questions GROUP BY subject`
+      )
+    ).rows;
     const map = Object.fromEntries(bySubject.map((r) => [r.subject, r.c]));
     assert.deepEqual(map, { TWK: 30, TIU: 35, TKP: 45 });
 
@@ -109,17 +120,19 @@ describe('SKD CPNS 2026 Modular Backend Unit & Integration Suite', () => {
       'Adaptasi TIK',
     ];
     for (const topic of requiredTopics) {
-      const row = db
-        .prepare(`SELECT COUNT(*) AS c FROM questions WHERE topic = ?`)
-        .get(topic) as { c: number };
+      const row = (
+        await db.query<{ c: number }>(`SELECT COUNT(*)::int AS c FROM questions WHERE topic = $1`, [
+          topic,
+        ])
+      ).rows[0];
       assert.ok(row.c > 0, `Submateri ${topic} harus tersedia di bank soal`);
     }
 
-    const matrixWithAsset = db
-      .prepare(
+    const matrixWithAsset = (
+      await db.query<{ asset_path: string }>(
         `SELECT asset_path FROM questions WHERE topic = 'Penalaran Matriks' AND asset_path IS NOT NULL`
       )
-      .all() as { asset_path: string }[];
+    ).rows;
     assert.ok(matrixWithAsset.length >= 2);
   });
 
@@ -286,9 +299,11 @@ describe('SKD CPNS 2026 Modular Backend Unit & Integration Suite', () => {
     assert.equal(drillFinished.body.session.questionDistribution.TIU, 10);
 
     // 2. Topic drill clamps limit safely when limit exceeds available stock
-    const topicRow = db
-      .prepare(`SELECT COUNT(*) AS c FROM questions WHERE subject = 'TIU' AND topic = 'Penalaran Matriks'`)
-      .get() as { c: number };
+    const topicRow = (
+      await db.query<{ c: number }>(
+        `SELECT COUNT(*)::int AS c FROM questions WHERE subject = 'TIU' AND topic = 'Penalaran Matriks'`
+      )
+    ).rows[0];
     const clampedStart = await guest.request('/api/sessions/start', {
       method: 'POST',
       body: JSON.stringify({
@@ -315,12 +330,10 @@ describe('SKD CPNS 2026 Modular Backend Unit & Integration Suite', () => {
     // 4. Multi-topic selection with limit & shuffle
     const multiTopics = ['Penalaran Induktif', 'Penalaran Matriks'];
     const multiStock = (
-      db
-        .prepare(
-          `SELECT COUNT(*) AS c FROM questions WHERE subject = 'TIU' AND topic IN ('Penalaran Induktif', 'Penalaran Matriks')`
-        )
-        .get() as { c: number }
-    ).c;
+      await db.query<{ c: number }>(
+        `SELECT COUNT(*)::int AS c FROM questions WHERE subject = 'TIU' AND topic IN ('Penalaran Induktif', 'Penalaran Matriks')`
+      )
+    ).rows[0].c;
     const multiLimit = Math.min(4, multiStock);
 
     const multiStart = await guest.request('/api/sessions/start', {
@@ -356,9 +369,9 @@ describe('SKD CPNS 2026 Modular Backend Unit & Integration Suite', () => {
     }
 
     // 6. Full simulation package ignores limit/shuffle/topics and remains locked to 110 questions
-    const simPkg = db
-      .prepare(`SELECT id FROM packages WHERE mode = 'SIMULATION' LIMIT 1`)
-      .get() as { id: number };
+    const simPkg = (
+      await db.query<{ id: number }>(`SELECT id FROM packages WHERE mode = 'SIMULATION' LIMIT 1`)
+    ).rows[0];
     const simStart = await guest.request('/api/sessions/start', {
       method: 'POST',
       body: JSON.stringify({ packageId: simPkg.id, limit: 5, shuffle: true }),
@@ -368,30 +381,41 @@ describe('SKD CPNS 2026 Modular Backend Unit & Integration Suite', () => {
     assert.ok(simStart.body.session.expiresAt !== null);
   });
 
-  it('rejects answers after server deadline expires and auto-finalizes session', () => {
+  it('rejects answers after server deadline expires and auto-finalizes session', async () => {
     const { services } = createModularRoutes(db, { assetsDir: envConfig.questionAssetsDir });
     const owner: { userId: number | null; guestTokenHash: string | null } = {
       userId: null,
       guestTokenHash: 'expired-test-hash-0001',
     };
-    const simPkg = db
-      .prepare(`SELECT id FROM packages WHERE mode = 'SIMULATION' LIMIT 1`)
-      .get() as { id: number };
+    const simPkg = (
+      await db.query<{ id: number }>(`SELECT id FROM packages WHERE mode = 'SIMULATION' LIMIT 1`)
+    ).rows[0];
 
     const startTime = Date.UTC(2026, 5, 1, 8, 0, 0);
-    const started = services.sessionsService.startSession(owner, { packageId: simPkg.id }, startTime);
-    const firstQ = db
-      .prepare(`SELECT question_id FROM session_questions WHERE session_id = ? AND question_number = 1`)
-      .get(started.id) as { question_id: number };
-    const firstOpt = db
-      .prepare(`SELECT id FROM options WHERE question_id = ? LIMIT 1`)
-      .get(firstQ.question_id) as { id: number };
+    const started = await services.sessionsService.startSession(
+      owner,
+      { packageId: simPkg.id },
+      startTime
+    );
+    const firstQ = (
+      await db.query<{ question_id: number }>(
+        `SELECT question_id FROM session_questions WHERE session_id = $1 AND question_number = 1`,
+        [started.id]
+      )
+    ).rows[0];
+    const firstOpt = (
+      await db.query<{ id: number }>(
+        `SELECT id FROM options WHERE question_id = $1 LIMIT 1`,
+        [firstQ.question_id]
+      )
+    ).rows[0];
 
     const afterExpiry = startTime + 101 * 60 * 1000;
-    const onExpired = (o: typeof owner, sid: string, now: number) =>
-      services.resultsService.finishSession(o, sid, now);
+    const onExpired = async (o: typeof owner, sid: string, now: number) => {
+      await services.resultsService.finishSession(o, sid, now);
+    };
 
-    assert.throws(
+    await assert.rejects(
       () =>
         services.answersService.saveAnswer(
           owner,
@@ -404,7 +428,7 @@ describe('SKD CPNS 2026 Modular Backend Unit & Integration Suite', () => {
       (err: any) => err.status === 409 && err.code === 'SESSION_EXPIRED'
     );
 
-    const summary = services.resultsService.finishSession(owner, started.id, afterExpiry);
+    const summary = await services.resultsService.finishSession(owner, started.id, afterExpiry);
     assert.equal(summary.status, 'FINISHED');
   });
 

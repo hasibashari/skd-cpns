@@ -1,4 +1,4 @@
-import type Database from 'better-sqlite3';
+import type { DatabasePool, QueryExecutor } from '../../infrastructure/database/connection.js';
 import type { OptionKey, PackageMode, SubjectCode } from '../../shared/constants/policy.js';
 
 export interface SessionRecord {
@@ -38,97 +38,24 @@ export interface ActiveSessionOptionRecord {
   content: string;
 }
 
-export function createSessionsRepository(db: Database.Database) {
-  const findByIdStmt = db.prepare(`SELECT * FROM exam_sessions WHERE id = ?`);
-
-  const insertSessionStmt = db.prepare(`
-    INSERT INTO exam_sessions (
-      id, user_id, guest_token_hash, package_id, title, mode,
-      subject_filter, topic_filter, status, started_at, expires_at, policy_version
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'IN_PROGRESS', ?, ?, ?)
-  `);
-
-  const insertSessionQuestionStmt = db.prepare(`
-    INSERT INTO session_questions (session_id, question_id, question_number)
-    VALUES (?, ?, ?)
-  `);
-
-  const checkQuestionInSessionStmt = db.prepare(
-    `SELECT 1 FROM session_questions WHERE session_id = ? AND question_id = ?`
-  );
-
-  // Strictly excludes score, is_correct, and explanation columns for active sessions
-  const findActiveQuestionsStmt = db.prepare(`
-    SELECT
-      sq.question_number,
-      q.id,
-      q.subject,
-      q.topic,
-      q.content,
-      q.asset_path
-    FROM session_questions sq
-    JOIN questions q ON q.id = sq.question_id
-    WHERE sq.session_id = ?
-    ORDER BY sq.question_number ASC
-  `);
-
-  // Strictly excludes score column for active sessions
-  const findActiveOptionsStmt = db.prepare(`
-    SELECT
-      o.id,
-      o.question_id,
-      o.option_key,
-      o.content
-    FROM options o
-    JOIN session_questions sq ON sq.question_id = o.question_id
-    WHERE sq.session_id = ?
-    ORDER BY o.option_key ASC
-  `);
-
-  const findByUserStmt = db.prepare(`
-    SELECT * FROM exam_sessions
-    WHERE user_id = ?
-    ORDER BY COALESCE(finished_at, started_at) DESC
-  `);
-
-  const findByGuestStmt = db.prepare(`
-    SELECT * FROM exam_sessions
-    WHERE user_id IS NULL AND guest_token_hash = ?
-    ORDER BY COALESCE(finished_at, started_at) DESC
-  `);
-
-  const countQuestionsStmt = db.prepare(
-    `SELECT COUNT(*) AS total_questions FROM session_questions WHERE session_id = ?`
-  );
-
-  const countBySubjectStmt = db.prepare(`
-    SELECT q.subject, COUNT(*) AS cnt
-    FROM session_questions sq
-    JOIN questions q ON q.id = sq.question_id
-    WHERE sq.session_id = ?
-    GROUP BY q.subject
-  `);
-
-  const markFinishedStmt = db.prepare(`
-    UPDATE exam_sessions
-    SET status = 'FINISHED',
-        finished_at = ?,
-        score_twk = ?,
-        score_tiu = ?,
-        score_tkp = ?,
-        total_score = ?,
-        is_passed = ?
-    WHERE id = ? AND status = 'IN_PROGRESS'
-  `);
-
+export function createSessionsRepository(db: DatabasePool) {
   return {
     db,
 
-    findById(sessionId: string): SessionRecord | undefined {
-      return findByIdStmt.get(sessionId) as SessionRecord | undefined;
+    async findById(
+      sessionId: string,
+      executor: QueryExecutor = db,
+      forUpdate = false
+    ): Promise<SessionRecord | undefined> {
+      const suffix = forUpdate ? ' FOR UPDATE' : '';
+      const { rows } = await executor.query<SessionRecord>(
+        `SELECT * FROM exam_sessions WHERE id = $1${suffix}`,
+        [sessionId]
+      );
+      return rows[0];
     },
 
-    createSessionWithSnapshot(input: {
+    async createSessionWithSnapshot(input: {
       id: string;
       userId: number | null;
       guestTokenHash: string | null;
@@ -141,81 +68,160 @@ export function createSessionsRepository(db: Database.Database) {
       expiresAt: string | null;
       policyVersion: string;
       questionIds: number[];
-    }): void {
-      const tx = db.transaction(() => {
-        insertSessionStmt.run(
-          input.id,
-          input.userId,
-          input.guestTokenHash,
-          input.packageId,
-          input.title,
-          input.mode,
-          input.subjectFilter,
-          input.topicFilter,
-          input.startedAt,
-          input.expiresAt,
-          input.policyVersion
+    }): Promise<void> {
+      await db.withTransaction(async (client) => {
+        await client.query(
+          `INSERT INTO exam_sessions (
+            id, user_id, guest_token_hash, package_id, title, mode,
+            subject_filter, topic_filter, status, started_at, expires_at, policy_version
+          ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, 'IN_PROGRESS', $9, $10, $11)`,
+          [
+            input.id,
+            input.userId,
+            input.guestTokenHash,
+            input.packageId,
+            input.title,
+            input.mode,
+            input.subjectFilter,
+            input.topicFilter,
+            input.startedAt,
+            input.expiresAt,
+            input.policyVersion,
+          ]
         );
-        input.questionIds.forEach((qId, idx) => {
-          insertSessionQuestionStmt.run(input.id, qId, idx + 1);
-        });
+
+        for (let idx = 0; idx < input.questionIds.length; idx++) {
+          await client.query(
+            `INSERT INTO session_questions (session_id, question_id, question_number)
+             VALUES ($1, $2, $3)`,
+            [input.id, input.questionIds[idx], idx + 1]
+          );
+        }
       });
-      tx();
     },
 
-    hasQuestion(sessionId: string, questionId: number): boolean {
-      return Boolean(checkQuestionInSessionStmt.get(sessionId, questionId));
+    async hasQuestion(sessionId: string, questionId: number): Promise<boolean> {
+      const { rows } = await db.query(
+        `SELECT 1 FROM session_questions WHERE session_id = $1 AND question_id = $2`,
+        [sessionId, questionId]
+      );
+      return rows.length > 0;
     },
 
-    findActiveQuestions(sessionId: string): ActiveSessionQuestionRecord[] {
-      return findActiveQuestionsStmt.all(sessionId) as ActiveSessionQuestionRecord[];
+    async findActiveQuestions(sessionId: string): Promise<ActiveSessionQuestionRecord[]> {
+      // Strictly excludes score, is_correct, and explanation columns for active sessions
+      const { rows } = await db.query<ActiveSessionQuestionRecord>(
+        `SELECT
+          sq.question_number,
+          q.id,
+          q.subject,
+          q.topic,
+          q.content,
+          q.asset_path
+        FROM session_questions sq
+        JOIN questions q ON q.id = sq.question_id
+        WHERE sq.session_id = $1
+        ORDER BY sq.question_number ASC`,
+        [sessionId]
+      );
+      return rows;
     },
 
-    findActiveOptions(sessionId: string): ActiveSessionOptionRecord[] {
-      return findActiveOptionsStmt.all(sessionId) as ActiveSessionOptionRecord[];
+    async findActiveOptions(sessionId: string): Promise<ActiveSessionOptionRecord[]> {
+      // Strictly excludes score column for active sessions
+      const { rows } = await db.query<ActiveSessionOptionRecord>(
+        `SELECT
+          o.id,
+          o.question_id,
+          o.option_key,
+          o.content
+        FROM options o
+        JOIN session_questions sq ON sq.question_id = o.question_id
+        WHERE sq.session_id = $1
+        ORDER BY o.option_key ASC`,
+        [sessionId]
+      );
+      return rows;
     },
 
-    findByUserId(userId: number): SessionRecord[] {
-      return findByUserStmt.all(userId) as SessionRecord[];
+    async findByUserId(userId: number): Promise<SessionRecord[]> {
+      const { rows } = await db.query<SessionRecord>(
+        `SELECT * FROM exam_sessions
+         WHERE user_id = $1
+         ORDER BY COALESCE(finished_at, started_at) DESC`,
+        [userId]
+      );
+      return rows;
     },
 
-    findByGuestTokenHash(guestTokenHash: string): SessionRecord[] {
-      return findByGuestStmt.all(guestTokenHash) as SessionRecord[];
+    async findByGuestTokenHash(guestTokenHash: string): Promise<SessionRecord[]> {
+      const { rows } = await db.query<SessionRecord>(
+        `SELECT * FROM exam_sessions
+         WHERE user_id IS NULL AND guest_token_hash = $1
+         ORDER BY COALESCE(finished_at, started_at) DESC`,
+        [guestTokenHash]
+      );
+      return rows;
     },
 
-    getQuestionDistribution(sessionId: string): {
+    async getQuestionDistribution(
+      sessionId: string,
+      executor: QueryExecutor = db
+    ): Promise<{
       totalQuestions: number;
       distribution: Record<SubjectCode, number>;
-    } {
-      const totalRow = countQuestionsStmt.get(sessionId) as { total_questions: number };
-      const subjectRows = countBySubjectStmt.all(sessionId) as {
-        subject: SubjectCode;
-        cnt: number;
-      }[];
+    }> {
+      const totalRes = await executor.query<{ total_questions: number }>(
+        `SELECT COUNT(*)::int AS total_questions FROM session_questions WHERE session_id = $1`,
+        [sessionId]
+      );
+      const subjectRes = await executor.query<{ subject: SubjectCode; cnt: number }>(
+        `SELECT q.subject, COUNT(*)::int AS cnt
+         FROM session_questions sq
+         JOIN questions q ON q.id = sq.question_id
+         WHERE sq.session_id = $1
+         GROUP BY q.subject`,
+        [sessionId]
+      );
+
       const distribution: Record<SubjectCode, number> = { TWK: 0, TIU: 0, TKP: 0 };
-      for (const r of subjectRows) {
+      for (const r of subjectRes.rows) {
         distribution[r.subject] = r.cnt;
       }
-      return { totalQuestions: totalRow.total_questions, distribution };
+      return { totalQuestions: totalRes.rows[0].total_questions, distribution };
     },
 
-    markFinished(input: {
-      sessionId: string;
-      finishedAt: string;
-      scoreTwk: number;
-      scoreTiu: number;
-      scoreTkp: number;
-      totalScore: number;
-      isPassed: number | null;
-    }): void {
-      markFinishedStmt.run(
-        input.finishedAt,
-        input.scoreTwk,
-        input.scoreTiu,
-        input.scoreTkp,
-        input.totalScore,
-        input.isPassed,
-        input.sessionId
+    async markFinished(
+      input: {
+        sessionId: string;
+        finishedAt: string;
+        scoreTwk: number;
+        scoreTiu: number;
+        scoreTkp: number;
+        totalScore: number;
+        isPassed: number | null;
+      },
+      executor: QueryExecutor = db
+    ): Promise<void> {
+      await executor.query(
+        `UPDATE exam_sessions
+         SET status = 'FINISHED',
+             finished_at = $1,
+             score_twk = $2,
+             score_tiu = $3,
+             score_tkp = $4,
+             total_score = $5,
+             is_passed = $6
+         WHERE id = $7 AND status = 'IN_PROGRESS'`,
+        [
+          input.finishedAt,
+          input.scoreTwk,
+          input.scoreTiu,
+          input.scoreTkp,
+          input.totalScore,
+          input.isPassed,
+          input.sessionId,
+        ]
       );
     },
   };

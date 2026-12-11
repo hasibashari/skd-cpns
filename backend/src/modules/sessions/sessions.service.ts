@@ -1,5 +1,5 @@
 import crypto from 'crypto';
-import type Database from 'better-sqlite3';
+import type { DatabasePool, QueryExecutor } from '../../infrastructure/database/connection.js';
 import { SKD_2026_POLICY, type OptionKey, type SubjectCode } from '../../shared/constants/policy.js';
 import { AppError } from '../../shared/errors/AppError.js';
 import type { SessionOwner } from '../../shared/types/identity.js';
@@ -9,16 +9,16 @@ import { createSessionsRepository, type SessionRecord } from './sessions.reposit
 
 export type SavedAnswersLookup = (
   sessionId: string
-) => Record<number, { selectedOptionId: number | null; optionKey: OptionKey | null }>;
+) => Promise<Record<number, { selectedOptionId: number | null; optionKey: OptionKey | null }>>;
 
 export type ExpireSessionCallback = (
   owner: SessionOwner,
   sessionId: string,
   nowMs: number
-) => void;
+) => Promise<void> | void;
 
 export function createSessionsService(
-  db: Database.Database,
+  db: DatabasePool,
   deps: {
     packagesService: PackagesService;
     practiceService: PracticeService;
@@ -26,8 +26,8 @@ export function createSessionsService(
 ) {
   const repo = createSessionsRepository(db);
 
-  function verifyOwnership(owner: SessionOwner, sessionId: string): SessionRecord {
-    const session = repo.findById(sessionId);
+  async function verifyOwnership(owner: SessionOwner, sessionId: string): Promise<SessionRecord> {
+    const session = await repo.findById(sessionId);
     if (!session) {
       throw new AppError(404, 'SESSION_NOT_FOUND', 'Sesi ujian tidak ditemukan.');
     }
@@ -52,31 +52,34 @@ export function createSessionsService(
 
     verifyOwnership,
 
-    findById(sessionId: string) {
-      return repo.findById(sessionId);
+    async findById(sessionId: string, executor?: QueryExecutor, forUpdate = false) {
+      return repo.findById(sessionId, executor, forUpdate);
     },
 
-    hasQuestion(sessionId: string, questionId: number): boolean {
+    async hasQuestion(sessionId: string, questionId: number): Promise<boolean> {
       return repo.hasQuestion(sessionId, questionId);
     },
 
-    getQuestionDistribution(sessionId: string) {
-      return repo.getQuestionDistribution(sessionId);
+    async getQuestionDistribution(sessionId: string, executor?: QueryExecutor) {
+      return repo.getQuestionDistribution(sessionId, executor);
     },
 
-    markFinished(input: {
-      sessionId: string;
-      finishedAt: string;
-      scoreTwk: number;
-      scoreTiu: number;
-      scoreTkp: number;
-      totalScore: number;
-      isPassed: number | null;
-    }) {
-      repo.markFinished(input);
+    async markFinished(
+      input: {
+        sessionId: string;
+        finishedAt: string;
+        scoreTwk: number;
+        scoreTiu: number;
+        scoreTkp: number;
+        totalScore: number;
+        isPassed: number | null;
+      },
+      executor?: QueryExecutor
+    ) {
+      await repo.markFinished(input, executor);
     },
 
-    listOwnedSessions(owner: SessionOwner): SessionRecord[] {
+    async listOwnedSessions(owner: SessionOwner): Promise<SessionRecord[]> {
       if (owner.userId !== null) {
         return repo.findByUserId(owner.userId);
       }
@@ -86,7 +89,7 @@ export function createSessionsService(
       return [];
     },
 
-    startSession(
+    async startSession(
       owner: SessionOwner,
       input: {
         packageId?: number;
@@ -105,12 +108,12 @@ export function createSessionsService(
 
       let resolved =
         input.packageId !== undefined || input.packageSlug !== undefined
-          ? deps.packagesService.resolvePackageQuestionSet({
+          ? await deps.packagesService.resolvePackageQuestionSet({
               packageId: input.packageId,
               packageSlug: input.packageSlug,
             })
           : input.subject
-          ? deps.practiceService.resolvePracticeQuestionSet({
+          ? await deps.practiceService.resolvePracticeQuestionSet({
               subject: input.subject,
               topic: input.topic,
               topics: input.topics,
@@ -126,7 +129,7 @@ export function createSessionsService(
         resolved.subjectFilter &&
         (input.topics !== undefined || input.limit !== undefined || input.shuffle !== undefined)
       ) {
-        resolved = deps.practiceService.resolvePracticeQuestionSet({
+        resolved = await deps.practiceService.resolvePracticeQuestionSet({
           subject: resolved.subjectFilter,
           topic: resolved.topicFilter,
           topics: input.topics,
@@ -150,7 +153,7 @@ export function createSessionsService(
           ? new Date(nowMs + resolved.durationSeconds * 1000).toISOString()
           : null;
 
-      repo.createSessionWithSnapshot({
+      await repo.createSessionWithSnapshot({
         id: sessionId,
         userId: owner.userId,
         guestTokenHash: owner.userId === null ? owner.guestTokenHash : null,
@@ -177,7 +180,7 @@ export function createSessionsService(
       };
     },
 
-    getActiveSession(
+    async getActiveSession(
       owner: SessionOwner,
       sessionId: string,
       callbacks: {
@@ -186,15 +189,15 @@ export function createSessionsService(
       },
       nowMs: number = Date.now()
     ) {
-      let session = verifyOwnership(owner, sessionId);
+      let session = await verifyOwnership(owner, sessionId);
 
       if (
         session.status === 'IN_PROGRESS' &&
         session.expires_at !== null &&
         nowMs >= Date.parse(session.expires_at)
       ) {
-        callbacks.onExpired?.(owner, sessionId, nowMs);
-        session = verifyOwnership(owner, sessionId);
+        await callbacks.onExpired?.(owner, sessionId, nowMs);
+        session = await verifyOwnership(owner, sessionId);
       }
 
       const remainingSeconds =
@@ -202,8 +205,11 @@ export function createSessionsService(
           ? Math.max(0, Math.ceil((Date.parse(session.expires_at) - nowMs) / 1000))
           : null;
 
-      const questionRows = repo.findActiveQuestions(sessionId);
-      const optionRows = repo.findActiveOptions(sessionId);
+      const [questionRows, optionRows, answers] = await Promise.all([
+        repo.findActiveQuestions(sessionId),
+        repo.findActiveOptions(sessionId),
+        callbacks.getSavedAnswers(sessionId),
+      ]);
 
       const optionsByQ = new Map<
         number,
@@ -218,8 +224,6 @@ export function createSessionsService(
         });
         optionsByQ.set(opt.question_id, arr);
       }
-
-      const answers = callbacks.getSavedAnswers(sessionId);
 
       return {
         id: session.id,

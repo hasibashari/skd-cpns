@@ -1,9 +1,11 @@
+import 'dotenv/config';
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { createDatabase } from '../src/infrastructure/database/connection.js';
+import { envConfig } from '../src/app/config/env.js';
 import {
   ALL_SEED_QUESTIONS,
   loadSeedData,
@@ -34,7 +36,7 @@ describe('Modular JSON Seed Loader & Validation', () => {
     assert.ok(assetQuestions.every((q) => q.assetPath?.startsWith('/images/questions/')));
   });
 
-  it('recursively loads nested JSON question files in subdirectories', () => {
+  it('recursively loads nested JSON question files in subdirectories', async () => {
     const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'skd-seed-recursive-'));
     try {
       const nestedDir = path.join(tmpDir, 'questions', 'twk');
@@ -77,17 +79,25 @@ describe('Modular JSON Seed Loader & Validation', () => {
         ])
       );
 
-      const db = createDatabase(':memory:');
+      const testSchema = `test_seed_1_${Date.now()}`;
+      const db = await createDatabase({
+        connectionString: envConfig.testDatabaseUrl,
+        schema: testSchema,
+      });
       try {
-        const res = seedDatabase(db, tmpDir);
+        const res = await seedDatabase(db, tmpDir);
         assert.deepEqual(res, { questionsSeeded: 1, packagesSeeded: 1 });
-        const row = db
-          .prepare(`SELECT difficulty, asset_path FROM questions WHERE slug = ?`)
-          .get('twk-nested-001') as { difficulty: string; asset_path: string | null };
+        const row = (
+          await db.query<{ difficulty: string; asset_path: string | null }>(
+            `SELECT difficulty, asset_path FROM questions WHERE slug = $1`,
+            ['twk-nested-001']
+          )
+        ).rows[0];
         assert.equal(row.difficulty, 'SEDANG');
         assert.equal(row.asset_path, null);
       } finally {
-        db.close();
+        await db.query(`DROP SCHEMA IF EXISTS "${testSchema}" CASCADE`);
+        await db.close();
       }
     } finally {
       fs.rmSync(tmpDir, { recursive: true, force: true });
@@ -135,7 +145,7 @@ describe('Modular JSON Seed Loader & Validation', () => {
     assert.throws(() => validateSeedData(badSimDist), /distribusi soal/i);
   });
 
-  it('validates before starting DB transaction so invalid data writes nothing', () => {
+  it('validates before starting DB transaction so invalid data writes nothing', async () => {
     const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'skd-seed-invalid-'));
     try {
       fs.mkdirSync(path.join(tmpDir, 'questions'), { recursive: true });
@@ -161,13 +171,20 @@ describe('Modular JSON Seed Loader & Validation', () => {
       );
       fs.writeFileSync(path.join(tmpDir, 'packages', 'packages.json'), JSON.stringify([]));
 
-      const db = createDatabase(':memory:');
+      const testSchema = `test_seed_2_${Date.now()}`;
+      const db = await createDatabase({
+        connectionString: envConfig.testDatabaseUrl,
+        schema: testSchema,
+      });
       try {
-        assert.throws(() => seedDatabase(db, tmpDir), /1 opsi skor 5/i);
-        const count = (db.prepare(`SELECT COUNT(*) AS c FROM questions`).get() as { c: number }).c;
+        await assert.rejects(() => seedDatabase(db, tmpDir), /1 opsi skor 5/i);
+        const count = (
+          await db.query<{ c: number }>(`SELECT COUNT(*)::int AS c FROM questions`)
+        ).rows[0].c;
         assert.equal(count, 0);
       } finally {
-        db.close();
+        await db.query(`DROP SCHEMA IF EXISTS "${testSchema}" CASCADE`);
+        await db.close();
       }
     } finally {
       fs.rmSync(tmpDir, { recursive: true, force: true });

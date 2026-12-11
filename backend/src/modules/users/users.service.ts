@@ -1,20 +1,20 @@
-import type Database from 'better-sqlite3';
+import type { DatabasePool } from '../../infrastructure/database/connection.js';
 import { createUsersRepository } from './users.repository.js';
 
-export function createUsersService(db: Database.Database) {
+export function createUsersService(db: DatabasePool) {
   const repo = createUsersRepository(db);
 
   return {
-    getPublicUserById(id: number) {
-      return repo.findPublicById(id) ?? null;
+    async getPublicUserById(id: number) {
+      return (await repo.findPublicById(id)) ?? null;
     },
-    findUserWithPasswordByEmail(email: string) {
-      return repo.findByEmailWithHash(email) ?? null;
+    async findUserWithPasswordByEmail(email: string) {
+      return (await repo.findByEmailWithHash(email)) ?? null;
     },
-    isEmailRegistered(email: string): boolean {
+    async isEmailRegistered(email: string): Promise<boolean> {
       return repo.existsByEmail(email);
     },
-    createUser(input: { name: string; email: string; passwordHash: string }) {
+    async createUser(input: { name: string; email: string; passwordHash: string }) {
       return repo.createUser(input.name, input.email, input.passwordHash);
     },
   };

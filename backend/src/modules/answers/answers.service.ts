@@ -1,4 +1,4 @@
-import type Database from 'better-sqlite3';
+import type { DatabasePool, QueryExecutor } from '../../infrastructure/database/connection.js';
 import type { OptionKey, SubjectCode } from '../../shared/constants/policy.js';
 import { AppError } from '../../shared/errors/AppError.js';
 import type { SessionOwner } from '../../shared/types/identity.js';
@@ -7,7 +7,7 @@ import type { ExpireSessionCallback, SessionsService } from '../sessions/index.j
 import { createAnswersRepository } from './answers.repository.js';
 
 export function createAnswersService(
-  db: Database.Database,
+  db: DatabasePool,
   deps: {
     sessionsService: SessionsService;
     questionsService: QuestionsService;
@@ -16,7 +16,7 @@ export function createAnswersService(
   const repo = createAnswersRepository(db);
 
   return {
-    saveAnswer(
+    async saveAnswer(
       owner: SessionOwner,
       sessionId: string,
       questionId: number,
@@ -32,7 +32,7 @@ export function createAnswersService(
         );
       }
 
-      const session = deps.sessionsService.verifyOwnership(owner, sessionId);
+      const session = await deps.sessionsService.verifyOwnership(owner, sessionId);
 
       if (session.status !== 'IN_PROGRESS') {
         throw new AppError(
@@ -43,7 +43,7 @@ export function createAnswersService(
       }
 
       if (session.expires_at !== null && nowMs > Date.parse(session.expires_at)) {
-        onExpired?.(owner, sessionId, nowMs);
+        await onExpired?.(owner, sessionId, nowMs);
         throw new AppError(
           409,
           'SESSION_EXPIRED',
@@ -51,7 +51,7 @@ export function createAnswersService(
         );
       }
 
-      if (!deps.sessionsService.hasQuestion(sessionId, questionId)) {
+      if (!(await deps.sessionsService.hasQuestion(sessionId, questionId))) {
         throw new AppError(
           400,
           'QUESTION_NOT_IN_SESSION',
@@ -59,13 +59,13 @@ export function createAnswersService(
         );
       }
 
-      const opt = deps.questionsService.verifyOptionBelongsToQuestion(
+      const opt = await deps.questionsService.verifyOptionBelongsToQuestion(
         selectedOptionId,
         questionId
       );
 
       const answeredAt = new Date(nowMs).toISOString();
-      repo.upsertAnswer(sessionId, questionId, selectedOptionId, answeredAt);
+      await repo.upsertAnswer(sessionId, questionId, selectedOptionId, answeredAt);
 
       return {
         sessionId,
@@ -73,12 +73,12 @@ export function createAnswersService(
         selectedOptionId: opt.id,
         optionKey: opt.option_key,
         answeredAt,
-        answeredCount: repo.countAnswered(sessionId),
+        answeredCount: await repo.countAnswered(sessionId),
       };
     },
 
-    getSavedAnswersMap(sessionId: string) {
-      const rows = repo.findSavedBySession(sessionId);
+    async getSavedAnswersMap(sessionId: string) {
+      const rows = await repo.findSavedBySession(sessionId);
       const answers: Record<
         number,
         { selectedOptionId: number | null; optionKey: OptionKey | null }
@@ -94,12 +94,15 @@ export function createAnswersService(
       return answers;
     },
 
-    countAnswered(sessionId: string): number {
-      return repo.countAnswered(sessionId);
+    async countAnswered(sessionId: string, executor?: QueryExecutor): Promise<number> {
+      return repo.countAnswered(sessionId, executor);
     },
 
-    calculateSubtestScores(sessionId: string): Record<SubjectCode, number> {
-      const rows = repo.sumScoresBySubject(sessionId);
+    async calculateSubtestScores(
+      sessionId: string,
+      executor?: QueryExecutor
+    ): Promise<Record<SubjectCode, number>> {
+      const rows = await repo.sumScoresBySubject(sessionId, executor);
       const scores: Record<SubjectCode, number> = { TWK: 0, TIU: 0, TKP: 0 };
       for (const r of rows) {
         scores[r.subject] = Number(r.subtotal) || 0;

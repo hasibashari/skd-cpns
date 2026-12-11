@@ -1,4 +1,4 @@
-import type Database from 'better-sqlite3';
+import type { DatabasePool } from '../../infrastructure/database/connection.js';
 import type { OptionKey, SubjectCode } from '../../shared/constants/policy.js';
 
 export interface ReviewQuestionRecord {
@@ -20,45 +20,45 @@ export interface ReviewOptionRecord {
   score: number;
 }
 
-export function createReviewRepository(db: Database.Database) {
-  const findReviewQuestionsStmt = db.prepare(`
-    SELECT
-      sq.question_number,
-      q.id,
-      q.subject,
-      q.topic,
-      q.content,
-      q.explanation,
-      q.asset_path,
-      ua.selected_option_id
-    FROM session_questions sq
-    JOIN questions q ON q.id = sq.question_id
-    LEFT JOIN user_answers ua
-      ON ua.session_id = sq.session_id AND ua.question_id = sq.question_id
-    WHERE sq.session_id = ?
-    ORDER BY sq.question_number ASC
-  `);
-
-  const findReviewOptionsStmt = db.prepare(`
-    SELECT
-      o.id,
-      o.question_id,
-      o.option_key,
-      o.content,
-      o.score
-    FROM options o
-    JOIN session_questions sq ON sq.question_id = o.question_id
-    WHERE sq.session_id = ?
-    ORDER BY o.option_key ASC
-  `);
-
+export function createReviewRepository(db: DatabasePool) {
   return {
-    findReviewQuestions(sessionId: string): ReviewQuestionRecord[] {
-      return findReviewQuestionsStmt.all(sessionId) as ReviewQuestionRecord[];
+    async findReviewQuestions(sessionId: string): Promise<ReviewQuestionRecord[]> {
+      const { rows } = await db.query<ReviewQuestionRecord>(
+        `SELECT
+          sq.question_number,
+          q.id,
+          q.subject,
+          q.topic,
+          q.content,
+          q.explanation,
+          q.asset_path,
+          ua.selected_option_id
+        FROM session_questions sq
+        JOIN questions q ON q.id = sq.question_id
+        LEFT JOIN user_answers ua
+          ON ua.session_id = sq.session_id AND ua.question_id = sq.question_id
+        WHERE sq.session_id = $1
+        ORDER BY sq.question_number ASC`,
+        [sessionId]
+      );
+      return rows;
     },
 
-    findReviewOptions(sessionId: string): ReviewOptionRecord[] {
-      return findReviewOptionsStmt.all(sessionId) as ReviewOptionRecord[];
+    async findReviewOptions(sessionId: string): Promise<ReviewOptionRecord[]> {
+      const { rows } = await db.query<ReviewOptionRecord>(
+        `SELECT
+          o.id,
+          o.question_id,
+          o.option_key,
+          o.content,
+          o.score
+        FROM options o
+        JOIN session_questions sq ON sq.question_id = o.question_id
+        WHERE sq.session_id = $1
+        ORDER BY o.option_key ASC`,
+        [sessionId]
+      );
+      return rows;
     },
   };
 }

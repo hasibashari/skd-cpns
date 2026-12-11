@@ -1,40 +1,128 @@
-import Database from 'better-sqlite3';
-import fs from 'fs';
-import path from 'path';
+import { Pool, type PoolClient, type QueryResult, type QueryResultRow } from 'pg';
 import { envConfig } from '../../app/config/env.js';
 
-export function createDatabase(dbPath?: string): Database.Database {
-  const resolvedPath = dbPath || envConfig.sqliteDbPath;
+export interface QueryExecutor {
+  query<T extends QueryResultRow = QueryResultRow>(
+    text: string,
+    values?: unknown[]
+  ): Promise<QueryResult<T>>;
+}
 
-  if (resolvedPath !== ':memory:') {
-    const dir = path.dirname(resolvedPath);
-    if (!fs.existsSync(dir)) {
-      fs.mkdirSync(dir, { recursive: true });
+export interface DatabasePool extends QueryExecutor {
+  pool: Pool;
+  withTransaction<T>(fn: (client: PoolClient) => Promise<T>): Promise<T>;
+  close(): Promise<void>;
+}
+
+export interface CreateDatabaseOptions {
+  connectionString?: string;
+  schema?: string;
+}
+
+function validateIdentifier(name: string): string {
+  if (!/^[a-zA-Z_][a-zA-Z0-9_]*$/.test(name)) {
+    throw new Error(`Invalid PostgreSQL schema identifier: ${name}`);
+  }
+  return name;
+}
+
+function shouldUseSsl(connectionString: string): boolean {
+  return (
+    connectionString.includes('sslmode=require') ||
+    connectionString.includes('neon.tech') ||
+    envConfig.isProduction
+  );
+}
+
+export async function createDatabase(
+  options: CreateDatabaseOptions | string = {}
+): Promise<DatabasePool> {
+  const opts: CreateDatabaseOptions =
+    typeof options === 'string' ? { connectionString: options } : options;
+
+  const connectionString = opts.connectionString || envConfig.databaseUrl;
+  if (!connectionString) {
+    throw new Error(
+      'DATABASE_URL belum dikonfigurasi. Pastikan variabel environment DATABASE_URL terisi.'
+    );
+  }
+
+  const schema = opts.schema ? validateIdentifier(opts.schema) : undefined;
+
+  const pool = new Pool({
+    connectionString,
+    ssl: shouldUseSsl(connectionString) ? { rejectUnauthorized: false } : undefined,
+    max: schema ? 1 : 10,
+  });
+
+  if (schema) {
+    const setupClient = await pool.connect();
+    try {
+      await setupClient.query(`CREATE SCHEMA IF NOT EXISTS "${schema}"`);
+      await setupClient.query(`SET search_path TO "${schema}", public`);
+    } finally {
+      setupClient.release();
     }
   }
 
-  const db = new Database(resolvedPath);
-  db.pragma('foreign_keys = ON');
-  if (resolvedPath !== ':memory:') {
-    db.pragma('journal_mode = WAL');
-  }
+  const db: DatabasePool = {
+    pool,
 
-  initSchema(db);
+    async query<T extends QueryResultRow = QueryResultRow>(
+      text: string,
+      values?: unknown[]
+    ): Promise<QueryResult<T>> {
+      if (schema) {
+        const client = await pool.connect();
+        try {
+          await client.query(`SET search_path TO "${schema}", public`);
+          return await client.query<T>(text, values);
+        } finally {
+          client.release();
+        }
+      }
+      return pool.query<T>(text, values);
+    },
+
+    async withTransaction<T>(fn: (client: PoolClient) => Promise<T>): Promise<T> {
+      const client = await pool.connect();
+      try {
+        await client.query('BEGIN');
+        if (schema) {
+          await client.query(`SET LOCAL search_path TO "${schema}", public`);
+        }
+        const result = await fn(client);
+        await client.query('COMMIT');
+        return result;
+      } catch (err) {
+        await client.query('ROLLBACK');
+        throw err;
+      } finally {
+        client.release();
+      }
+    },
+
+    async close(): Promise<void> {
+      await pool.end();
+    },
+  };
+
+  await initSchema(db);
   return db;
 }
 
-export function initSchema(db: Database.Database): void {
-  db.exec(`
+export async function initSchema(db: QueryExecutor): Promise<void> {
+  await db.query(`
     CREATE TABLE IF NOT EXISTS users (
-      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      id SERIAL PRIMARY KEY,
       name TEXT NOT NULL,
       email TEXT NOT NULL UNIQUE,
       password_hash TEXT NOT NULL,
-      created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+      created_at TEXT NOT NULL DEFAULT (to_char(NOW() AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.MS"Z"'))
     );
 
     CREATE TABLE IF NOT EXISTS packages (
-      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      id SERIAL PRIMARY KEY,
       slug TEXT NOT NULL UNIQUE,
       title TEXT NOT NULL,
       description TEXT NOT NULL,
@@ -45,11 +133,11 @@ export function initSchema(db: Database.Database): void {
       question_count INTEGER NOT NULL DEFAULT 0,
       policy_version TEXT NOT NULL,
       is_active INTEGER NOT NULL DEFAULT 1,
-      created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+      created_at TEXT NOT NULL DEFAULT (to_char(NOW() AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.MS"Z"'))
     );
 
     CREATE TABLE IF NOT EXISTS questions (
-      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      id SERIAL PRIMARY KEY,
       slug TEXT NOT NULL UNIQUE,
       subject TEXT NOT NULL CHECK (subject IN ('TWK', 'TIU', 'TKP')),
       topic TEXT NOT NULL,
@@ -59,7 +147,7 @@ export function initSchema(db: Database.Database): void {
       asset_path TEXT,
       source_reference TEXT NOT NULL DEFAULT 'Bank Soal Internal SKD 2026',
       content_status TEXT NOT NULL DEFAULT 'PUBLISHED',
-      created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+      created_at TEXT NOT NULL DEFAULT (to_char(NOW() AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.MS"Z"'))
     );
 
     CREATE TABLE IF NOT EXISTS package_questions (
@@ -72,7 +160,7 @@ export function initSchema(db: Database.Database): void {
     );
 
     CREATE TABLE IF NOT EXISTS options (
-      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      id SERIAL PRIMARY KEY,
       question_id INTEGER NOT NULL,
       option_key TEXT NOT NULL CHECK (option_key IN ('A', 'B', 'C', 'D', 'E')),
       content TEXT NOT NULL,
@@ -116,11 +204,11 @@ export function initSchema(db: Database.Database): void {
     );
 
     CREATE TABLE IF NOT EXISTS user_answers (
-      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      id SERIAL PRIMARY KEY,
       session_id TEXT NOT NULL,
       question_id INTEGER NOT NULL,
       selected_option_id INTEGER,
-      answered_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
+      answered_at TEXT NOT NULL DEFAULT (to_char(NOW() AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.MS"Z"')),
       UNIQUE (session_id, question_id),
       FOREIGN KEY (session_id) REFERENCES exam_sessions(id) ON DELETE CASCADE,
       FOREIGN KEY (question_id) REFERENCES questions(id) ON DELETE CASCADE,

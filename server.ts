@@ -5,7 +5,6 @@ import fs from 'fs';
 import { envConfig } from './backend/src/app/config/env.js';
 import { createApiApp } from './backend/src/app/app.js';
 import { createDatabase } from './backend/src/infrastructure/database/connection.js';
-import { seedDatabase } from './backend/src/infrastructure/database/seeds/seedDatabase.js';
 import { logger } from './backend/src/infrastructure/logger/logger.js';
 
 /**
@@ -13,9 +12,8 @@ import { logger } from './backend/src/infrastructure/logger/logger.js';
  * For independent development, use `npm run dev:backend` and `npm run dev:frontend`.
  */
 async function bootstrap() {
-  const db = createDatabase();
-  const seeded = seedDatabase(db);
-  logger.info(`Database siap: ${seeded.questionsSeeded} soal & ${seeded.packagesSeeded} paket.`);
+  const db = await createDatabase();
+  logger.info('Database siap.');
 
   const app = createApiApp(db);
   const frontendDir = path.resolve(envConfig.repoRoot, 'frontend');

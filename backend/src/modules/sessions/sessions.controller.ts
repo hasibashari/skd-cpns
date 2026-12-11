@@ -15,7 +15,7 @@ export function createSessionsController(
   }
 ) {
   return {
-    start(req: Request, res: Response, next: NextFunction) {
+    async start(req: Request, res: Response, next: NextFunction) {
       try {
         const body = req.body ?? {};
         const hasLimit = body.limit !== undefined && body.limit !== null;
@@ -28,7 +28,7 @@ export function createSessionsController(
         const hasTopics = body.topics !== undefined && body.topics !== null;
         const topics = hasTopics ? body.topics : undefined;
 
-        const result = sessionsService.startSession(identityToOwner(req.identity), {
+        const result = await sessionsService.startSession(identityToOwner(req.identity), {
           packageId: typeof body.packageId === 'number' ? body.packageId : undefined,
           packageSlug: typeof body.packageSlug === 'string' ? body.packageSlug : undefined,
           subject: typeof body.subject === 'string' ? (body.subject as SubjectCode) : undefined,
@@ -43,9 +43,9 @@ export function createSessionsController(
       }
     },
 
-    getActive(req: Request, res: Response, next: NextFunction) {
+    async getActive(req: Request, res: Response, next: NextFunction) {
       try {
-        const session = sessionsService.getActiveSession(
+        const session = await sessionsService.getActiveSession(
           identityToOwner(req.identity),
           req.params.id,
           callbacks

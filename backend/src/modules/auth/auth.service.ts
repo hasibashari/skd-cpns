@@ -5,12 +5,12 @@ import { hashPassword, signAuthJwt, verifyPassword } from './auth.crypto.js';
 export function createAuthService(usersService: UsersService) {
   return {
     async register(input: { name: string; email: string; password: string }) {
-      if (usersService.isEmailRegistered(input.email)) {
+      if (await usersService.isEmailRegistered(input.email)) {
         throw new AppError(409, 'EMAIL_EXISTS', 'Alamat email sudah terdaftar. Silakan masuk.');
       }
 
       const passwordHash = await hashPassword(input.password);
-      const user = usersService.createUser({
+      const user = await usersService.createUser({
         name: input.name,
         email: input.email,
         passwordHash,
@@ -20,7 +20,7 @@ export function createAuthService(usersService: UsersService) {
     },
 
     async login(input: { email: string; password: string }) {
-      const dbUser = usersService.findUserWithPasswordByEmail(input.email);
+      const dbUser = await usersService.findUserWithPasswordByEmail(input.email);
       if (!dbUser) {
         throw new AppError(401, 'INVALID_CREDENTIALS', 'Email atau kata sandi salah.');
       }

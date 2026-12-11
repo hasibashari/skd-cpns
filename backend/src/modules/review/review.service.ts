@@ -1,4 +1,4 @@
-import type Database from 'better-sqlite3';
+import type { DatabasePool } from '../../infrastructure/database/connection.js';
 import type { OptionKey } from '../../shared/constants/policy.js';
 import { AppError } from '../../shared/errors/AppError.js';
 import type { SessionOwner } from '../../shared/types/identity.js';
@@ -7,7 +7,7 @@ import type { SessionsService } from '../sessions/index.js';
 import { createReviewRepository } from './review.repository.js';
 
 export function createReviewService(
-  db: Database.Database,
+  db: DatabasePool,
   deps: {
     sessionsService: SessionsService;
     resultsService: ResultsService;
@@ -16,8 +16,8 @@ export function createReviewService(
   const repo = createReviewRepository(db);
 
   return {
-    getSessionReview(owner: SessionOwner, sessionId: string) {
-      const session = deps.sessionsService.verifyOwnership(owner, sessionId);
+    async getSessionReview(owner: SessionOwner, sessionId: string) {
+      const session = await deps.sessionsService.verifyOwnership(owner, sessionId);
 
       if (session.status !== 'FINISHED') {
         throw new AppError(
@@ -27,9 +27,11 @@ export function createReviewService(
         );
       }
 
-      const summary = deps.resultsService.formatSessionSummary(session);
-      const questionRows = repo.findReviewQuestions(sessionId);
-      const optionRows = repo.findReviewOptions(sessionId);
+      const [summary, questionRows, optionRows] = await Promise.all([
+        deps.resultsService.formatSessionSummary(session),
+        repo.findReviewQuestions(sessionId),
+        repo.findReviewOptions(sessionId),
+      ]);
 
       const optionsByQ = new Map<
         number,

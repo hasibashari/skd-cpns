@@ -1,13 +1,14 @@
-import type Database from 'better-sqlite3';
+import type { DatabasePool } from '../../infrastructure/database/connection.js';
 import { AppError } from '../../shared/errors/AppError.js';
 import { createPackagesRepository } from './packages.repository.js';
 
-export function createPackagesService(db: Database.Database) {
+export function createPackagesService(db: DatabasePool) {
   const repo = createPackagesRepository(db);
 
   return {
-    listActivePackages() {
-      return repo.listActivePackages().map((p) => ({
+    async listActivePackages() {
+      const packages = await repo.listActivePackages();
+      return packages.map((p) => ({
         id: p.id,
         slug: p.slug,
         title: p.title,
@@ -21,19 +22,19 @@ export function createPackagesService(db: Database.Database) {
       }));
     },
 
-    resolvePackageQuestionSet(selector: { packageId?: number; packageSlug?: string }) {
+    async resolvePackageQuestionSet(selector: { packageId?: number; packageSlug?: string }) {
       const pkg =
         selector.packageId !== undefined
-          ? repo.findActiveById(selector.packageId)
+          ? await repo.findActiveById(selector.packageId)
           : selector.packageSlug !== undefined
-          ? repo.findActiveBySlug(selector.packageSlug)
+          ? await repo.findActiveBySlug(selector.packageSlug)
           : undefined;
 
       if (!pkg) {
         throw new AppError(404, 'PACKAGE_NOT_FOUND', 'Paket ujian tidak ditemukan atau tidak aktif.');
       }
 
-      const questionIds = repo.findQuestionIdsForPackage(pkg.id);
+      const questionIds = await repo.findQuestionIdsForPackage(pkg.id);
       if (questionIds.length === 0) {
         throw new AppError(
           400,
