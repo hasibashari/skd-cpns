@@ -7,9 +7,9 @@ interface ProgressBarProps {
 }
 
 const TONE_CLASS: Record<NonNullable<ProgressBarProps['tone']>, string> = {
-  brand: 'bg-brand-600',
+  brand: 'bg-primary',
   success: 'bg-success',
-  danger: 'bg-danger',
+  danger: 'bg-error',
   warning: 'bg-warning',
 };
 
@@ -34,17 +34,17 @@ export function ProgressBar({
       aria-valuenow={value}
       aria-valuemin={0}
       aria-valuemax={max}
-      className="relative h-2.5 w-full rounded-full bg-canvas border border-border/60 overflow-hidden"
+      className="relative h-2 w-full rounded-full bg-canvas overflow-hidden"
     >
       <div
-        className={`h-full rounded-full transition-all ${TONE_CLASS[tone]}`}
+        className={`h-full rounded-full transition-all duration-150 ease-out ${TONE_CLASS[tone]}`}
         style={{ width: `${pct}%` }}
       />
       {thresholdPct !== null && (
         <div
           title={`Ambang batas ${threshold}`}
           aria-hidden="true"
-          className="absolute top-0 bottom-0 w-0.5 bg-ink-900"
+          className="absolute top-0 bottom-0 w-0.5 bg-on-surface/50"
           style={{ left: `${thresholdPct}%` }}
         />
       )}

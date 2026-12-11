@@ -8,9 +8,9 @@ interface CardProps extends HTMLAttributes<HTMLDivElement> {
 }
 
 const VARIANT_CLASSES: Record<NonNullable<CardProps['variant']>, string> = {
-  default: 'bg-surface border border-border rounded-xl',
-  sheet: 'bg-surface border border-border rounded-lg',
-  hero: 'bg-surface border border-border rounded-2xl',
+  default: 'bg-surface border border-outline rounded-xl',
+  sheet: 'bg-surface border border-outline rounded-lg',
+  hero: 'bg-surface border border-outline rounded-xl',
 };
 
 export function Card({
@@ -24,10 +24,10 @@ export function Card({
   return (
     <div
       className={`${VARIANT_CLASSES[variant]} ${
-        padded ? 'p-5 sm:p-6' : ''
+        padded ? 'p-4 sm:p-6' : ''
       } ${
         interactive
-          ? 'hover:border-brand-600/45 hover:bg-brand-50/20'
+          ? 'transition-colors duration-100 ease-out hover:border-primary hover:bg-primary-tint'
           : ''
       } ${className}`}
       {...rest}

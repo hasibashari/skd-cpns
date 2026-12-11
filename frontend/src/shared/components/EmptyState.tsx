@@ -9,17 +9,19 @@ interface EmptyStateProps {
 
 export function EmptyState({ icon, title, description, action }: EmptyStateProps) {
   return (
-    <div className="bg-surface border border-border rounded-2xl p-8 sm:p-10 text-center flex flex-col items-center">
+    <div className="bg-surface border border-outline rounded-xl p-8 sm:p-10 text-center flex flex-col items-center">
       {icon && (
         <div
-          className="w-12 h-12 rounded-2xl bg-brand-50 text-brand-600 flex items-center justify-center mb-4"
+          className="w-11 h-11 rounded-lg bg-primary-tint text-on-primary-tint flex items-center justify-center mb-4"
           aria-hidden="true"
         >
           {icon}
         </div>
       )}
-      <h2 className="text-lg font-bold text-ink-900">{title}</h2>
-      <p className="mt-2 text-sm text-ink-600 max-w-md leading-relaxed">{description}</p>
+      <h2 className="text-[16px] leading-[24px] font-semibold text-on-surface">{title}</h2>
+      <p className="mt-1.5 text-[14px] leading-[20px] text-on-surface-variant max-w-md">
+        {description}
+      </p>
       {action && <div className="mt-5">{action}</div>}
     </div>
   );

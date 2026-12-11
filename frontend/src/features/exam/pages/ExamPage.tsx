@@ -31,7 +31,7 @@ export function ExamPage() {
 
   if (exam.loading) {
     return (
-      <main className="max-w-[1280px] w-full mx-auto px-4 sm:px-6 py-8 grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <main className="mx-auto w-full max-w-[1160px] px-4 sm:px-6 py-8 grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div className="lg:col-span-8">
           <CardSkeleton lines={6} />
         </div>
@@ -46,9 +46,11 @@ export function ExamPage() {
     return (
       <main className="flex-1 flex items-center justify-center p-4 sm:p-6">
         <Card className="max-w-md w-full space-y-4">
-          <h1 className="text-lg font-bold text-ink-900">Sesi Tidak Dapat Dimuat</h1>
+          <h1 className="text-[18px] leading-[26px] font-semibold text-on-surface">
+            Sesi Tidak Dapat Dimuat
+          </h1>
           <ErrorAlert message={exam.loadError || 'Data soal tidak tersedia.'} />
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2.5">
             <Button variant="primary" size="md" onClick={() => void exam.reload()}>
               Coba Lagi
             </Button>
@@ -66,47 +68,26 @@ export function ExamPage() {
     setShowMobileGrid(false);
   };
 
+  const openFinishDialog = () => {
+    setShowMobileGrid(false);
+    exam.setFinishError(null);
+    setShowFinishModal(true);
+  };
+
   return (
     <>
       <ExamHeader
         sessionTitle={exam.session.title}
+        sessionMode={exam.session.mode}
         remainingSeconds={exam.remainingSeconds}
-        subject={exam.currentQuestion.subject}
-        topic={exam.currentQuestion.topic}
         questionNumber={exam.currentQuestion.number}
         totalQuestions={exam.totalQuestions}
-        answeredCount={exam.answeredCount}
-        flaggedCount={exam.flaggedCount}
-        unansweredCount={exam.unansweredCount}
         isOffline={!isOnline}
         onOpenMobileGrid={() => setShowMobileGrid(true)}
-        onOpenFinishModal={() => {
-          exam.setFinishError(null);
-          setShowFinishModal(true);
-        }}
+        onOpenFinishModal={openFinishDialog}
       />
 
-      <main className="flex-1 max-w-[1280px] w-full mx-auto px-4 sm:px-6 py-4 sm:py-6 pb-8 space-y-4">
-        {/* Compact non-sticky mobile exam context strip so title & counts stay visible on phones */}
-        <div className="lg:hidden bg-surface border border-border rounded-xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
-          <div className="min-w-0 truncate font-semibold text-ink-900">
-            {exam.session.title}
-          </div>
-          <div className="flex items-center gap-3 font-mono tabular-nums text-ink-600 shrink-0">
-            <span>
-              Dijawab <strong className="text-success">{exam.answeredCount}</strong>
-            </span>
-            {exam.flaggedCount > 0 && (
-              <span>
-                Ragu <strong className="text-warning">{exam.flaggedCount}</strong>
-              </span>
-            )}
-            <span>
-              Belum <strong className="text-ink-900">{exam.unansweredCount}</strong>
-            </span>
-          </div>
-        </div>
-
+      <main className="flex-1 mx-auto w-full max-w-[1160px] px-4 sm:px-6 py-4 sm:py-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           <QuestionView
             question={exam.currentQuestion}
@@ -122,13 +103,12 @@ export function ExamPage() {
             onRetrySave={() => void exam.retrySaveCurrent()}
             onToggleFlag={exam.toggleFlagCurrent}
             onPrev={() => exam.jumpToQuestion(exam.currentIndex - 1)}
-            onSkip={exam.skipQuestion}
             onSaveAndContinue={() => void exam.saveAndContinue()}
           />
 
           <aside
             aria-label="Panel navigasi nomor soal"
-            className="hidden lg:block lg:col-span-4 bg-surface border border-border rounded-xl p-5 sticky top-20"
+            className="hidden lg:block lg:col-span-4 rounded-xl border border-outline bg-surface p-6 sticky top-20"
           >
             <NavigationGrid
               questions={exam.session.questions}
@@ -136,19 +116,18 @@ export function ExamPage() {
               flaggedIds={exam.flaggedIds}
               currentIndex={exam.currentIndex}
               answeredCount={exam.answeredCount}
-              flaggedCount={exam.flaggedCount}
-              unansweredCount={exam.unansweredCount}
               onSelectQuestion={handleSelectQuestion}
+              onOpenFinishModal={openFinishDialog}
             />
           </aside>
         </div>
       </main>
 
-      {/* Mobile Question Navigator Bottom Sheet */}
+      {/* Mobile Question Grid Drawer */}
       <BottomSheet
         open={showMobileGrid}
-        title="Daftar Nomor Soal"
-        subtitle={`${exam.answeredCount} dijawab, ${exam.flaggedCount} ragu-ragu, ${exam.unansweredCount} belum dijawab`}
+        title="Daftar Soal"
+        subtitle={`${exam.answeredCount} / ${exam.totalQuestions} dijawab`}
         onClose={() => setShowMobileGrid(false)}
       >
         <NavigationGrid
@@ -157,9 +136,9 @@ export function ExamPage() {
           flaggedIds={exam.flaggedIds}
           currentIndex={exam.currentIndex}
           answeredCount={exam.answeredCount}
-          flaggedCount={exam.flaggedCount}
-          unansweredCount={exam.unansweredCount}
           onSelectQuestion={handleSelectQuestion}
+          onOpenFinishModal={openFinishDialog}
+          showHeader={false}
         />
       </BottomSheet>
 

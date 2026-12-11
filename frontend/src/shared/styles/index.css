@@ -4,37 +4,65 @@
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Civic Academic Examination Palette */
-  --color-brand-50: #EEF4FF;
-  --color-brand-100: #DCE7FD;
-  --color-brand-600: #1D4ED8;
-  --color-brand-700: #1E3A8A;
-  --color-brand-900: #102344;
-
-  --color-ink-900: #111C2E;
-  --color-ink-600: #4A586E;
-  --color-ink-400: #828FA3;
-
-  --color-surface: #FFFFFF;
+  /* Stitch Minimalist CAT Design System Tokens */
   --color-canvas: #F5F7FA;
-  --color-border: #DCE2EC;
+  --color-on-canvas: #111C2E;
+  --color-surface: #FFFFFF;
+  --color-on-surface: #111C2E;
+  --color-surface-muted: #EBF1FF;
+  --color-on-surface-muted: #5A677D;
+  --color-on-surface-variant: #5A677D;
+  --color-outline: #E2E8F0;
+
+  --color-primary: #1D4ED8;
+  --color-on-primary: #FFFFFF;
+  --color-primary-hover: #0039B5;
+  --color-primary-tint: #EEF4FF;
+  --color-on-primary-tint: #1D4ED8;
 
   --color-success: #15803D;
-  --color-success-soft: #E3F7EA;
-  --color-warning: #A15C07;
-  --color-warning-soft: #FEF4D6;
+  --color-on-success: #FFFFFF;
+  --color-success-tint: #C5FFCA;
+  --color-on-success-tint: #003916;
+
+  --color-warning: #B45309;
+  --color-on-warning: #FFFFFF;
+  --color-warning-tint: #FFEDE5;
+  --color-on-warning-tint: #763300;
+
+  --color-error: #B91C1C;
+  --color-on-error: #FFFFFF;
+  --color-error-tint: #FFEDEA;
+  --color-on-error-tint: #93000B;
+
+  /* Compatibility aliases aligned to Stitch palette */
+  --color-brand-50: #EEF4FF;
+  --color-brand-100: #EBF1FF;
+  --color-brand-600: #1D4ED8;
+  --color-brand-700: #0039B5;
+  --color-brand-900: #111C2E;
+
+  --color-ink-900: #111C2E;
+  --color-ink-600: #5A677D;
+  --color-ink-400: #7B879B;
+
+  --color-border: #E2E8F0;
+  --color-success-soft: #C5FFCA;
+  --color-warning-soft: #FFEDE5;
   --color-danger: #B91C1C;
-  --color-danger-soft: #FDE8E8;
-  --color-info: #0369A1;
-  --color-info-soft: #E0F2FE;
+  --color-danger-soft: #FFEDEA;
+  --color-info: #1D4ED8;
+  --color-info-soft: #EEF4FF;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
-    color: var(--color-ink-900);
+    color: var(--color-on-canvas);
     background-color: var(--color-canvas);
     scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   h1, h2, h3 {
@@ -42,13 +70,13 @@
   }
 
   button, a, input, select {
-    transition-property: color, background-color, border-color, opacity, transform;
-    transition-duration: 160ms;
-    transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+    transition-property: color, background-color, border-color, opacity;
+    transition-duration: 100ms;
+    transition-timing-function: ease-out;
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-brand-600);
+    outline: 2px solid var(--color-primary);
     outline-offset: 2px;
   }
 }

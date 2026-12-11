@@ -1,5 +1,3 @@
-import { CheckCircle2, MinusCircle, XCircle } from 'lucide-react';
-import { Card } from '../../../shared/components/Card';
 import { useReadingPreference } from '../../../shared/hooks/useReadingPreference';
 import type { ReviewItem } from '../types/review.types';
 
@@ -7,57 +5,70 @@ export function ReviewQuestionCard({ item }: { item: ReviewItem }) {
   const { fontSize } = useReadingPreference();
   const isTkp = item.subject === 'TKP';
 
-  const statusText = item.isUnanswered
-    ? 'Kosong (Skor 0)'
+  const userOption = item.options.find((opt) => opt.id === item.selectedOptionId) ?? null;
+  const bestOption = item.options.find((opt) => opt.score === item.maxScore) ?? null;
+
+  const isCorrect = !item.isUnanswered && item.earnedScore === item.maxScore;
+  const isPartialTkp = !item.isUnanswered && isTkp && item.earnedScore < item.maxScore;
+
+  const badgeClass = item.isUnanswered
+    ? 'bg-canvas text-on-surface-variant'
+    : isCorrect
+      ? 'bg-success-tint text-on-success-tint'
+      : isPartialTkp
+        ? 'bg-warning-tint text-on-warning-tint'
+        : 'bg-error-tint text-on-error-tint';
+
+  const badgeLabel = item.isUnanswered
+    ? 'Kosong'
     : isTkp
-    ? `Poin ${item.earnedScore} / 5`
-    : item.earnedScore === 5
-    ? 'Benar (+5)'
-    : 'Salah (0)';
+      ? `Poin ${item.earnedScore}`
+      : isCorrect
+        ? 'Benar'
+        : 'Salah';
 
-  const isSuccess = !item.isUnanswered && item.earnedScore === 5;
-  const isWarning = !item.isUnanswered && isTkp && item.earnedScore < 5;
-  const isDanger = !item.isUnanswered && !isTkp && item.earnedScore === 0;
+  const userBoxClass = item.isUnanswered
+    ? 'border-outline bg-canvas'
+    : isCorrect
+      ? 'border-success bg-success-tint'
+      : isPartialTkp
+        ? 'border-warning bg-warning-tint'
+        : 'border-error bg-error-tint';
 
-  const statusColor = item.isUnanswered
-    ? 'text-ink-600'
-    : isSuccess
-    ? 'text-success'
-    : isWarning
-    ? 'text-warning'
-    : 'text-danger';
+  const userLabelClass = item.isUnanswered
+    ? 'text-on-surface-variant'
+    : isCorrect
+      ? 'text-on-success-tint'
+      : isPartialTkp
+        ? 'text-on-warning-tint'
+        : 'text-on-error-tint';
 
   const bodyClass =
     fontSize === 'large'
-      ? 'text-[17px] leading-[1.7]'
-      : 'text-[15px] sm:text-base leading-[1.65]';
+      ? 'text-[17px] leading-[27px]'
+      : 'text-[15px] leading-[22px]';
 
   return (
-    <Card
+    <article
       id={`review-soal-${item.number}`}
-      className="scroll-mt-24 p-5 sm:p-6 space-y-4"
+      className="scroll-mt-8 rounded-xl border border-outline bg-surface p-4 sm:p-6 flex flex-col gap-3 sm:gap-4"
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-border">
-        <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-ink-600">
-          <span className="font-bold text-ink-900 font-mono tabular-nums">No. {item.number}</span>
-          <span aria-hidden="true">·</span>
-          <span className="font-bold text-brand-700 font-mono">{item.subject}</span>
-          <span aria-hidden="true">·</span>
-          <span>{item.topic}</span>
-        </div>
+      {/* Top Row: Soal Number + Status Pill */}
+      <div className="flex items-center justify-between gap-2">
+        <span className="font-mono text-[12px] leading-[16px] font-medium text-on-surface-variant tabular-nums">
+          Soal {item.number} · {item.subject}
+        </span>
 
         <span
-          className={`inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold font-mono tabular-nums ${statusColor}`}
+          className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[12px] leading-[16px] font-medium ${badgeClass}`}
         >
-          {isSuccess && <CheckCircle2 className="w-4 h-4 shrink-0" aria-hidden="true" />}
-          {isDanger && <XCircle className="w-4 h-4 shrink-0" aria-hidden="true" />}
-          {item.isUnanswered && <MinusCircle className="w-4 h-4 shrink-0" aria-hidden="true" />}
-          <span>{statusText}</span>
+          {badgeLabel}
         </span>
       </div>
 
+      {/* Optional Figural Image */}
       {item.assetPath && (
-        <div className="bg-surface border border-border rounded-xl p-3 flex justify-center">
+        <div className="rounded-lg border border-outline bg-canvas/50 p-3 flex justify-center">
           <img
             src={item.assetPath}
             alt={`Ilustrasi soal nomor ${item.number}`}
@@ -67,66 +78,67 @@ export function ReviewQuestionCard({ item }: { item: ReviewItem }) {
         </div>
       )}
 
-      <p className={`${bodyClass} text-ink-900 max-w-[75ch] whitespace-pre-line`}>
+      {/* Question Text */}
+      <p className={`${bodyClass} text-on-surface text-pretty whitespace-pre-line`}>
         {item.content}
       </p>
 
-      <div className="space-y-2.5">
-        {item.options.map((opt) => {
-          const isUserChoice = item.selectedOptionId === opt.id;
-          const isBest = opt.score === 5;
+      {/* Answer Comparison Boxes */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        <div className={`rounded-lg border px-3 sm:px-4 py-2 sm:py-2.5 ${userBoxClass}`}>
+          <span className={`text-[12px] leading-[16px] font-medium block ${userLabelClass}`}>
+            Jawaban Anda{isTkp && userOption ? ` (Poin ${userOption.score})` : ''}
+          </span>
+          <span className="text-[14px] leading-[20px] text-on-surface">
+            {userOption ? `${userOption.optionKey}. ${userOption.content}` : 'Tidak dijawab'}
+          </span>
+        </div>
 
-          let rowStyle = 'border-border bg-surface';
-          if (isBest) {
-            rowStyle = 'border-success/40 bg-success-soft/55';
-          } else if (isUserChoice && !isTkp) {
-            rowStyle = 'border-danger/40 bg-danger-soft/55';
-          } else if (isUserChoice && isTkp) {
-            rowStyle = 'border-brand-600/40 bg-brand-50/70';
-          }
-
-          return (
-            <div
-              key={opt.id}
-              className={`p-3.5 rounded-xl border flex items-start justify-between gap-3 ${rowStyle}`}
-            >
-              <div className="flex items-start gap-2.5 text-sm sm:text-[15px] text-ink-900">
-                <span className="font-mono font-bold text-ink-900 shrink-0">
-                  {opt.optionKey}.
-                </span>
-                <div>
-                  <span className="leading-relaxed">{opt.content}</span>
-                  <div className="mt-1 flex flex-wrap items-center gap-2 text-xs">
-                    {isUserChoice && (
-                      <span className="font-semibold text-brand-700">Jawaban Anda</span>
-                    )}
-                    {isUserChoice && isBest && <span aria-hidden="true">·</span>}
-                    {!isTkp && isBest && (
-                      <span className="font-semibold text-success">Kunci Jawaban (Skor 5)</span>
-                    )}
-                    {isTkp && isBest && (
-                      <span className="font-semibold text-success">Opsi Tertinggi</span>
-                    )}
-                  </div>
-                </div>
-              </div>
-
-              {isTkp && (
-                <span className="font-mono tabular-nums text-xs font-bold text-ink-900 shrink-0">
-                  Poin {opt.score}
-                </span>
-              )}
-            </div>
-          );
-        })}
+        {bestOption && (
+          <div className="rounded-lg border border-success bg-success-tint px-3 sm:px-4 py-2 sm:py-2.5">
+            <span className="text-[12px] leading-[16px] font-medium text-on-success-tint block">
+              {isTkp ? 'Opsi Tertinggi (Poin 5)' : 'Kunci Jawaban'}
+            </span>
+            <span className="text-[14px] leading-[20px] text-on-surface">
+              {bestOption.optionKey}. {bestOption.content}
+            </span>
+          </div>
+        )}
       </div>
 
-      <div className="pt-4 border-t border-border">
-        <p className="text-xs font-semibold text-ink-600">Pembahasan</p>
-        <p className="mt-1.5 text-sm sm:text-[15px] text-ink-900 leading-relaxed max-w-[75ch]">
+      {/* Optional TKP Option Weights Disclosure */}
+      {isTkp && (
+        <details className="rounded-lg border border-outline bg-surface px-3 sm:px-4 py-2.5 text-[13px] leading-[18px]">
+          <summary className="cursor-pointer font-medium text-on-surface-variant hover:text-on-surface select-none">
+            Lihat bobot poin semua opsi (A–E)
+          </summary>
+          <div className="mt-2.5 pt-2.5 border-t border-outline flex flex-col gap-1.5">
+            {item.options.map((opt) => (
+              <div
+                key={opt.id}
+                className="flex items-start justify-between gap-3 text-on-surface"
+              >
+                <span className="text-[13px] leading-[19px]">
+                  <strong className="font-mono">{opt.optionKey}.</strong> {opt.content}
+                </span>
+                <span className="font-mono text-[12px] font-semibold text-on-surface-variant tabular-nums shrink-0">
+                  Poin {opt.score}
+                </span>
+              </div>
+            ))}
+          </div>
+        </details>
+      )}
+
+      {/* Pembahasan Box */}
+      <div className="rounded-lg bg-canvas p-3 sm:p-4 flex flex-col gap-1">
+        <span className="text-[13px] leading-[18px] font-medium text-on-surface">
+          Pembahasan
+        </span>
+        <p className="text-[14px] leading-[20px] text-on-surface-variant text-pretty whitespace-pre-line">
           {item.explanation}
         </p>
       </div>
-    </Card>
+    </article>
   );
 }

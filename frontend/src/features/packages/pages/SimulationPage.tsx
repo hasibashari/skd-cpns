@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ClipboardList } from 'lucide-react';
+import { Timer } from 'lucide-react';
 import { EmptyState } from '../../../shared/components/EmptyState';
 import { ErrorAlert } from '../../../shared/components/ErrorAlert';
 import { PreExamModal, type PreExamTarget } from '../../../shared/components/PreExamModal';
@@ -54,32 +54,31 @@ export function SimulationPage() {
   };
 
   return (
-    <main className="max-w-[1200px] mx-auto px-4 md:px-6 lg:px-8 py-6 md:py-8 space-y-6">
-      <section className="max-w-2xl">
-        <p className="text-xs sm:text-sm font-medium text-ink-600">
-          Simulasi CAT BKN · Jalur Umum 2026
-        </p>
-        <h1 className="mt-1.5 text-2xl sm:text-3xl font-bold tracking-tight text-ink-900">
-          Simulasi CAT Penuh
+    <main className="mx-auto w-full max-w-[960px] px-4 md:px-8 pt-6 md:py-8 flex flex-col gap-6">
+      <header className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <h1 className="text-[24px] leading-[32px] tracking-[-0.3px] font-bold text-on-canvas">
+          Simulasi CAT
         </h1>
-        <p className="mt-2 text-sm sm:text-base text-ink-600 leading-relaxed">
-          Uji kesiapan Anda dengan 110 soal dalam 100 menit, timer tervalidasi server, dan
-          penilaian otomatis berdasarkan ambang batas per subtes.
-        </p>
-      </section>
+        {policy && (
+          <span className="font-mono text-[13px] leading-[18px] font-medium text-on-surface-variant tabular-nums">
+            {policy.simulation.totalQuestions} Soal ·{' '}
+            {Math.round(policy.simulation.durationSeconds / 60)} Menit · Timer Server
+          </span>
+        )}
+      </header>
 
       {loading ? (
-        <CardSkeleton lines={5} />
+        <CardSkeleton lines={4} />
       ) : error ? (
         <ErrorAlert message={error} onRetry={() => void reload()} retryLabel="Muat Ulang" />
       ) : simulationPackages.length === 0 ? (
         <EmptyState
-          icon={<ClipboardList className="w-6 h-6" />}
+          icon={<Timer className="w-5 h-5" />}
           title="Belum ada paket simulasi"
           description="Paket simulasi CAT belum tersedia saat ini."
         />
       ) : (
-        <div className="space-y-5">
+        <div className="flex flex-col gap-4">
           {simulationPackages.map((pkg) => (
             <SimulationPackageCard
               key={pkg.id}
@@ -90,8 +89,8 @@ export function SimulationPage() {
           ))}
 
           {policy && (
-            <p className="text-xs text-ink-600 leading-relaxed">
-              Catatan konfigurasi ({policy.version}): {policy.sourceNote}
+            <p className="text-[12px] leading-[18px] text-on-surface-variant">
+              Acuan {policy.version}: {policy.sourceNote}
             </p>
           )}
         </div>

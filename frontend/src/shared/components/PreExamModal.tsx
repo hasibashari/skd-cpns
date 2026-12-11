@@ -43,14 +43,14 @@ export function PreExamModal({
       title={target?.title ?? ''}
       subtitle={
         target?.mode === 'SIMULATION'
-          ? 'Ringkasan Pra-Ujian · Simulasi CAT Penuh'
-          : 'Ringkasan Pra-Ujian · Mode Latihan Terarah'
+          ? 'Simulasi CAT · Timer Server'
+          : 'Latihan Soal · Tanpa Timer'
       }
       onClose={onClose}
       closeDisabled={starting}
-      desktopMaxWidthClass="sm:max-w-2xl"
+      desktopMaxWidthClass="sm:max-w-lg"
       footer={
-        <div className="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-2.5">
+        <div className="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-2">
           <Button
             variant="secondary"
             size="md"
@@ -62,38 +62,38 @@ export function PreExamModal({
           </Button>
           <Button
             variant="primary"
-            size="lg"
+            size="md"
             loading={starting}
             onClick={onStart}
             className="w-full sm:w-auto"
           >
-            {starting ? 'Menyiapkan Sesi...' : 'Mulai Ujian'}
+            {starting ? 'Menyiapkan...' : 'Mulai Ujian'}
           </Button>
         </div>
       }
     >
       {target && (
-        <div className="space-y-5">
-          <p className="text-sm sm:text-base text-ink-600 leading-relaxed">
+        <div className="space-y-4">
+          <p className="text-[14px] leading-[22px] text-on-surface-variant">
             {target.description}
           </p>
 
-          <div className="grid grid-cols-2 gap-4 py-4 border-y border-border">
-            <div className="flex items-start gap-3">
-              <FileText className="w-5 h-5 text-brand-600 shrink-0 mt-0.5" aria-hidden="true" />
+          <div className="grid grid-cols-2 gap-4 py-3.5 border-y border-outline">
+            <div className="flex items-start gap-2.5">
+              <FileText className="w-4 h-4 text-primary shrink-0 mt-0.5" aria-hidden="true" />
               <div>
-                <p className="text-xs text-ink-600">Jumlah Soal</p>
-                <p className="text-base font-bold text-ink-900 font-mono tabular-nums">
+                <p className="text-[12px] font-medium text-on-surface-variant">Jumlah Soal</p>
+                <p className="text-[14px] font-mono font-semibold text-on-surface tabular-nums">
                   {target.questionCount} soal
                 </p>
               </div>
             </div>
 
-            <div className="flex items-start gap-3">
-              <Clock className="w-5 h-5 text-brand-600 shrink-0 mt-0.5" aria-hidden="true" />
+            <div className="flex items-start gap-2.5">
+              <Clock className="w-4 h-4 text-primary shrink-0 mt-0.5" aria-hidden="true" />
               <div>
-                <p className="text-xs text-ink-600">Durasi Pengerjaan</p>
-                <p className="text-base font-bold text-ink-900 font-mono tabular-nums">
+                <p className="text-[12px] font-medium text-on-surface-variant">Durasi</p>
+                <p className="text-[14px] font-mono font-semibold text-on-surface tabular-nums">
                   {durationMinutes !== null ? `${durationMinutes} menit` : 'Tanpa batas waktu'}
                 </p>
               </div>
@@ -101,46 +101,43 @@ export function PreExamModal({
           </div>
 
           {policy && (
-            <div className="space-y-3">
-              <div className="flex items-center gap-2 text-sm font-semibold text-ink-900">
-                <ShieldCheck className="w-4 h-4 text-brand-600 shrink-0" aria-hidden="true" />
+            <div className="space-y-2.5">
+              <div className="flex items-center gap-2 text-[13px] font-semibold text-on-surface">
+                <ShieldCheck className="w-4 h-4 text-primary shrink-0" aria-hidden="true" />
                 <span>
                   {target.mode === 'SIMULATION'
-                    ? 'Acuan Passing Grade SKD 2026 (Jalur Umum)'
-                    : 'Aturan Penilaian Mode Latihan'}
+                    ? 'Ambang Batas SKD 2026 (Jalur Umum)'
+                    : 'Ketentuan Mode Latihan'}
                 </span>
               </div>
 
               {target.mode === 'SIMULATION' && (
-                <div className="grid grid-cols-3 gap-3 text-sm bg-canvas p-4 rounded-xl border border-border/70">
+                <div className="grid grid-cols-3 gap-2.5 text-sm bg-canvas p-3 rounded-lg border border-outline">
                   <div>
-                    <p className="text-xs font-medium text-ink-600">TWK</p>
-                    <p className="mt-0.5 font-mono tabular-nums font-bold text-ink-900">
+                    <p className="text-[12px] font-medium text-on-surface-variant">TWK</p>
+                    <p className="mt-0.5 font-mono tabular-nums font-semibold text-on-surface">
                       ≥ {policy.simulation.passingGrade.TWK}
                     </p>
-                    <p className="text-xs text-ink-600">Benar +5</p>
                   </div>
                   <div>
-                    <p className="text-xs font-medium text-ink-600">TIU</p>
-                    <p className="mt-0.5 font-mono tabular-nums font-bold text-ink-900">
+                    <p className="text-[12px] font-medium text-on-surface-variant">TIU</p>
+                    <p className="mt-0.5 font-mono tabular-nums font-semibold text-on-surface">
                       ≥ {policy.simulation.passingGrade.TIU}
                     </p>
-                    <p className="text-xs text-ink-600">Benar +5</p>
                   </div>
                   <div>
-                    <p className="text-xs font-medium text-ink-600">TKP</p>
-                    <p className="mt-0.5 font-mono tabular-nums font-bold text-ink-900">
+                    <p className="text-[12px] font-medium text-on-surface-variant">TKP</p>
+                    <p className="mt-0.5 font-mono tabular-nums font-semibold text-on-surface">
                       ≥ {policy.simulation.passingGrade.TKP}
                     </p>
-                    <p className="text-xs text-ink-600">Poin 1–5</p>
                   </div>
                 </div>
               )}
 
-              <p className="text-xs sm:text-sm text-ink-600 leading-relaxed">
+              <p className="text-[13px] leading-[19px] text-on-surface-variant">
                 {target.mode === 'SIMULATION'
-                  ? 'Timer dihitung berdasarkan waktu server. Bila halaman dimuat ulang, sisa waktu dan jawaban tersimpan tetap dilanjutkan otomatis.'
-                  : 'Mode latihan tidak menampilkan status kelulusan simulasi penuh, tetapi memberikan skor subtes dan pembahasan lengkap segera setelah selesai.'}
+                  ? 'Timer dihitung di server. Jawaban tersimpan otomatis dan sesi dapat dilanjutkan bila halaman dimuat ulang.'
+                  : 'Jawaban tersimpan otomatis. Skor subtes dan pembahasan lengkap tersedia segera setelah selesai.'}
               </p>
             </div>
           )}

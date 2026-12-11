@@ -1,4 +1,4 @@
-import { BookOpen, ClipboardList, History, Home, User, type LucideIcon } from 'lucide-react';
+import { FilePenLine, History, Home, Timer, User, type LucideIcon } from 'lucide-react';
 
 export interface NavItem {
   id: 'beranda' | 'latihan' | 'simulasi' | 'riwayat' | 'profil';
@@ -21,7 +21,7 @@ export const PRIMARY_NAV_ITEMS: NavItem[] = [
     id: 'latihan',
     label: 'Latihan',
     to: '/latihan',
-    icon: BookOpen,
+    icon: FilePenLine,
     match: (pathname, search) =>
       pathname.startsWith('/latihan') || (pathname === '/' && search === '?mode=latihan'),
   },
@@ -29,7 +29,7 @@ export const PRIMARY_NAV_ITEMS: NavItem[] = [
     id: 'simulasi',
     label: 'Simulasi',
     to: '/simulasi',
-    icon: ClipboardList,
+    icon: Timer,
     match: (pathname, search) =>
       pathname.startsWith('/simulasi') || (pathname === '/' && search === '?mode=simulasi'),
   },
@@ -51,16 +51,3 @@ export const PRIMARY_NAV_ITEMS: NavItem[] = [
     match: (pathname) => pathname.startsWith('/profil') || pathname.startsWith('/masuk'),
   },
 ];
-
-export function resolvePageTitle(pathname: string): string {
-  if (pathname === '/') return 'Beranda';
-  if (pathname.startsWith('/latihan')) return 'Latihan Subtes & Submateri';
-  if (pathname.startsWith('/simulasi')) return 'Simulasi CAT Penuh';
-  if (pathname.startsWith('/riwayat')) return 'Riwayat Ujian';
-  if (pathname.startsWith('/hasil/') || pathname.startsWith('/pembahasan/')) {
-    return 'Hasil & Pembahasan';
-  }
-  if (pathname.startsWith('/profil')) return 'Profil & Preferensi';
-  if (pathname.startsWith('/masuk')) return 'Masuk & Daftar Akun';
-  return 'CAT SKD 2026';
-}

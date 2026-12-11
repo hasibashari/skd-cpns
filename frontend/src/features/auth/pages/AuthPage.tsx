@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowLeft, Eye, EyeOff } from 'lucide-react';
+import { Eye, EyeOff } from 'lucide-react';
 import { Button } from '../../../shared/components/Button';
-import { Card } from '../../../shared/components/Card';
 import { ErrorAlert } from '../../../shared/components/ErrorAlert';
 import { ApiClientError } from '../../../shared/services/httpClient';
 import { useAuth } from '../hooks/AuthProvider';
@@ -21,28 +20,29 @@ export function AuthPage() {
 
   if (mode === 'USER' && user) {
     return (
-      <main className="max-w-md mx-auto px-4 py-10">
-        <Card className="p-6 text-center space-y-4">
-          <h1 className="text-xl font-bold text-ink-900">Anda sudah masuk</h1>
-          <p className="text-sm text-ink-600">
-            Akun aktif: <span className="font-semibold text-ink-900">{user.name}</span> (
-            {user.email})
+      <main className="mx-auto w-full max-w-md px-4 py-10">
+        <div className="rounded-xl border border-outline bg-surface p-6 text-center flex flex-col gap-4">
+          <h1 className="text-[20px] leading-[28px] font-semibold text-on-surface">
+            Anda sudah masuk
+          </h1>
+          <p className="text-[14px] leading-[20px] text-on-surface-variant">
+            Akun aktif: <strong className="text-on-surface">{user.name}</strong> ({user.email})
           </p>
-          <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <div className="flex items-center justify-center gap-2 pt-2">
             <Link
               to="/"
-              className="min-h-[44px] inline-flex items-center px-4 py-2.5 text-sm font-semibold text-white bg-brand-600 rounded-xl hover:bg-brand-700"
+              className="inline-flex items-center justify-center rounded-lg bg-primary text-on-primary px-4 py-2 text-[14px] font-semibold hover:bg-primary-hover"
             >
               Ke Beranda
             </Link>
             <Link
               to="/profil"
-              className="min-h-[44px] inline-flex items-center px-4 py-2.5 text-sm font-semibold text-ink-900 border border-border rounded-xl hover:bg-canvas"
+              className="inline-flex items-center justify-center rounded-lg border border-outline bg-surface text-on-surface px-4 py-2 text-[14px] font-semibold hover:bg-canvas"
             >
-              Lihat Profil
+              Profil
             </Link>
           </div>
-        </Card>
+        </div>
       </main>
     );
   }
@@ -76,21 +76,23 @@ export function AuthPage() {
   };
 
   return (
-    <main className="max-w-md mx-auto px-4 py-6 sm:py-10 space-y-4">
-      <button
-        type="button"
-        onClick={handleGoBack}
-        className="min-h-[40px] inline-flex items-center gap-1.5 text-sm font-semibold text-ink-600 hover:text-ink-900 cursor-pointer"
-      >
-        <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-        <span>Kembali</span>
-      </button>
+    <main className="mx-auto w-full max-w-md px-4 pt-6 md:py-10 flex flex-col gap-5">
+      <div>
+        <button
+          type="button"
+          onClick={handleGoBack}
+          className="text-[14px] leading-[20px] font-semibold text-on-surface-variant hover:text-primary transition-colors duration-100 ease-out cursor-pointer"
+        >
+          ← Kembali
+        </button>
+      </div>
 
-      <Card className="p-5 sm:p-7">
+      <section className="rounded-xl border border-outline bg-surface p-5 sm:p-6 flex flex-col gap-5">
+        {/* Pill Segmented Switch */}
         <div
           role="tablist"
           aria-label="Pilih masuk atau daftar akun"
-          className="grid grid-cols-2 p-1 bg-canvas border border-border rounded-xl"
+          className="grid grid-cols-2 gap-1 rounded-full border border-outline bg-canvas p-1"
         >
           <button
             type="button"
@@ -100,8 +102,10 @@ export function AuthPage() {
               setTab('login');
               setError(null);
             }}
-            className={`min-h-[40px] py-2 text-sm font-semibold rounded-[10px] transition-colors cursor-pointer ${
-              tab === 'login' ? 'bg-surface text-ink-900 shadow-xs' : 'text-ink-600'
+            className={`rounded-full py-1.5 text-[13px] leading-[18px] font-medium transition-colors duration-100 ease-out cursor-pointer ${
+              tab === 'login'
+                ? 'bg-primary text-on-primary'
+                : 'text-on-surface-variant hover:text-on-surface'
             }`}
           >
             Masuk
@@ -114,27 +118,34 @@ export function AuthPage() {
               setTab('register');
               setError(null);
             }}
-            className={`min-h-[40px] py-2 text-sm font-semibold rounded-[10px] transition-colors cursor-pointer ${
-              tab === 'register' ? 'bg-surface text-ink-900 shadow-xs' : 'text-ink-600'
+            className={`rounded-full py-1.5 text-[13px] leading-[18px] font-medium transition-colors duration-100 ease-out cursor-pointer ${
+              tab === 'register'
+                ? 'bg-primary text-on-primary'
+                : 'text-on-surface-variant hover:text-on-surface'
             }`}
           >
-            Daftar Akun
+            Daftar
           </button>
         </div>
 
-        <h1 className="mt-6 text-2xl font-bold text-ink-900">
-          {tab === 'login' ? 'Masuk ke Akun Anda' : 'Buat Akun Opsional'}
-        </h1>
-        <p className="mt-1.5 text-sm text-ink-600 leading-relaxed">
-          {tab === 'login'
-            ? 'Akses riwayat simulasi dan pembahasan yang tersimpan pada akun Anda.'
-            : 'Simpan riwayat hasil ujian secara permanen dan pantau perkembangan skor Anda.'}
-        </p>
+        <div className="flex flex-col gap-1">
+          <h1 className="text-[20px] leading-[28px] tracking-[-0.2px] font-semibold text-on-surface">
+            {tab === 'login' ? 'Masuk ke Akun' : 'Buat Akun Baru'}
+          </h1>
+          <p className="text-[14px] leading-[20px] text-on-surface-variant">
+            {tab === 'login'
+              ? 'Akses riwayat ujian dan pembahasan yang tersimpan.'
+              : 'Simpan riwayat simulasi dan perkembangan skor secara permanen.'}
+          </p>
+        </div>
 
-        <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+        <form onSubmit={handleSubmit} className="flex flex-col gap-4">
           {tab === 'register' && (
-            <div>
-              <label htmlFor="auth-name" className="block text-sm font-semibold text-ink-900">
+            <div className="flex flex-col gap-1.5">
+              <label
+                htmlFor="auth-name"
+                className="text-[13px] leading-[18px] font-medium text-on-surface"
+              >
                 Nama Lengkap
               </label>
               <input
@@ -147,14 +158,17 @@ export function AuthPage() {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Contoh: Nadia Pratama"
-                className="mt-1.5 w-full min-h-[46px] px-3.5 py-2.5 text-sm sm:text-base bg-surface border border-border rounded-xl text-ink-900 placeholder:text-ink-400"
+                className="w-full rounded-lg border border-outline bg-surface px-3.5 py-2.5 text-[14px] text-on-surface placeholder:text-on-surface-variant/60 focus:border-primary focus:outline-none"
               />
             </div>
           )}
 
-          <div>
-            <label htmlFor="auth-email" className="block text-sm font-semibold text-ink-900">
-              Alamat Email
+          <div className="flex flex-col gap-1.5">
+            <label
+              htmlFor="auth-email"
+              className="text-[13px] leading-[18px] font-medium text-on-surface"
+            >
+              Email
             </label>
             <input
               id="auth-email"
@@ -165,15 +179,18 @@ export function AuthPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="nama@contoh.id"
-              className="mt-1.5 w-full min-h-[46px] px-3.5 py-2.5 text-sm sm:text-base bg-surface border border-border rounded-xl text-ink-900 placeholder:text-ink-400"
+              className="w-full rounded-lg border border-outline bg-surface px-3.5 py-2.5 text-[14px] text-on-surface placeholder:text-on-surface-variant/60 focus:border-primary focus:outline-none"
             />
           </div>
 
-          <div>
-            <label htmlFor="auth-password" className="block text-sm font-semibold text-ink-900">
+          <div className="flex flex-col gap-1.5">
+            <label
+              htmlFor="auth-password"
+              className="text-[13px] leading-[18px] font-medium text-on-surface"
+            >
               Kata Sandi
             </label>
-            <div className="relative mt-1.5">
+            <div className="relative">
               <input
                 id="auth-password"
                 type={showPassword ? 'text' : 'password'}
@@ -183,13 +200,13 @@ export function AuthPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder={tab === 'register' ? 'Minimal 8 karakter' : 'Masukkan kata sandi'}
-                className="w-full min-h-[46px] pl-3.5 pr-12 py-2.5 text-sm sm:text-base bg-surface border border-border rounded-xl text-ink-900 placeholder:text-ink-400"
+                className="w-full rounded-lg border border-outline bg-surface pl-3.5 pr-11 py-2.5 text-[14px] text-on-surface placeholder:text-on-surface-variant/60 focus:border-primary focus:outline-none"
               />
               <button
                 type="button"
                 onClick={() => setShowPassword((prev) => !prev)}
                 aria-label={showPassword ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'}
-                className="absolute right-1 top-1/2 -translate-y-1/2 min-h-[40px] min-w-[40px] inline-flex items-center justify-center text-ink-600 hover:text-ink-900 rounded-lg cursor-pointer"
+                className="absolute right-1.5 top-1/2 -translate-y-1/2 w-8 h-8 inline-flex items-center justify-center text-on-surface-variant hover:text-on-surface rounded-lg cursor-pointer"
               >
                 {showPassword ? (
                   <EyeOff className="w-4 h-4" aria-hidden="true" />
@@ -198,33 +215,24 @@ export function AuthPage() {
                 )}
               </button>
             </div>
-            {tab === 'register' && (
-              <p className="mt-1.5 text-xs text-ink-600">
-                Gunakan minimal 8 karakter untuk menjaga keamanan akun Anda.
-              </p>
-            )}
           </div>
 
           {error && <ErrorAlert message={error} />}
 
-          <Button type="submit" variant="primary" size="lg" fullWidth loading={submitting}>
-            {submitting
-              ? 'Memproses...'
-              : tab === 'login'
-              ? 'Masuk'
-              : 'Daftar & Masuk'}
+          <Button type="submit" variant="primary" size="md" fullWidth loading={submitting}>
+            {submitting ? 'Memproses...' : tab === 'login' ? 'Masuk' : 'Daftar & Masuk'}
           </Button>
         </form>
 
-        <div className="mt-6 pt-5 border-t border-border text-center">
-          <p className="text-xs sm:text-sm text-ink-600">
-            Ingin langsung berlatih tanpa membuat akun?{' '}
-            <Link to="/" className="font-semibold text-brand-600 hover:underline">
-              Lanjutkan dengan Mode Tamu
+        <div className="pt-4 border-t border-outline text-center">
+          <p className="text-[13px] leading-[18px] text-on-surface-variant">
+            Langsung berlatih tanpa akun?{' '}
+            <Link to="/" className="font-semibold text-primary hover:underline">
+              Lanjutkan Mode Tamu
             </Link>
           </p>
         </div>
-      </Card>
+      </section>
     </main>
   );
 }

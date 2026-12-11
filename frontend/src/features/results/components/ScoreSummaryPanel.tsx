@@ -1,20 +1,14 @@
-import { Link } from 'react-router-dom';
-import { ArrowDown, CheckCircle2, Home, XCircle } from 'lucide-react';
-import { Card } from '../../../shared/components/Card';
 import { ProgressBar } from '../../../shared/components/ProgressBar';
-import { subjectFullName } from '../../../shared/constants/subjects';
 import type { SessionSummary, SubjectCode } from '../../../shared/types/domain';
-import { formatDateTimeId } from '../../../shared/utils/formatters';
 
 interface ScoreSummaryPanelProps {
   session: SessionSummary;
-  onJumpToReview?: () => void;
 }
 
-export function ScoreSummaryPanel({ session, onJumpToReview }: ScoreSummaryPanelProps) {
+export function ScoreSummaryPanel({ session }: ScoreSummaryPanelProps) {
   const isSimulation = session.mode === 'SIMULATION';
 
-  const allSubtestCards: {
+  const allSubtestBars: {
     code: SubjectCode;
     score: number;
     max: number;
@@ -43,142 +37,81 @@ export function ScoreSummaryPanel({ session, onJumpToReview }: ScoreSummaryPanel
       count: session.questionDistribution.TKP,
     },
   ];
-  const subtestCards = allSubtestCards.filter((c) => c.count > 0);
-  const unansweredCount = Math.max(0, session.totalQuestions - session.answeredCount);
+
+  const subtestBars = allSubtestBars.filter((item) => item.count > 0);
 
   return (
-    <Card className="p-5 sm:p-7 space-y-6">
-      <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-6">
-        <div className="space-y-2">
-          <p className="text-xs text-ink-600 font-mono tabular-nums">
-            {isSimulation ? 'Simulasi CAT Penuh · Jalur Umum' : 'Mode Latihan Terarah'} · Selesai{' '}
-            {formatDateTimeId(session.finishedAt)}
-          </p>
-          <h1 className="text-2xl sm:text-3xl font-bold text-ink-900 tracking-tight">
+    <section
+      aria-label="Ringkasan skor"
+      className="rounded-xl border border-outline bg-surface p-4 sm:p-6 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-6 items-center"
+    >
+      {/* Left: Title + Big Mono Score + Status Pill */}
+      <div className="md:col-span-5 flex md:flex-col items-center md:items-start justify-between gap-2 pb-4 md:pb-0 md:pr-6 border-b md:border-b-0 md:border-r border-outline">
+        <div className="flex flex-col gap-1 min-w-0">
+          <span className="text-[14px] leading-[20px] text-on-surface-variant truncate">
             {session.title}
-          </h1>
-          <p className="text-sm text-ink-600 font-mono tabular-nums">
-            Terjawab {session.answeredCount} dari {session.totalQuestions} soal · Kosong{' '}
-            {unansweredCount} soal
-          </p>
-        </div>
-
-        <div className="flex flex-col sm:items-end gap-2 shrink-0">
-          <span className="text-xs font-medium text-ink-600">Total Skor Kumulatif</span>
-          <div className="text-4xl sm:text-5xl font-bold text-ink-900 font-mono tabular-nums leading-none">
+          </span>
+          <span className="font-mono text-[32px] md:text-[40px] leading-[40px] md:leading-[48px] tracking-[-0.5px] font-semibold text-on-surface tabular-nums">
             {session.totalScore}
-          </div>
-
-          {isSimulation && session.isPassed !== null && (
-            <div
-              className={`mt-1 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold border ${
-                session.isPassed
-                  ? 'bg-success-soft text-success border-success/30'
-                  : 'bg-danger-soft text-danger border-danger/30'
-              }`}
-            >
-              {session.isPassed ? (
-                <>
-                  <CheckCircle2 className="w-4 h-4 shrink-0" aria-hidden="true" />
-                  <span>Memenuhi Ambang Batas</span>
-                </>
-              ) : (
-                <>
-                  <XCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
-                  <span>Belum Memenuhi Ambang Batas</span>
-                </>
-              )}
-            </div>
-          )}
+          </span>
         </div>
+
+        {isSimulation && session.isPassed !== null ? (
+          <span
+            role="status"
+            className={`inline-flex items-center rounded-full px-3 py-1 text-[12px] md:text-[13px] leading-[16px] md:leading-[18px] font-medium shrink-0 ${
+              session.isPassed
+                ? 'bg-success-tint text-on-success-tint'
+                : 'bg-error-tint text-on-error-tint'
+            }`}
+          >
+            {session.isPassed ? 'Lulus Ambang Batas' : 'Belum Lulus Ambang Batas'}
+          </span>
+        ) : (
+          <span
+            role="status"
+            className="inline-flex items-center rounded-full bg-primary-tint text-on-primary-tint px-3 py-1 text-[12px] md:text-[13px] leading-[16px] md:leading-[18px] font-medium shrink-0"
+          >
+            Selesai · {session.answeredCount}/{session.totalQuestions}
+          </span>
+        )}
       </div>
 
-      {/* Subtest breakdown */}
-      <div
-        className={`pt-6 border-t border-border grid gap-5 ${
-          subtestCards.length === 1
-            ? 'grid-cols-1 max-w-md'
-            : subtestCards.length === 2
-            ? 'grid-cols-1 sm:grid-cols-2'
-            : 'grid-cols-1 sm:grid-cols-3'
-        }`}
-      >
-        {subtestCards.map((card) => {
-          const passedSubtest =
-            card.threshold !== null ? card.score >= card.threshold : null;
-          const barTone =
+      {/* Right: Minimal Horizontal Progress Bars */}
+      <div className="md:col-span-7 flex flex-col gap-3 sm:gap-4">
+        {subtestBars.map((bar) => {
+          const passedSubtest = bar.threshold !== null ? bar.score >= bar.threshold : null;
+          const tone =
             passedSubtest === false
               ? 'danger'
               : passedSubtest === true
-              ? 'success'
-              : 'brand';
+                ? 'success'
+                : 'brand';
 
           return (
-            <div key={card.code} className="space-y-2.5">
-              <div className="flex items-baseline justify-between gap-2">
-                <div>
-                  <p className="text-sm font-bold text-ink-900 font-mono">{card.code}</p>
-                  <p className="text-xs text-ink-600">{subjectFullName(card.code)}</p>
-                </div>
-                <div className="text-right font-mono tabular-nums">
-                  <span className="text-2xl font-bold text-ink-900">{card.score}</span>
-                  <span className="text-xs text-ink-600"> / {card.max}</span>
-                </div>
+            <div key={bar.code} className="flex flex-col gap-1.5">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[13px] md:text-[14px] leading-[18px] md:leading-[20px] font-semibold text-on-surface">
+                  {bar.code}
+                </span>
+                <span className="font-mono text-[12px] md:text-[14px] leading-[16px] md:leading-[20px] font-medium text-on-surface tabular-nums">
+                  {bar.threshold !== null
+                    ? `${bar.score} / ${bar.threshold}`
+                    : `${bar.score} / ${bar.max}`}
+                </span>
               </div>
 
               <ProgressBar
-                value={card.score}
-                max={card.max}
-                threshold={card.threshold}
-                tone={barTone}
-                label={`Skor ${card.code} ${card.score} dari ${card.max}`}
+                value={bar.score}
+                max={bar.max}
+                threshold={bar.threshold}
+                tone={tone}
+                label={`Skor ${bar.code} ${bar.score} dari ${bar.max}`}
               />
-
-              <div className="flex items-center justify-between text-xs">
-                {card.threshold !== null ? (
-                  <>
-                    <span className="font-mono tabular-nums text-ink-600">
-                      Ambang batas: {card.threshold}
-                    </span>
-                    <span
-                      className={`font-semibold ${
-                        passedSubtest ? 'text-success' : 'text-danger'
-                      }`}
-                    >
-                      {passedSubtest ? 'Memenuhi' : 'Belum memenuhi'}
-                    </span>
-                  </>
-                ) : (
-                  <span className="font-mono tabular-nums text-ink-600">
-                    {card.count} soal latihan
-                  </span>
-                )}
-              </div>
             </div>
           );
         })}
       </div>
-
-      {/* Primary & Secondary CTAs */}
-      <div className="pt-5 border-t border-border flex flex-col sm:flex-row sm:items-center gap-3">
-        {onJumpToReview && (
-          <button
-            type="button"
-            onClick={onJumpToReview}
-            className="w-full sm:w-auto min-h-[48px] px-5 py-3 inline-flex items-center justify-center gap-2 text-sm sm:text-base font-semibold text-white bg-brand-600 hover:bg-brand-700 rounded-[12px] cursor-pointer whitespace-nowrap"
-          >
-            <span>Lihat Pembahasan</span>
-            <ArrowDown className="w-4 h-4 shrink-0" aria-hidden="true" />
-          </button>
-        )}
-        <Link
-          to="/"
-          className="w-full sm:w-auto min-h-[48px] px-5 py-3 inline-flex items-center justify-center gap-2 text-sm sm:text-base font-semibold text-ink-900 bg-surface border border-border hover:bg-canvas rounded-[12px] whitespace-nowrap"
-        >
-          <Home className="w-4 h-4 text-ink-600 shrink-0" aria-hidden="true" />
-          <span>Kembali ke Beranda</span>
-        </Link>
-      </div>
-    </Card>
+    </section>
   );
 }

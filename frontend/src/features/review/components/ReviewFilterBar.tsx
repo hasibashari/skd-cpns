@@ -1,4 +1,4 @@
-import { BookOpen, LayoutGrid } from 'lucide-react';
+import { LayoutGrid } from 'lucide-react';
 import type { SubjectCode } from '../../../shared/types/domain';
 import type { ReviewFilter } from '../types/review.types';
 
@@ -10,7 +10,7 @@ interface ReviewFilterBarProps {
   filteredCount: number;
   onFilterChange: (next: ReviewFilter) => void;
   onSubjectFilterChange: (next: 'ALL' | SubjectCode) => void;
-  onOpenMobileNavigator: () => void;
+  onOpenNavigator: () => void;
 }
 
 export function ReviewFilterBar({
@@ -21,72 +21,77 @@ export function ReviewFilterBar({
   filteredCount,
   onFilterChange,
   onSubjectFilterChange,
-  onOpenMobileNavigator,
+  onOpenNavigator,
 }: ReviewFilterBarProps) {
+  const tabs: Array<{ key: ReviewFilter; label: string }> = [
+    { key: 'ALL', label: 'Semua' },
+    { key: 'WRONG', label: 'Salah' },
+    { key: 'CORRECT', label: 'Benar' },
+  ];
+
+  if (counts.EMPTY > 0) {
+    tabs.push({ key: 'EMPTY', label: `Kosong (${counts.EMPTY})` });
+  }
+  if (counts.TKP_LOW > 0) {
+    tabs.push({ key: 'TKP_LOW', label: `TKP < 5 (${counts.TKP_LOW})` });
+  }
+
   return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-2">
-          <BookOpen className="w-5 h-5 text-brand-600 shrink-0" aria-hidden="true" />
-          <h2 className="text-xl font-bold text-ink-900">Pembahasan Soal</h2>
-        </div>
-
-        <button
-          type="button"
-          onClick={onOpenMobileNavigator}
-          className="lg:hidden min-h-[40px] px-3.5 py-2 inline-flex items-center gap-1.5 text-xs font-semibold text-ink-900 bg-surface border border-border hover:bg-canvas rounded-[10px] cursor-pointer whitespace-nowrap"
-        >
-          <LayoutGrid className="w-4 h-4 text-brand-600 shrink-0" aria-hidden="true" />
-          <span>Daftar Nomor ({filteredCount})</span>
-        </button>
-      </div>
-
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-        {/* Horizontal scrollable filter strip on mobile */}
+    <div className="flex flex-wrap items-center justify-between gap-3">
+      {/* Filter Pills */}
+      <div className="overflow-x-auto no-scrollbar max-w-full">
         <div
-          role="group"
-          aria-label="Filter pembahasan soal"
-          className="flex items-center gap-1.5 p-1 bg-surface border border-border rounded-xl overflow-x-auto no-scrollbar"
+          role="tablist"
+          aria-label="Filter pembahasan"
+          className="inline-flex items-center gap-1 rounded-full border border-outline bg-surface p-1"
         >
-          {(
-            [
-              { key: 'ALL', label: `Semua (${counts.ALL})` },
-              { key: 'WRONG', label: `Salah (${counts.WRONG})` },
-              { key: 'EMPTY', label: `Kosong (${counts.EMPTY})` },
-              { key: 'TKP_LOW', label: `Poin TKP < 5 (${counts.TKP_LOW})` },
-            ] as { key: ReviewFilter; label: string }[]
-          ).map((btn) => {
-            const active = filter === btn.key;
+          {tabs.map((tab) => {
+            const active = filter === tab.key;
             return (
               <button
-                key={btn.key}
+                key={tab.key}
+                role="tab"
                 type="button"
-                aria-pressed={active}
-                onClick={() => onFilterChange(btn.key)}
-                className={`min-h-[40px] px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-[10px] transition-colors whitespace-nowrap shrink-0 cursor-pointer font-mono tabular-nums ${
+                aria-selected={active}
+                onClick={() => onFilterChange(tab.key)}
+                className={`rounded-full px-3.5 sm:px-4 py-1.5 text-[13px] leading-[18px] font-medium whitespace-nowrap transition-colors duration-100 ease-out cursor-pointer ${
                   active
-                    ? 'bg-brand-600 text-white'
-                    : 'text-ink-600 hover:text-ink-900 hover:bg-canvas'
+                    ? 'bg-primary text-on-primary'
+                    : 'text-on-surface-variant hover:text-on-surface'
                 }`}
               >
-                {btn.label}
+                {tab.label}
               </button>
             );
           })}
         </div>
+      </div>
 
+      {/* Right controls: optional subject filter + quick number jumper */}
+      <div className="flex items-center gap-2">
         {showSubjectSelect && (
           <select
             aria-label="Filter subtes pembahasan"
             value={subjectFilter}
             onChange={(e) => onSubjectFilterChange(e.target.value as 'ALL' | SubjectCode)}
-            className="min-h-[44px] px-3.5 py-2 text-sm bg-surface border border-border rounded-xl text-ink-900 self-start sm:self-auto"
+            className="rounded-lg border border-outline bg-surface text-on-surface text-[13px] leading-[18px] font-medium py-1.5 pl-3 pr-7 focus:border-primary focus:outline-none cursor-pointer"
           >
             <option value="ALL">Semua Subtes</option>
             <option value="TWK">TWK</option>
             <option value="TIU">TIU</option>
             <option value="TKP">TKP</option>
           </select>
+        )}
+
+        {filteredCount > 5 && (
+          <button
+            type="button"
+            onClick={onOpenNavigator}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-outline bg-surface text-on-surface px-3 py-1.5 text-[13px] leading-[18px] font-medium hover:bg-canvas transition-colors duration-100 ease-out cursor-pointer whitespace-nowrap"
+          >
+            <LayoutGrid className="w-3.5 h-3.5 text-on-surface-variant shrink-0" aria-hidden="true" />
+            <span>Daftar ({filteredCount})</span>
+          </button>
         )}
       </div>
     </div>

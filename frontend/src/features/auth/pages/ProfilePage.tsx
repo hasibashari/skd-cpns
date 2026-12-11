@@ -1,8 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { LogIn, LogOut, ShieldCheck, Type, User } from 'lucide-react';
+import { LogOut, User } from 'lucide-react';
 import { Button } from '../../../shared/components/Button';
-import { Card } from '../../../shared/components/Card';
 import { useReadingPreference } from '../../../shared/hooks/useReadingPreference';
 import { useAuth } from '../hooks/AuthProvider';
 
@@ -23,99 +22,85 @@ export function ProfilePage() {
   };
 
   return (
-    <main className="max-w-3xl mx-auto px-4 md:px-6 lg:px-8 py-6 md:py-8 space-y-6">
-      <section>
-        <p className="text-xs sm:text-sm font-medium text-ink-600">
-          Status Akses & Preferensi Belajar
-        </p>
-        <h1 className="mt-1.5 text-2xl sm:text-3xl font-bold tracking-tight text-ink-900">
+    <main className="mx-auto w-full max-w-[960px] px-4 md:px-8 pt-6 md:py-8 flex flex-col gap-6">
+      <header className="flex items-center justify-between gap-4">
+        <h1 className="text-[24px] leading-[32px] tracking-[-0.3px] font-bold text-on-canvas">
           Profil
         </h1>
-      </section>
+      </header>
 
-      {/* Account / Guest Status Card */}
-      <Card className="p-5 sm:p-7 space-y-5">
+      {/* Account / Guest Card */}
+      <section className="rounded-xl border border-outline bg-surface p-5 sm:p-6 flex flex-col gap-5">
         <div className="flex items-start gap-4">
           <div
             aria-hidden="true"
-            className="w-12 h-12 rounded-2xl bg-brand-50 text-brand-700 font-bold text-lg flex items-center justify-center shrink-0"
+            className="w-11 h-11 rounded-lg bg-primary-tint text-on-primary-tint font-semibold text-[16px] flex items-center justify-center shrink-0"
           >
             {mode === 'USER' && user ? (
               user.name.slice(0, 1).toUpperCase()
             ) : (
-              <User className="w-6 h-6" />
+              <User className="w-5 h-5" />
             )}
           </div>
 
-          <div className="min-w-0 flex-1 space-y-1">
-            <p className="text-xs font-semibold text-brand-700">
-              {mode === 'USER' ? 'Akun Terdaftar' : 'Mode Tamu Aktif'}
-            </p>
-            <h2 className="text-lg sm:text-xl font-bold text-ink-900 truncate">
+          <div className="min-w-0 flex-1 flex flex-col gap-0.5">
+            <span className="text-[12px] leading-[16px] font-medium text-on-primary-tint">
+              {mode === 'USER' ? 'Akun Terdaftar' : 'Mode Tamu'}
+            </span>
+            <h2 className="text-[18px] leading-[26px] font-semibold text-on-surface truncate">
               {mode === 'USER' && user ? user.name : 'Pengguna Tamu'}
             </h2>
-            <p className="text-sm text-ink-600 truncate">
+            <p className="text-[14px] leading-[20px] text-on-surface-variant">
               {mode === 'USER' && user
                 ? user.email
-                : 'Anda dapat langsung mengikuti simulasi CAT dan latihan tanpa mendaftar.'}
+                : 'Riwayat tersimpan di peramban ini. Masuk atau daftar untuk menyimpan riwayat permanen.'}
             </p>
           </div>
         </div>
 
-        <div className="pt-4 border-t border-border flex items-start gap-2.5 text-xs sm:text-sm text-ink-600">
-          <ShieldCheck className="w-4 h-4 text-brand-600 shrink-0 mt-0.5" aria-hidden="true" />
-          <span>
-            {mode === 'USER'
-              ? 'Sesi autentikasi disimpan aman menggunakan cookie HttpOnly. Riwayat ujian Anda terisolasi khusus pada akun ini.'
-              : 'Riwayat mode tamu tersimpan pada peramban ini. Daftar akun opsional bila ingin mengakses riwayat secara permanen.'}
-          </span>
-        </div>
-
-        <div className="pt-2 flex flex-col sm:flex-row sm:items-center gap-3">
+        <div className="pt-4 border-t border-outline flex flex-col sm:flex-row sm:items-center gap-3">
           {mode === 'USER' && user ? (
             <Button
               variant="secondary"
               size="md"
               loading={loggingOut}
               onClick={() => void handleLogout()}
-              className="w-full sm:w-auto text-danger border-danger/30 hover:bg-danger-soft/50"
+              className="w-full sm:w-auto text-error border-error/30 hover:bg-error-tint"
             >
               <LogOut className="w-4 h-4 shrink-0" aria-hidden="true" />
-              <span>{loggingOut ? 'Sedang Keluar...' : 'Keluar dari Akun'}</span>
+              <span>{loggingOut ? 'Keluar...' : 'Keluar dari Akun'}</span>
             </Button>
           ) : (
             <Link
               to="/masuk"
-              className="w-full sm:w-auto min-h-[48px] px-5 py-3 inline-flex items-center justify-center gap-2 text-sm sm:text-base font-semibold text-white bg-brand-600 hover:bg-brand-700 rounded-[12px] whitespace-nowrap"
+              className="w-full sm:w-auto inline-flex items-center justify-center rounded-lg bg-primary text-on-primary px-4 py-2.5 text-[14px] leading-[20px] font-semibold hover:bg-primary-hover transition-colors duration-100 ease-out"
             >
-              <LogIn className="w-4 h-4 shrink-0" aria-hidden="true" />
-              <span>Masuk atau Daftar Akun</span>
+              Masuk atau Daftar
             </Link>
           )}
         </div>
-      </Card>
+      </section>
 
-      {/* Basic Reading Preference Card */}
-      <Card className="p-5 sm:p-6 space-y-4">
-        <div className="flex items-start gap-3">
-          <Type className="w-5 h-5 text-brand-600 shrink-0 mt-0.5" aria-hidden="true" />
-          <div>
-            <h2 className="text-base font-bold text-ink-900">Ukuran Teks Soal</h2>
-            <p className="mt-1 text-sm text-ink-600">
-              Sesuaikan kenyamanan baca teks soal dan pembahasan di layar CAT.
-            </p>
-          </div>
+      {/* Reading Font Preference Card */}
+      <section className="rounded-xl border border-outline bg-surface p-5 sm:p-6 flex flex-col gap-4">
+        <div className="flex flex-col gap-1">
+          <h2 className="text-[16px] leading-[24px] font-semibold text-on-surface">
+            Ukuran Teks Soal
+          </h2>
+          <p className="text-[14px] leading-[20px] text-on-surface-variant">
+            Atur ukuran teks di layar ujian CAT dan pembahasan.
+          </p>
         </div>
 
         <div
           role="radiogroup"
           aria-label="Pilih ukuran teks soal"
-          className="grid grid-cols-2 gap-3"
+          className="grid grid-cols-1 sm:grid-cols-2 gap-3"
         >
           {(
             [
-              { key: 'normal', title: 'Standar', desc: 'Ukuran bawaan (16 px)' },
-              { key: 'large', title: 'Besar', desc: 'Lebih lega untuk baca panjang (17–18 px)' },
+              { key: 'normal', title: 'Standar', desc: '17 px · Ukuran bawaan layar CAT' },
+              { key: 'large', title: 'Besar', desc: '19 px · Lebih lega untuk baca panjang' },
             ] as const
           ).map((opt) => {
             const active = fontSize === opt.key;
@@ -126,19 +111,23 @@ export function ProfilePage() {
                 role="radio"
                 aria-checked={active}
                 onClick={() => setFontSize(opt.key)}
-                className={`p-3.5 rounded-xl border text-left transition-colors cursor-pointer ${
+                className={`p-4 rounded-lg border text-left transition-colors duration-100 ease-out cursor-pointer ${
                   active
-                    ? 'border-brand-600 bg-brand-50/75 text-ink-900'
-                    : 'border-border bg-surface text-ink-900 hover:bg-canvas'
+                    ? 'border-primary bg-primary-tint'
+                    : 'border-outline bg-surface hover:border-primary hover:bg-primary-tint'
                 }`}
               >
-                <p className="text-sm font-bold">{opt.title}</p>
-                <p className="mt-0.5 text-xs text-ink-600">{opt.desc}</p>
+                <p className="text-[14px] leading-[20px] font-semibold text-on-surface">
+                  {opt.title}
+                </p>
+                <p className="mt-0.5 text-[12px] leading-[16px] text-on-surface-variant">
+                  {opt.desc}
+                </p>
               </button>
             );
           })}
         </div>
-      </Card>
+      </section>
     </main>
   );
 }

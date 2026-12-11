@@ -15,7 +15,7 @@ interface BottomSheetProps {
 
 /**
  * Responsive BottomSheet:
- * - Mobile (<640px): slides up from bottom with rounded-t-3xl grab handle & safe area padding.
+ * - Mobile (<640px): slides up from bottom with rounded-t-2xl border & safe area padding.
  * - Tablet/Desktop (>=640px): presents as centered modal dialog.
  */
 export function BottomSheet({
@@ -35,7 +35,7 @@ export function BottomSheet({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-4 bg-ink-900/55 backdrop-blur-[2px]"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-4 bg-on-canvas/40"
       role="dialog"
       aria-modal="true"
       aria-labelledby="app-sheet-title"
@@ -46,20 +46,16 @@ export function BottomSheet({
       <div
         ref={panelRef}
         tabIndex={-1}
-        className={`bg-surface w-full ${desktopMaxWidthClass} rounded-t-[24px] sm:rounded-2xl border-t sm:border border-border shadow-xl overflow-hidden flex flex-col max-h-[88vh] focus:outline-none`}
+        className={`bg-surface w-full ${desktopMaxWidthClass} rounded-t-2xl sm:rounded-xl border-t sm:border border-outline overflow-hidden flex flex-col max-h-[88vh] focus:outline-none`}
       >
-        <div className="sm:hidden flex justify-center pt-3 pb-1" aria-hidden="true">
-          <span className="w-10 h-1.5 rounded-full bg-border" />
-        </div>
-
-        <div className="px-5 sm:px-6 pt-3 pb-4 sm:py-5 border-b border-border flex items-start justify-between gap-4">
+        <div className="px-4 sm:px-6 py-4 border-b border-outline flex items-center justify-between gap-4">
           <div className="min-w-0">
             {subtitle && (
-              <p className="text-xs font-medium text-ink-600">{subtitle}</p>
+              <p className="text-[12px] font-medium text-on-surface-variant">{subtitle}</p>
             )}
             <h2
               id="app-sheet-title"
-              className="mt-0.5 text-lg sm:text-xl font-bold text-ink-900"
+              className="text-[16px] leading-[24px] font-semibold text-on-surface"
             >
               {title}
             </h2>
@@ -69,16 +65,16 @@ export function BottomSheet({
             onClick={onClose}
             disabled={closeDisabled}
             aria-label="Tutup panel"
-            className="min-h-[44px] min-w-[44px] -mr-2 -mt-1 inline-flex items-center justify-center text-ink-600 hover:text-ink-900 rounded-xl hover:bg-canvas disabled:opacity-40 cursor-pointer shrink-0"
+            className="min-h-[36px] min-w-[36px] -mr-1 inline-flex items-center justify-center text-on-surface-variant hover:text-on-surface rounded-lg hover:bg-canvas disabled:opacity-40 cursor-pointer shrink-0"
           >
             <X className="w-5 h-5" aria-hidden="true" />
           </button>
         </div>
 
-        <div className="px-5 sm:px-6 py-5 overflow-y-auto flex-1">{children}</div>
+        <div className="px-4 sm:px-6 py-4 sm:py-5 overflow-y-auto flex-1">{children}</div>
 
         {footer && (
-          <div className="px-5 sm:px-6 py-4 bg-canvas border-t border-border pb-safe">
+          <div className="px-4 sm:px-6 py-4 bg-canvas border-t border-outline pb-safe">
             {footer}
           </div>
         )}

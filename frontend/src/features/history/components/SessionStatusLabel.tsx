@@ -1,27 +1,27 @@
-import { CheckCircle2, Clock, XCircle } from 'lucide-react';
 import type { SessionSummary } from '../../../shared/types/domain';
 
 export function SessionStatusLabel({ session }: { session: SessionSummary }) {
   if (session.status !== 'FINISHED') {
     return (
-      <span className="inline-flex items-center gap-1 text-xs font-semibold text-warning whitespace-nowrap">
-        <Clock className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-        <span>Berlangsung</span>
+      <span className="inline-flex items-center rounded-full bg-warning-tint text-on-warning-tint px-2.5 py-0.5 text-[12px] leading-[16px] font-medium whitespace-nowrap">
+        Berlangsung
       </span>
     );
   }
   if (session.mode === 'SIMULATION') {
     return session.isPassed ? (
-      <span className="inline-flex items-center gap-1 text-xs font-semibold text-success whitespace-nowrap">
-        <CheckCircle2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-        <span>Memenuhi PG</span>
+      <span className="inline-flex items-center rounded-full bg-success-tint text-on-success-tint px-2.5 py-0.5 text-[12px] leading-[16px] font-medium whitespace-nowrap">
+        Lulus PG
       </span>
     ) : (
-      <span className="inline-flex items-center gap-1 text-xs font-semibold text-danger whitespace-nowrap">
-        <XCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-        <span>Belum Memenuhi</span>
+      <span className="inline-flex items-center rounded-full bg-error-tint text-on-error-tint px-2.5 py-0.5 text-[12px] leading-[16px] font-medium whitespace-nowrap">
+        Belum Lulus
       </span>
     );
   }
-  return <span className="text-xs font-semibold text-ink-600 whitespace-nowrap">Selesai</span>;
+  return (
+    <span className="inline-flex items-center rounded-full bg-canvas text-on-surface-variant px-2.5 py-0.5 text-[12px] leading-[16px] font-medium whitespace-nowrap">
+      Selesai
+    </span>
+  );
 }

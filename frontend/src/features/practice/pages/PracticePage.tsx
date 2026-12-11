@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { ErrorAlert } from '../../../shared/components/ErrorAlert';
 import { PreExamModal, type PreExamTarget } from '../../../shared/components/PreExamModal';
@@ -6,9 +6,15 @@ import { CardSkeleton } from '../../../shared/components/Skeleton';
 import { subjectFullName } from '../../../shared/constants/subjects';
 import { ApiClientError } from '../../../shared/services/httpClient';
 import type { SubjectCode } from '../../../shared/types/domain';
+import { useAuth } from '../../auth';
 import { examApi } from '../../exam';
+import { useHistory } from '../../history';
 import { useCatalog, type PackageItem, type TopicSummary } from '../../packages';
 import { PracticeSection } from '../components/PracticeSection';
+import {
+  usePracticeFilter,
+  type TopicCompletionFilter,
+} from '../hooks/usePracticeFilter';
 
 function parseSubjectParam(raw: string | null): 'ALL' | SubjectCode {
   if (raw === 'TWK' || raw === 'TIU' || raw === 'TKP') return raw;
@@ -20,7 +26,34 @@ export function PracticePage() {
   const [searchParams] = useSearchParams();
   const initialSubject = parseSubjectParam(searchParams.get('subtest'));
 
+  const { mode: authMode, user } = useAuth();
   const { policy, packages, topics, loading, error, reload } = useCatalog();
+  const { sessions } = useHistory(`${authMode}:${user?.id ?? 'guest'}`);
+
+  const { completedTopics, completedSubjects } = useMemo(() => {
+    const topicSet = new Set<string>();
+    const subjectSet = new Set<SubjectCode>();
+
+    for (const session of sessions) {
+      if (session.status !== 'FINISHED' || session.mode !== 'PRACTICE') continue;
+      if (session.subjectFilter && session.topicFilter) {
+        topicSet.add(`${session.subjectFilter}::${session.topicFilter}`);
+      } else if (session.subjectFilter) {
+        subjectSet.add(session.subjectFilter);
+      }
+    }
+
+    return { completedTopics: topicSet, completedSubjects: subjectSet };
+  }, [sessions]);
+
+  const {
+    selectedSubject,
+    setSelectedSubject,
+    completionFilter,
+    setCompletionFilter,
+    practicePackages,
+    filteredTopics,
+  } = usePracticeFilter(packages, topics, completedTopics, completedSubjects, initialSubject);
 
   const [preExamTarget, setPreExamTarget] = useState<PreExamTarget | null>(null);
   const [starting, setStarting] = useState(false);
@@ -41,10 +74,10 @@ export function PracticePage() {
   const openTopicPreExam = (topicItem: TopicSummary) => {
     setStartError(null);
     setPreExamTarget({
-      title: `Latihan ${topicItem.subject} — ${topicItem.topic}`,
-      description: `Latihan terfokus pada submateri ${topicItem.topic} (${subjectFullName(
+      title: `Latihan ${topicItem.subject} · ${topicItem.topic}`,
+      description: `Latihan terfokus submateri ${topicItem.topic} (${subjectFullName(
         topicItem.subject
-      )}) tanpa batas waktu untuk pendalaman konsep dan pembahasan terperinci.`,
+      )}) tanpa batas waktu dengan pembahasan lengkap.`,
       mode: 'PRACTICE',
       questionCount: topicItem.questionCount,
       durationSeconds: null,
@@ -74,33 +107,50 @@ export function PracticePage() {
   };
 
   return (
-    <main className="max-w-[1200px] mx-auto px-4 md:px-6 lg:px-8 py-6 md:py-8 space-y-6">
-      <section className="max-w-2xl">
-        <p className="text-xs sm:text-sm font-medium text-ink-600">
-          Mode Latihan Terarah · Tanpa Batas Waktu
-        </p>
-        <h1 className="mt-1.5 text-2xl sm:text-3xl font-bold tracking-tight text-ink-900">
-          Pilih Latihan
+    <main className="mx-auto w-full max-w-[960px] px-4 md:px-8 pt-6 md:py-8 flex flex-col gap-6">
+      {/* Inline Header */}
+      <header className="flex items-center justify-between gap-4">
+        <h1 className="text-[24px] leading-[32px] tracking-[-0.3px] font-bold text-on-canvas">
+          Latihan Soal
         </h1>
-        <p className="mt-2 text-sm sm:text-base text-ink-600 leading-relaxed">
-          Fokuskan latihan pada subtes TWK, TIU, atau TKP maupun submateri spesifik untuk
-          mempelajari pola soal dan pembahasan secara mendalam.
-        </p>
-      </section>
+
+        <div>
+          <label htmlFor="topic-filter" className="sr-only">
+            Filter topik
+          </label>
+          <select
+            id="topic-filter"
+            value={completionFilter}
+            onChange={(e) => setCompletionFilter(e.target.value as TopicCompletionFilter)}
+            className="rounded-lg border border-outline bg-surface text-on-surface text-[13px] leading-[18px] font-medium py-2 pl-3 pr-8 focus:border-primary focus:outline-none cursor-pointer"
+          >
+            <option value="all">Semua Topik</option>
+            <option value="unfinished">Belum Dikerjakan</option>
+            <option value="done">Sudah Dikerjakan</option>
+          </select>
+        </div>
+      </header>
 
       {loading ? (
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          <CardSkeleton lines={3} />
-          <CardSkeleton lines={3} />
-          <CardSkeleton lines={3} />
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <CardSkeleton lines={1} />
+          <CardSkeleton lines={1} />
+          <CardSkeleton lines={1} />
+          <CardSkeleton lines={1} />
         </div>
       ) : error ? (
         <ErrorAlert message={error} onRetry={() => void reload()} retryLabel="Muat Ulang" />
       ) : (
         <PracticeSection
-          packages={packages}
-          topics={topics}
-          initialSubject={initialSubject}
+          selectedSubject={selectedSubject}
+          onSelectSubject={setSelectedSubject}
+          completionFilter={completionFilter}
+          onResetFilters={() => {
+            setSelectedSubject('ALL');
+            setCompletionFilter('all');
+          }}
+          practicePackages={practicePackages}
+          filteredTopics={filteredTopics}
           onSelectPackage={openPackagePreExam}
           onSelectTopic={openTopicPreExam}
         />

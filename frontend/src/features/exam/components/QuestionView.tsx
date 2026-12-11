@@ -1,12 +1,5 @@
 import { useState } from 'react';
-import {
-  CheckCircle2,
-  ChevronLeft,
-  ChevronRight,
-  CloudOff,
-  Flag,
-  Loader2,
-} from 'lucide-react';
+import { CloudOff, Flag, Loader2 } from 'lucide-react';
 import { Button } from '../../../shared/components/Button';
 import { useReadingPreference } from '../../../shared/hooks/useReadingPreference';
 import type { ActiveQuestion } from '../types/exam.types';
@@ -25,7 +18,6 @@ interface QuestionViewProps {
   onRetrySave: () => void;
   onToggleFlag: () => void;
   onPrev: () => void;
-  onSkip: () => void;
   onSaveAndContinue: () => void;
 }
 
@@ -43,7 +35,6 @@ export function QuestionView({
   onRetrySave,
   onToggleFlag,
   onPrev,
-  onSkip,
   onSaveAndContinue,
 }: QuestionViewProps) {
   const [brokenAssetIds, setBrokenAssetIds] = useState<Record<number, boolean>>({});
@@ -52,211 +43,200 @@ export function QuestionView({
   const isConfirmedSaved = draftOptionId !== null && draftOptionId === savedOptionId && !saveError;
   const questionTextClass =
     fontSize === 'large'
-      ? 'text-[18px] sm:text-[19px] leading-[1.72]'
-      : 'text-base sm:text-[16.5px] leading-[1.65]';
+      ? 'text-[19px] leading-[32px]'
+      : 'text-[17px] leading-[29px]';
   const optionTextClass =
     fontSize === 'large'
-      ? 'text-[16.5px] sm:text-[17.5px] leading-[1.6]'
-      : 'text-[15px] sm:text-base leading-[1.55]';
+      ? 'text-[16.5px] leading-[26px]'
+      : 'text-[15px] leading-[22px]';
 
   return (
     <section
       aria-label={`Soal nomor ${question.number}`}
-      className="lg:col-span-8 bg-surface border border-border rounded-xl p-4 sm:p-6 md:p-7 flex flex-col justify-between"
+      className="lg:col-span-8 flex justify-center"
     >
-      <div>
-        {/* Question Header Strip */}
-        <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-border">
-          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs sm:text-sm text-ink-600">
-            <span className="font-bold text-ink-900 font-mono tabular-nums">
-              Soal {question.number} / {totalQuestions}
+      <article className="w-full max-w-[720px] rounded-xl border border-outline bg-surface p-4 sm:p-8 flex flex-col gap-5 sm:gap-6">
+        {/* Top Strip */}
+        <div className="flex items-center justify-between gap-2 pb-3 sm:pb-4 border-b border-outline">
+          <div className="flex items-center gap-2 min-w-0">
+            <span className="font-mono text-[12px] sm:text-[14px] leading-[16px] sm:leading-[20px] font-medium text-on-surface-variant tabular-nums whitespace-nowrap">
+              Soal {question.number} / {totalQuestions} · {question.subject}
             </span>
-            <span className="text-border" aria-hidden="true">
-              |
-            </span>
-            <span className="font-bold text-brand-700 font-mono">{question.subject}</span>
-            <span className="text-ink-600">{question.topic}</span>
           </div>
 
-          {/* Live sync state indicator (honest, reflects actual server confirmation) */}
-          <div className="flex items-center gap-1.5 text-xs font-semibold" role="status">
+          <div className="flex items-center gap-1.5 shrink-0" role="status">
             {saving ? (
-              <span className="inline-flex items-center gap-1.5 text-brand-700">
-                <Loader2 className="w-3.5 h-3.5 animate-spin shrink-0" aria-hidden="true" />
-                <span>Menyimpan...</span>
-              </span>
+              <>
+                <Loader2 className="w-3.5 h-3.5 text-primary animate-spin shrink-0" aria-hidden="true" />
+                <span className="text-[12px] leading-[16px] font-medium text-primary">
+                  Menyimpan...
+                </span>
+              </>
             ) : saveError ? (
-              <span className="inline-flex items-center gap-1.5 text-danger">
-                <CloudOff className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                <span>Belum tersimpan</span>
-              </span>
+              <>
+                <span className="inline-block w-2 h-2 rounded-full bg-error" aria-hidden="true" />
+                <span className="text-[12px] leading-[16px] font-medium text-error">
+                  Belum tersimpan
+                </span>
+              </>
             ) : isConfirmedSaved ? (
-              <span className="inline-flex items-center gap-1.5 text-success">
-                <CheckCircle2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                <span>Tersimpan otomatis</span>
-              </span>
+              <>
+                <span className="inline-block w-2 h-2 rounded-full bg-success" aria-hidden="true" />
+                <span className="text-[12px] leading-[16px] font-medium text-success">
+                  Tersimpan
+                </span>
+              </>
             ) : (
-              <span className="text-ink-600">Belum dijawab</span>
+              <span className="text-[12px] leading-[16px] font-medium text-on-surface-variant">
+                Kosong
+              </span>
             )}
           </div>
         </div>
 
-        {/* Question Body & Media */}
-        <div className="mt-5 space-y-5">
-          {question.assetPath && (
-            <div className="bg-surface border border-border rounded-lg p-3 sm:p-4 flex justify-center">
-              {brokenAssetIds[question.id] ? (
-                <div className="py-8 px-4 text-center text-sm text-ink-600">
-                  Ilustrasi figural gagal dimuat ({question.topic}).
-                </div>
-              ) : (
-                <img
-                  src={question.assetPath}
-                  alt={`Ilustrasi soal ${question.topic} nomor ${question.number}`}
-                  referrerPolicy="no-referrer"
-                  onError={() =>
-                    setBrokenAssetIds((prev) => ({ ...prev, [question.id]: true }))
-                  }
-                  className="max-w-full h-auto max-h-80 object-contain"
-                />
-              )}
-            </div>
-          )}
+        {/* Optional Figural Illustration */}
+        {question.assetPath && (
+          <div className="rounded-lg border border-outline bg-canvas/50 p-3 sm:p-4 flex justify-center">
+            {brokenAssetIds[question.id] ? (
+              <div className="py-8 px-4 text-center text-[14px] text-on-surface-variant">
+                Ilustrasi figural gagal dimuat ({question.topic}).
+              </div>
+            ) : (
+              <img
+                src={question.assetPath}
+                alt={`Ilustrasi soal ${question.topic} nomor ${question.number}`}
+                referrerPolicy="no-referrer"
+                onError={() =>
+                  setBrokenAssetIds((prev) => ({ ...prev, [question.id]: true }))
+                }
+                className="max-w-full h-auto max-h-80 object-contain"
+              />
+            )}
+          </div>
+        )}
 
-          <p className={`${questionTextClass} text-ink-900 max-w-[75ch] whitespace-pre-line`}>
-            {question.content}
-          </p>
+        {/* Question Text (17px, line-height 29px) */}
+        <p className={`${questionTextClass} text-on-surface text-pretty whitespace-pre-line`}>
+          {question.content}
+        </p>
 
-          {/* Selectable Answer Option Cards */}
-          <fieldset className="space-y-2.5 pt-1">
-            <legend className="sr-only">
-              Pilihan jawaban soal nomor {question.number}
-            </legend>
-            {question.options.map((opt) => {
-              const isSelected = draftOptionId === opt.id;
-              const isSavedOption = savedOptionId === opt.id;
-              return (
-                <label
-                  key={opt.id}
-                  className={`flex items-start gap-3.5 p-3.5 sm:p-4 rounded-xl border cursor-pointer min-h-[52px] ${
-                    isSelected
-                      ? 'border-brand-600 bg-brand-50/80 ring-1 ring-brand-600/20'
-                      : 'border-border bg-surface hover:bg-canvas'
+        {/* 5 Full-Width Interactive Answer Option Cards (A-E) */}
+        <div
+          role="radiogroup"
+          aria-label={`Pilihan jawaban soal nomor ${question.number}`}
+          className="flex flex-col gap-2"
+        >
+          {question.options.map((opt) => {
+            const isSelected = draftOptionId === opt.id;
+            return (
+              <button
+                key={opt.id}
+                type="button"
+                role="radio"
+                aria-checked={isSelected}
+                onClick={() => onSelectOption(opt.id)}
+                className={`w-full text-left rounded-lg border px-3 sm:px-4 py-3 sm:py-3.5 flex items-start gap-2.5 sm:gap-4 transition-colors duration-100 ease-out cursor-pointer ${
+                  isSelected
+                    ? 'border-primary bg-primary-tint'
+                    : 'border-outline bg-surface hover:border-primary hover:bg-primary-tint'
+                }`}
+              >
+                <span
+                  className={`font-mono text-[14px] leading-[20px] font-medium shrink-0 mt-0.5 ${
+                    isSelected ? 'text-on-primary-tint' : 'text-on-surface-variant'
                   }`}
                 >
-                  <input
-                    type="radio"
-                    name={`question-${question.id}`}
-                    value={opt.id}
-                    checked={isSelected}
-                    onChange={() => onSelectOption(opt.id)}
-                    className="mt-1 h-4 w-4 accent-brand-600 shrink-0"
-                  />
-                  <span className="font-mono font-bold text-sm text-ink-900 mt-0.5 shrink-0">
-                    {opt.optionKey}.
-                  </span>
-                  <span className={`${optionTextClass} text-ink-900 flex-1`}>
-                    <span>{opt.content}</span>
-                    {isSavedOption && isSelected && !saveError && (
-                      <span className="ml-2 text-xs font-semibold text-success whitespace-nowrap">
-                        (Tersimpan)
-                      </span>
-                    )}
-                    {isSelected && !isSavedOption && !saving && saveError && (
-                      <span className="ml-2 text-xs font-semibold text-danger whitespace-nowrap">
-                        (Gagal simpan)
-                      </span>
-                    )}
-                  </span>
-                </label>
-              );
-            })}
-          </fieldset>
-
-          {/* Save Error Banner with explicit Retry */}
-          {saveError && (
-            <div
-              role="alert"
-              className="p-4 rounded-xl bg-danger-soft border border-danger/25 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"
-            >
-              <div className="flex items-start gap-2.5 text-sm text-danger">
-                <CloudOff className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
-                <span>{saveError}</span>
-              </div>
-              {draftOptionId !== null && (
-                <Button
-                  variant="danger"
-                  size="sm"
-                  onClick={onRetrySave}
-                  disabled={saving}
-                  className="self-start sm:self-center"
-                >
-                  Coba Simpan Ulang
-                </Button>
-              )}
-            </div>
-          )}
-
-          {lastSavedNotice && !saveError && (
-            <div
-              role="status"
-              className="p-3 rounded-xl bg-success-soft border border-success/20 flex items-center gap-2 text-sm text-success"
-            >
-              <CheckCircle2 className="w-4 h-4 shrink-0" aria-hidden="true" />
-              <span>{lastSavedNotice}</span>
-            </div>
-          )}
+                  {opt.optionKey}.
+                </span>
+                <span className={`${optionTextClass} text-on-surface flex-1`}>
+                  {opt.content}
+                </span>
+              </button>
+            );
+          })}
         </div>
-      </div>
 
-      {/* Exam Action Bar with Ragu-ragu toggle */}
-      <div className="mt-7 pt-5 border-t border-border flex flex-col gap-3">
-        <div className="flex flex-wrap items-center justify-between gap-2.5">
-          <div className="flex items-center gap-2">
-            <Button
-              variant="secondary"
-              size="md"
+        {/* Save Error Banner with Explicit Retry */}
+        {saveError && (
+          <div
+            role="alert"
+            className="p-3.5 rounded-lg bg-error-tint border border-error flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5"
+          >
+            <div className="flex items-start gap-2 text-[13px] leading-[18px] text-on-error-tint">
+              <CloudOff className="w-4 h-4 shrink-0 mt-0.5 text-error" aria-hidden="true" />
+              <span>{saveError}</span>
+            </div>
+            {draftOptionId !== null && (
+              <Button
+                variant="danger"
+                size="sm"
+                onClick={onRetrySave}
+                disabled={saving}
+                className="self-start sm:self-center"
+              >
+                Simpan Ulang
+              </Button>
+            )}
+          </div>
+        )}
+
+        {lastSavedNotice && !saveError && (
+          <p role="status" className="text-[12px] leading-[16px] font-medium text-success">
+            {lastSavedNotice}
+          </p>
+        )}
+
+        {/* Bottom Action Bar */}
+        <footer className="pt-4 border-t border-outline flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-4">
+          {/* Mobile top row: Ragu-ragu + Sebelumnya; Desktop left: Ragu-ragu */}
+          <div className="flex items-center justify-between sm:justify-start gap-2">
+            <button
+              type="button"
+              onClick={onToggleFlag}
+              aria-pressed={isFlagged}
+              className={`inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-lg border px-3 sm:px-4 py-2 sm:py-2.5 text-[13px] sm:text-[14px] leading-[18px] sm:leading-[20px] font-semibold transition-colors duration-100 ease-out cursor-pointer whitespace-nowrap ${
+                isFlagged
+                  ? 'border-warning bg-warning-tint text-on-warning-tint'
+                  : 'border-outline bg-surface text-on-surface-variant hover:bg-canvas hover:text-on-surface'
+              }`}
+            >
+              <Flag className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <span>Ragu-ragu</span>
+            </button>
+
+            <button
+              type="button"
               onClick={onPrev}
               disabled={currentIndex === 0}
+              className="sm:hidden inline-flex items-center justify-center rounded-lg border border-outline bg-surface text-on-surface px-3.5 py-2 text-[14px] leading-[20px] font-semibold hover:bg-canvas disabled:opacity-45 disabled:cursor-not-allowed transition-colors duration-100 ease-out cursor-pointer"
             >
-              <ChevronLeft className="w-4 h-4 shrink-0" aria-hidden="true" />
-              <span>Sebelumnya</span>
-            </Button>
-            <Button variant="secondary" size="md" onClick={onSkip}>
-              <span>Lewatkan</span>
-              <ChevronRight className="w-4 h-4 shrink-0" aria-hidden="true" />
-            </Button>
+              Sebelumnya
+            </button>
           </div>
 
-          <button
-            type="button"
-            onClick={onToggleFlag}
-            aria-pressed={isFlagged}
-            className={`min-h-[44px] px-3.5 py-2 inline-flex items-center justify-center gap-2 text-sm font-semibold rounded-[12px] border cursor-pointer whitespace-nowrap ${
-              isFlagged
-                ? 'bg-warning-soft text-warning border-warning/50'
-                : 'bg-surface text-ink-600 border-border hover:bg-canvas hover:text-ink-900'
-            }`}
-          >
-            <Flag className="w-4 h-4 shrink-0" aria-hidden="true" />
-            <span>{isFlagged ? 'Ditandai Ragu-ragu' : 'Ragu-ragu'}</span>
-          </button>
-        </div>
+          {/* Desktop right: Sebelumnya + Simpan & Lanjut; Mobile bottom: full-width Simpan & Lanjut */}
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={onPrev}
+              disabled={currentIndex === 0}
+              className="hidden sm:inline-flex items-center justify-center rounded-lg border border-outline bg-surface text-on-surface px-4 py-2.5 text-[14px] leading-[20px] font-semibold hover:bg-canvas disabled:opacity-45 disabled:cursor-not-allowed transition-colors duration-100 ease-out cursor-pointer"
+            >
+              Sebelumnya
+            </button>
 
-        <Button
-          variant="primary"
-          size="lg"
-          fullWidth
-          loading={saving}
-          onClick={onSaveAndContinue}
-        >
-          {saving
-            ? 'Menyimpan Jawaban...'
-            : currentIndex < totalQuestions - 1
-            ? 'Simpan & Soal Berikutnya'
-            : 'Simpan Jawaban Terakhir'}
-        </Button>
-      </div>
+            <Button
+              variant="primary"
+              size="md"
+              loading={saving}
+              onClick={onSaveAndContinue}
+              className="w-full sm:w-auto"
+            >
+              {currentIndex < totalQuestions - 1 ? 'Simpan & Lanjut' : 'Simpan Jawaban'}
+            </Button>
+          </div>
+        </footer>
+      </article>
     </section>
   );
 }
