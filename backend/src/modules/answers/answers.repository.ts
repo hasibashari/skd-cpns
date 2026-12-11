@@ -40,6 +40,23 @@ export function createAnswersRepository(db: DatabasePool) {
       return rows[0].answered_count;
     },
 
+    async countAnsweredBatch(sessionIds: string[]): Promise<Map<string, number>> {
+      const map = new Map<string, number>();
+      if (sessionIds.length === 0) return map;
+
+      const { rows } = await db.query<{ session_id: string; answered_count: number }>(
+        `SELECT session_id, COUNT(*)::int AS answered_count
+         FROM user_answers
+         WHERE session_id = ANY($1::text[]) AND selected_option_id IS NOT NULL
+         GROUP BY session_id`,
+        [sessionIds]
+      );
+      for (const r of rows) {
+        map.set(r.session_id, r.answered_count);
+      }
+      return map;
+    },
+
     async findSavedBySession(sessionId: string): Promise<SavedAnswerRecord[]> {
       const { rows } = await db.query<SavedAnswerRecord>(
         `SELECT ua.question_id, ua.selected_option_id, o.option_key

@@ -90,11 +90,13 @@ export function createSessionsRepository(db: DatabasePool) {
           ]
         );
 
-        for (let idx = 0; idx < input.questionIds.length; idx++) {
+        if (input.questionIds.length > 0) {
+          const questionNumbers = input.questionIds.map((_, idx) => idx + 1);
           await client.query(
             `INSERT INTO session_questions (session_id, question_id, question_number)
-             VALUES ($1, $2, $3)`,
-            [input.id, input.questionIds[idx], idx + 1]
+             SELECT $1, q_id, q_num
+             FROM UNNEST($2::int[], $3::int[]) AS t(q_id, q_num)`,
+            [input.id, input.questionIds, questionNumbers]
           );
         }
       });
@@ -171,24 +173,70 @@ export function createSessionsRepository(db: DatabasePool) {
       totalQuestions: number;
       distribution: Record<SubjectCode, number>;
     }> {
-      const totalRes = await executor.query<{ total_questions: number }>(
-        `SELECT COUNT(*)::int AS total_questions FROM session_questions WHERE session_id = $1`,
-        [sessionId]
-      );
-      const subjectRes = await executor.query<{ subject: SubjectCode; cnt: number }>(
-        `SELECT q.subject, COUNT(*)::int AS cnt
+      const { rows } = await executor.query<{
+        total_questions: number;
+        twk: number;
+        tiu: number;
+        tkp: number;
+      }>(
+        `SELECT
+          COUNT(*)::int AS total_questions,
+          COUNT(*) FILTER (WHERE q.subject = 'TWK')::int AS twk,
+          COUNT(*) FILTER (WHERE q.subject = 'TIU')::int AS tiu,
+          COUNT(*) FILTER (WHERE q.subject = 'TKP')::int AS tkp
          FROM session_questions sq
          JOIN questions q ON q.id = sq.question_id
-         WHERE sq.session_id = $1
-         GROUP BY q.subject`,
+         WHERE sq.session_id = $1`,
         [sessionId]
       );
 
-      const distribution: Record<SubjectCode, number> = { TWK: 0, TIU: 0, TKP: 0 };
-      for (const r of subjectRes.rows) {
-        distribution[r.subject] = r.cnt;
+      const row = rows[0];
+      return {
+        totalQuestions: row?.total_questions ?? 0,
+        distribution: {
+          TWK: row?.twk ?? 0,
+          TIU: row?.tiu ?? 0,
+          TKP: row?.tkp ?? 0,
+        },
+      };
+    },
+
+    async getQuestionDistributionsBatch(
+      sessionIds: string[]
+    ): Promise<Map<string, { totalQuestions: number; distribution: Record<SubjectCode, number> }>> {
+      const map = new Map<
+        string,
+        { totalQuestions: number; distribution: Record<SubjectCode, number> }
+      >();
+      if (sessionIds.length === 0) return map;
+
+      const { rows } = await db.query<{
+        session_id: string;
+        total_questions: number;
+        twk: number;
+        tiu: number;
+        tkp: number;
+      }>(
+        `SELECT
+          sq.session_id,
+          COUNT(*)::int AS total_questions,
+          COUNT(*) FILTER (WHERE q.subject = 'TWK')::int AS twk,
+          COUNT(*) FILTER (WHERE q.subject = 'TIU')::int AS tiu,
+          COUNT(*) FILTER (WHERE q.subject = 'TKP')::int AS tkp
+         FROM session_questions sq
+         JOIN questions q ON q.id = sq.question_id
+         WHERE sq.session_id = ANY($1::text[])
+         GROUP BY sq.session_id`,
+        [sessionIds]
+      );
+
+      for (const r of rows) {
+        map.set(r.session_id, {
+          totalQuestions: r.total_questions,
+          distribution: { TWK: r.twk, TIU: r.tiu, TKP: r.tkp },
+        });
       }
-      return { totalQuestions: totalRes.rows[0].total_questions, distribution };
+      return map;
     },
 
     async markFinished(

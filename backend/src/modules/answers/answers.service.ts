@@ -98,6 +98,10 @@ export function createAnswersService(
       return repo.countAnswered(sessionId, executor);
     },
 
+    async countAnsweredBatch(sessionIds: string[]): Promise<Map<string, number>> {
+      return repo.countAnsweredBatch(sessionIds);
+    },
+
     async calculateSubtestScores(
       sessionId: string,
       executor?: QueryExecutor

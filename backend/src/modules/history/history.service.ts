@@ -9,7 +9,7 @@ export function createHistoryService(deps: {
   return {
     async listUserSessions(owner: SessionOwner) {
       const rows = await deps.sessionsService.listOwnedSessions(owner);
-      return Promise.all(rows.map((row) => deps.resultsService.formatSessionSummary(row)));
+      return deps.resultsService.formatSessionSummariesBatch(rows);
     },
 
     async deleteSession(owner: SessionOwner, sessionId: string) {

@@ -64,6 +64,10 @@ export function createSessionsService(
       return repo.getQuestionDistribution(sessionId, executor);
     },
 
+    async getQuestionDistributionsBatch(sessionIds: string[]) {
+      return repo.getQuestionDistributionsBatch(sessionIds);
+    },
+
     async markFinished(
       input: {
         sessionId: string;

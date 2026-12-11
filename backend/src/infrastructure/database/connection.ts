@@ -56,13 +56,7 @@ export async function createDatabase(
   });
 
   if (schema) {
-    const setupClient = await pool.connect();
-    try {
-      await setupClient.query(`CREATE SCHEMA IF NOT EXISTS "${schema}"`);
-      await setupClient.query(`SET search_path TO "${schema}", public`);
-    } finally {
-      setupClient.release();
-    }
+    await pool.query(`CREATE SCHEMA IF NOT EXISTS "${schema}"`);
   }
 
   const db: DatabasePool = {
@@ -73,13 +67,7 @@ export async function createDatabase(
       values?: unknown[]
     ): Promise<QueryResult<T>> {
       if (schema) {
-        const client = await pool.connect();
-        try {
-          await client.query(`SET search_path TO "${schema}", public`);
-          return await client.query<T>(text, values);
-        } finally {
-          client.release();
-        }
+        return db.withTransaction((client) => client.query<T>(text, values));
       }
       return pool.query<T>(text, values);
     },
@@ -89,7 +77,7 @@ export async function createDatabase(
       try {
         await client.query('BEGIN');
         if (schema) {
-          await client.query(`SET LOCAL search_path TO "${schema}", public`);
+          await client.query(`SET LOCAL search_path TO "${schema}"`);
         }
         const result = await fn(client);
         await client.query('COMMIT');
@@ -219,10 +207,16 @@ export async function initSchema(db: QueryExecutor): Promise<void> {
       ON exam_sessions(user_id, finished_at DESC);
     CREATE INDEX IF NOT EXISTS idx_exam_sessions_guest_finished
       ON exam_sessions(guest_token_hash, finished_at DESC);
+    CREATE INDEX IF NOT EXISTS idx_exam_sessions_guest_only
+      ON exam_sessions(guest_token_hash) WHERE user_id IS NULL;
     CREATE INDEX IF NOT EXISTS idx_user_answers_session
       ON user_answers(session_id);
+    CREATE INDEX IF NOT EXISTS idx_user_answers_session_answered
+      ON user_answers(session_id) WHERE selected_option_id IS NOT NULL;
     CREATE INDEX IF NOT EXISTS idx_questions_subject_topic
       ON questions(subject, topic);
+    CREATE INDEX IF NOT EXISTS idx_questions_published_subject_topic
+      ON questions(subject, topic, id) WHERE content_status = 'PUBLISHED';
     CREATE INDEX IF NOT EXISTS idx_package_questions_order
       ON package_questions(package_id, sort_order);
   `);

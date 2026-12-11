@@ -12,12 +12,12 @@ export function createResultsService(
     answersService: AnswersService;
   }
 ) {
-  async function formatSessionSummary(row: SessionRecord, executor?: QueryExecutor) {
-    const [{ totalQuestions, distribution }, answeredCount] = await Promise.all([
-      deps.sessionsService.getQuestionDistribution(row.id, executor),
-      deps.answersService.countAnswered(row.id, executor),
-    ]);
-
+  function buildSessionSummary(
+    row: SessionRecord,
+    totalQuestions: number,
+    distribution: Record<'TWK' | 'TIU' | 'TKP', number>,
+    answeredCount: number
+  ) {
     return {
       id: row.id,
       title: row.title,
@@ -42,8 +42,35 @@ export function createResultsService(
     };
   }
 
+  async function formatSessionSummary(row: SessionRecord, executor?: QueryExecutor) {
+    const [{ totalQuestions, distribution }, answeredCount] = await Promise.all([
+      deps.sessionsService.getQuestionDistribution(row.id, executor),
+      deps.answersService.countAnswered(row.id, executor),
+    ]);
+    return buildSessionSummary(row, totalQuestions, distribution, answeredCount);
+  }
+
+  async function formatSessionSummariesBatch(rows: SessionRecord[]) {
+    if (rows.length === 0) return [];
+    const sessionIds = rows.map((r) => r.id);
+    const [distMap, answeredMap] = await Promise.all([
+      deps.sessionsService.getQuestionDistributionsBatch(sessionIds),
+      deps.answersService.countAnsweredBatch(sessionIds),
+    ]);
+
+    return rows.map((row) => {
+      const dist = distMap.get(row.id) ?? {
+        totalQuestions: 0,
+        distribution: { TWK: 0, TIU: 0, TKP: 0 },
+      };
+      const answeredCount = answeredMap.get(row.id) ?? 0;
+      return buildSessionSummary(row, dist.totalQuestions, dist.distribution, answeredCount);
+    });
+  }
+
   return {
     formatSessionSummary,
+    formatSessionSummariesBatch,
 
     async finishSession(owner: SessionOwner, sessionId: string, nowMs: number = Date.now()) {
       await deps.sessionsService.verifyOwnership(owner, sessionId);

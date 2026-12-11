@@ -284,51 +284,92 @@ export async function seedDatabase(
   validateSeedData(bundle);
 
   await db.withTransaction(async (client) => {
+    const sourceRef = `Bank Soal SKD 2026 (${SKD_2026_POLICY.version})`;
+
+    // 1. Bulk upsert all questions in a single query
+    const qRes = await client.query<{ id: number; slug: string }>(
+      `INSERT INTO questions (slug, subject, topic, difficulty, content, explanation, asset_path, source_reference, content_status)
+       SELECT slug, subject, topic, difficulty, content, explanation, asset_path, source_reference, 'PUBLISHED'
+       FROM UNNEST(
+         $1::text[],
+         $2::text[],
+         $3::text[],
+         $4::text[],
+         $5::text[],
+         $6::text[],
+         $7::text[],
+         $8::text[]
+       ) AS t(slug, subject, topic, difficulty, content, explanation, asset_path, source_reference)
+       ON CONFLICT(slug) DO UPDATE SET
+         subject = EXCLUDED.subject,
+         topic = EXCLUDED.topic,
+         difficulty = EXCLUDED.difficulty,
+         content = EXCLUDED.content,
+         explanation = EXCLUDED.explanation,
+         asset_path = EXCLUDED.asset_path,
+         source_reference = EXCLUDED.source_reference
+       RETURNING id, slug`,
+      [
+        bundle.questions.map((q) => q.slug),
+        bundle.questions.map((q) => q.subject),
+        bundle.questions.map((q) => q.topic),
+        bundle.questions.map((q) => q.difficulty ?? 'SEDANG'),
+        bundle.questions.map((q) => q.content),
+        bundle.questions.map((q) => q.explanation),
+        bundle.questions.map((q) => q.assetPath ?? null),
+        bundle.questions.map(() => sourceRef),
+      ]
+    );
+
     const slugToId = new Map<string, number>();
+    for (const row of qRes.rows) {
+      slugToId.set(row.slug, row.id);
+    }
 
+    // 2. Bulk upsert all options in a single query
+    const optQuestionIds: number[] = [];
+    const optKeys: string[] = [];
+    const optContents: string[] = [];
+    const optScores: number[] = [];
     for (const q of bundle.questions) {
-      const qRes = await client.query<{ id: number }>(
-        `INSERT INTO questions (slug, subject, topic, difficulty, content, explanation, asset_path, source_reference, content_status)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, 'PUBLISHED')
-         ON CONFLICT(slug) DO UPDATE SET
-           subject = EXCLUDED.subject,
-           topic = EXCLUDED.topic,
-           difficulty = EXCLUDED.difficulty,
-           content = EXCLUDED.content,
-           explanation = EXCLUDED.explanation,
-           asset_path = EXCLUDED.asset_path,
-           source_reference = EXCLUDED.source_reference
-         RETURNING id`,
-        [
-          q.slug,
-          q.subject,
-          q.topic,
-          q.difficulty ?? 'SEDANG',
-          q.content,
-          q.explanation,
-          q.assetPath ?? null,
-          `Bank Soal SKD 2026 (${SKD_2026_POLICY.version})`,
-        ]
-      );
-      const questionId = qRes.rows[0].id;
-      slugToId.set(q.slug, questionId);
-
+      const qId = slugToId.get(q.slug)!;
       for (const opt of q.options) {
-        await client.query(
-          `INSERT INTO options (question_id, option_key, content, score)
-           VALUES ($1, $2, $3, $4)
-           ON CONFLICT(question_id, option_key) DO UPDATE SET
-             content = EXCLUDED.content,
-             score = EXCLUDED.score`,
-          [questionId, opt.key, opt.content, opt.score]
-        );
+        optQuestionIds.push(qId);
+        optKeys.push(opt.key);
+        optContents.push(opt.content);
+        optScores.push(opt.score);
       }
     }
 
-    for (const pkg of bundle.packages) {
-      const pkgRes = await client.query<{ id: number }>(
+    if (optQuestionIds.length > 0) {
+      await client.query(
+        `INSERT INTO options (question_id, option_key, content, score)
+         SELECT question_id, option_key, content, score
+         FROM UNNEST($1::int[], $2::text[], $3::text[], $4::int[])
+           AS t(question_id, option_key, content, score)
+         ON CONFLICT(question_id, option_key) DO UPDATE SET
+           content = EXCLUDED.content,
+           score = EXCLUDED.score`,
+        [optQuestionIds, optKeys, optContents, optScores]
+      );
+    }
+
+    // 3. Bulk upsert all packages in a single query
+    if (bundle.packages.length > 0) {
+      const pkgRes = await client.query<{ id: number; slug: string }>(
         `INSERT INTO packages (slug, title, description, mode, subject, topic, duration_seconds, question_count, policy_version, is_active)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, 1)
+         SELECT slug, title, description, mode, subject, topic, duration_seconds, question_count, policy_version, 1
+         FROM UNNEST(
+           $1::text[],
+           $2::text[],
+           $3::text[],
+           $4::text[],
+           $5::text[],
+           $6::text[],
+           $7::int[],
+           $8::int[],
+           $9::text[]
+         ) AS t(slug, title, description, mode, subject, topic, duration_seconds, question_count, policy_version)
          ON CONFLICT(slug) DO UPDATE SET
            title = EXCLUDED.title,
            description = EXCLUDED.description,
@@ -339,32 +380,52 @@ export async function seedDatabase(
            question_count = EXCLUDED.question_count,
            policy_version = EXCLUDED.policy_version,
            is_active = 1
-         RETURNING id`,
+         RETURNING id, slug`,
         [
-          pkg.slug,
-          pkg.title,
-          pkg.description,
-          pkg.mode,
-          pkg.subject,
-          pkg.topic,
-          pkg.durationSeconds,
-          pkg.questionSlugs.length,
-          SKD_2026_POLICY.version,
+          bundle.packages.map((p) => p.slug),
+          bundle.packages.map((p) => p.title),
+          bundle.packages.map((p) => p.description),
+          bundle.packages.map((p) => p.mode),
+          bundle.packages.map((p) => p.subject),
+          bundle.packages.map((p) => p.topic),
+          bundle.packages.map((p) => p.durationSeconds),
+          bundle.packages.map((p) => p.questionSlugs.length),
+          bundle.packages.map(() => SKD_2026_POLICY.version),
         ]
       );
 
-      const packageId = pkgRes.rows[0].id;
-      await client.query(`DELETE FROM package_questions WHERE package_id = $1`, [packageId]);
+      const pkgSlugToId = new Map<string, number>();
+      const pkgIds: number[] = [];
+      for (const row of pkgRes.rows) {
+        pkgSlugToId.set(row.slug, row.id);
+        pkgIds.push(row.id);
+      }
 
-      for (let idx = 0; idx < pkg.questionSlugs.length; idx++) {
-        const qId = slugToId.get(pkg.questionSlugs[idx]);
-        if (qId !== undefined) {
-          await client.query(
-            `INSERT INTO package_questions (package_id, question_id, sort_order)
-             VALUES ($1, $2, $3)`,
-            [packageId, qId, idx + 1]
-          );
-        }
+      // 4. Bulk replace package_questions
+      await client.query(`DELETE FROM package_questions WHERE package_id = ANY($1::int[])`, [pkgIds]);
+
+      const pqPackageIds: number[] = [];
+      const pqQuestionIds: number[] = [];
+      const pqSortOrders: number[] = [];
+      for (const pkg of bundle.packages) {
+        const packageId = pkgSlugToId.get(pkg.slug)!;
+        pkg.questionSlugs.forEach((questionSlug, idx) => {
+          const qId = slugToId.get(questionSlug);
+          if (qId !== undefined) {
+            pqPackageIds.push(packageId);
+            pqQuestionIds.push(qId);
+            pqSortOrders.push(idx + 1);
+          }
+        });
+      }
+
+      if (pqPackageIds.length > 0) {
+        await client.query(
+          `INSERT INTO package_questions (package_id, question_id, sort_order)
+           SELECT package_id, question_id, sort_order
+           FROM UNNEST($1::int[], $2::int[], $3::int[]) AS t(package_id, question_id, sort_order)`,
+          [pqPackageIds, pqQuestionIds, pqSortOrders]
+        );
       }
     }
   });
