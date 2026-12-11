@@ -26,7 +26,7 @@ export function AuthPage() {
   if (mode === 'USER' && user) {
     return (
       <main className="mx-auto w-full max-w-md px-4 py-10">
-        <div className="rounded-xl border border-outline bg-surface p-6 text-center flex flex-col gap-4">
+        <div className="rounded-lg border border-outline bg-surface p-6 text-center flex flex-col gap-4">
           <h1 className="text-[20px] leading-[28px] font-semibold text-on-surface">
             Anda sudah masuk
           </h1>
@@ -81,7 +81,7 @@ export function AuthPage() {
   };
 
   return (
-    <main className="mx-auto w-full max-w-md px-4 pt-6 md:py-10 flex flex-col gap-5">
+    <main className="mx-auto w-full max-w-md px-4 py-6 md:py-10 flex flex-col gap-5">
       <div>
         <button
           type="button"
@@ -93,12 +93,12 @@ export function AuthPage() {
         </button>
       </div>
 
-      <section className="rounded-xl border border-outline bg-surface p-5 sm:p-6 flex flex-col gap-5">
-        {/* Pill Segmented Switch */}
+      <section className="rounded-lg border border-outline bg-surface p-5 sm:p-6 flex flex-col gap-5">
+        {/* Architectural Segmented Switch */}
         <div
           role="tablist"
           aria-label="Pilih masuk atau daftar akun"
-          className="grid grid-cols-2 gap-1 rounded-full border border-outline bg-canvas p-1"
+          className="grid grid-cols-2 gap-1 rounded-lg border border-outline bg-canvas p-1"
         >
           <button
             type="button"
@@ -108,7 +108,7 @@ export function AuthPage() {
               setTab('login');
               setError(null);
             }}
-            className={`rounded-full py-1.5 text-[13px] leading-[18px] font-medium transition-colors duration-100 ease-out cursor-pointer ${
+            className={`min-h-[36px] rounded-md py-1.5 text-[13px] leading-[18px] font-semibold transition-colors duration-100 ease-out cursor-pointer ${
               tab === 'login'
                 ? 'bg-primary text-on-primary'
                 : 'text-on-surface-variant hover:text-on-surface'
@@ -124,7 +124,7 @@ export function AuthPage() {
               setTab('register');
               setError(null);
             }}
-            className={`rounded-full py-1.5 text-[13px] leading-[18px] font-medium transition-colors duration-100 ease-out cursor-pointer ${
+            className={`min-h-[36px] rounded-md py-1.5 text-[13px] leading-[18px] font-semibold transition-colors duration-100 ease-out cursor-pointer ${
               tab === 'register'
                 ? 'bg-primary text-on-primary'
                 : 'text-on-surface-variant hover:text-on-surface'

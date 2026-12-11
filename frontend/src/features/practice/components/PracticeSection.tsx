@@ -1,4 +1,4 @@
-import { ArrowRight, BookOpen } from 'lucide-react';
+import { ArrowRight, BookOpen, CheckCircle2 } from 'lucide-react';
 import { Button } from '../../../shared/components/Button';
 import { EmptyState } from '../../../shared/components/EmptyState';
 import type { SubjectCode } from '../../../shared/types/domain';
@@ -12,6 +12,8 @@ interface PracticeSectionProps {
   onResetFilters: () => void;
   practicePackages: PackageItem[];
   filteredTopics: TopicSummary[];
+  completedTopics: ReadonlySet<string>;
+  completedSubjects: ReadonlySet<SubjectCode>;
   onSelectPackage: (pkg: PackageItem) => void;
   onSelectTopic: (topic: TopicSummary) => void;
 }
@@ -30,6 +32,8 @@ export function PracticeSection({
   onResetFilters,
   practicePackages,
   filteredTopics,
+  completedTopics,
+  completedSubjects,
   onSelectPackage,
   onSelectTopic,
 }: PracticeSectionProps) {
@@ -37,12 +41,12 @@ export function PracticeSection({
 
   return (
     <div className="flex flex-col gap-6">
-      {/* Segmented Pill Tab Bar */}
+      {/* Architectural Segmented Tab Bar */}
       <div className="overflow-x-auto no-scrollbar">
         <div
           role="tablist"
           aria-label="Filter subtes"
-          className="inline-flex items-center gap-1 rounded-full border border-outline bg-surface p-1"
+          className="inline-flex items-center gap-1 rounded-lg border border-outline bg-surface p-1"
         >
           {SUBJECT_TABS.map((tab) => {
             const active = selectedSubject === tab.id;
@@ -53,10 +57,10 @@ export function PracticeSection({
                 type="button"
                 aria-selected={active}
                 onClick={() => onSelectSubject(tab.id)}
-                className={`rounded-full px-4 py-1.5 text-[13px] leading-[18px] font-medium whitespace-nowrap transition-colors duration-100 ease-out cursor-pointer ${
+                className={`min-h-[36px] rounded-md px-4 py-1.5 text-[13px] leading-[18px] font-semibold whitespace-nowrap transition-colors duration-100 ease-out cursor-pointer ${
                   active
-                    ? 'bg-primary text-on-primary'
-                    : 'text-on-surface-variant hover:text-on-surface'
+                    ? 'bg-practice text-on-practice'
+                    : 'text-on-surface-variant hover:text-on-surface hover:bg-canvas'
                 }`}
               >
                 {tab.label}
@@ -82,65 +86,103 @@ export function PracticeSection({
           }
         />
       ) : (
-        <div className="flex flex-col gap-6">
-          {/* 2-Column Grid of Topic Cards (3 elements only: tag+count, title, right arrow) */}
+        <div className="flex flex-col gap-7">
+          {/* 2-Column Topic Grid with explicit completion indicators */}
           {filteredTopics.length > 0 && (
             <section
               aria-label="Daftar topik latihan"
               className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4 items-stretch"
             >
-              {filteredTopics.map((item) => (
-                <button
-                  key={`${item.subject}-${item.topic}`}
-                  type="button"
-                  onClick={() => onSelectTopic(item)}
-                  className="h-full text-left rounded-xl border border-outline bg-surface p-4 md:p-6 flex items-center justify-between gap-4 transition-colors duration-100 ease-out hover:border-primary hover:bg-primary-tint cursor-pointer"
-                >
-                  <div className="flex flex-col gap-1 min-w-0">
-                    <span className="font-mono text-[12px] leading-[16px] font-medium text-on-surface-variant tabular-nums">
-                      {item.subject} · {item.questionCount} Soal
-                    </span>
-                    <h2 className="text-[16px] leading-[24px] font-semibold text-on-surface">
-                      {item.topic}
-                    </h2>
-                  </div>
-                  <ArrowRight
-                    className="w-[18px] h-[18px] text-on-surface-variant shrink-0"
-                    aria-hidden="true"
-                  />
-                </button>
-              ))}
+              {filteredTopics.map((item) => {
+                const isDone = completedTopics.has(`${item.subject}::${item.topic}`);
+                return (
+                  <button
+                    key={`${item.subject}-${item.topic}`}
+                    type="button"
+                    onClick={() => onSelectTopic(item)}
+                    className="group h-full text-left rounded-lg border border-outline bg-surface p-4 md:p-5 flex flex-col justify-between gap-3 transition-colors duration-100 ease-out hover:border-practice hover:bg-practice-tint/40 cursor-pointer"
+                  >
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="min-w-0 flex flex-col gap-1">
+                        <span className="font-mono text-[12px] leading-[16px] font-semibold text-practice">
+                          {item.subject}
+                        </span>
+                        <h2 className="text-[16px] leading-[23px] font-semibold text-on-surface">
+                          {item.topic}
+                        </h2>
+                      </div>
+                      <ArrowRight
+                        className="w-[18px] h-[18px] text-on-surface-variant group-hover:text-practice shrink-0 mt-1 transition-colors duration-100 ease-out"
+                        aria-hidden="true"
+                      />
+                    </div>
+
+                    <div className="pt-2.5 border-t border-outline/70 flex items-center justify-between gap-2 text-[12px] leading-[16px]">
+                      <span className="font-mono font-medium text-on-surface-variant tabular-nums">
+                        {item.questionCount} soal
+                      </span>
+                      {isDone ? (
+                        <span className="inline-flex items-center gap-1 font-semibold text-success whitespace-nowrap">
+                          <CheckCircle2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                          <span>Selesai</span>
+                        </span>
+                      ) : (
+                        <span className="text-on-surface-variant whitespace-nowrap">
+                          Belum dikerjakan
+                        </span>
+                      )}
+                    </div>
+                  </button>
+                );
+              })}
             </section>
           )}
 
           {/* Full Subtest Practice Row */}
           {practicePackages.length > 0 && (
-            <section aria-label="Latihan subtes penuh" className="flex flex-col gap-2">
-              <h2 className="text-[16px] leading-[24px] font-semibold text-on-surface">
+            <section aria-label="Latihan subtes penuh" className="flex flex-col gap-3">
+              <h2 className="text-[17px] leading-[24px] font-semibold text-on-surface">
                 Latihan Subtes Penuh
               </h2>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-4 items-stretch">
-                {practicePackages.map((pkg) => (
-                  <button
-                    key={pkg.id}
-                    type="button"
-                    onClick={() => onSelectPackage(pkg)}
-                    className="h-full text-left rounded-xl border border-outline bg-surface p-4 flex items-center justify-between gap-3 transition-colors duration-100 ease-out hover:border-primary hover:bg-primary-tint cursor-pointer"
-                  >
-                    <div className="flex flex-col gap-1 min-w-0">
-                      <span className="font-mono text-[12px] leading-[16px] font-medium text-on-surface-variant tabular-nums">
-                        {pkg.subject} · {pkg.questionCount} Soal
-                      </span>
-                      <span className="text-[15px] leading-[22px] font-semibold text-on-surface truncate">
-                        {pkg.title}
-                      </span>
-                    </div>
-                    <ArrowRight
-                      className="w-[18px] h-[18px] text-on-surface-variant shrink-0"
-                      aria-hidden="true"
-                    />
-                  </button>
-                ))}
+              <div className="rounded-lg border border-outline bg-surface divide-y divide-outline md:divide-y-0 md:divide-x md:grid md:grid-cols-3">
+                {practicePackages.map((pkg) => {
+                  const isDone = pkg.subject ? completedSubjects.has(pkg.subject) : false;
+                  return (
+                    <button
+                      key={pkg.id}
+                      type="button"
+                      onClick={() => onSelectPackage(pkg)}
+                      className="group w-full h-full text-left p-4 flex flex-col justify-between gap-3 transition-colors duration-100 ease-out hover:bg-practice-tint/45 cursor-pointer"
+                    >
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="flex flex-col gap-0.5 min-w-0">
+                          <span className="font-mono text-[12px] leading-[16px] font-semibold text-practice">
+                            {pkg.subject}
+                          </span>
+                          <span className="text-[15px] leading-[22px] font-semibold text-on-surface">
+                            {pkg.title}
+                          </span>
+                        </div>
+                        <ArrowRight
+                          className="w-[18px] h-[18px] text-on-surface-variant group-hover:text-practice shrink-0 mt-1"
+                          aria-hidden="true"
+                        />
+                      </div>
+
+                      <div className="pt-2.5 border-t border-outline/70 flex items-center justify-between gap-2 text-[12px] leading-[16px]">
+                        <span className="font-mono font-medium text-on-surface-variant tabular-nums">
+                          {pkg.questionCount} soal
+                        </span>
+                        {isDone && (
+                          <span className="inline-flex items-center gap-1 font-semibold text-success whitespace-nowrap">
+                            <CheckCircle2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                            <span>Selesai</span>
+                          </span>
+                        )}
+                      </div>
+                    </button>
+                  );
+                })}
               </div>
             </section>
           )}

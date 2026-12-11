@@ -1,6 +1,10 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Clock, FileText, ShieldCheck, Shuffle } from 'lucide-react';
 import type { PolicyConfig, SubjectCode } from '../types/domain';
+import {
+  DEFAULT_PRACTICE_SHUFFLE,
+  PRACTICE_ORDER_OPTIONS,
+} from '../utils/practiceProgress';
 import { BottomSheet } from './BottomSheet';
 import { Button } from './Button';
 import { ErrorAlert } from './ErrorAlert';
@@ -46,11 +50,11 @@ export function PreExamModal({
   onStart,
 }: PreExamModalProps) {
   const [selectedLimit, setSelectedLimit] = useState<number | null>(null);
-  const [shuffle, setShuffle] = useState<boolean>(false);
+  const [shuffle, setShuffle] = useState<boolean>(DEFAULT_PRACTICE_SHUFFLE);
 
   useEffect(() => {
     setSelectedLimit(null);
-    setShuffle(false);
+    setShuffle(DEFAULT_PRACTICE_SHUFFLE);
   }, [target?.title, target?.mode, target?.questionCount, target?.subject, target?.topic]);
 
   const countOptions = useMemo(
@@ -84,8 +88,8 @@ export function PreExamModal({
       title={target?.title ?? ''}
       subtitle={
         target?.mode === 'SIMULATION'
-          ? 'Simulasi CAT · Timer Server'
-          : 'Mode Latihan & Drill · Tanpa Timer'
+          ? 'Simulasi CAT Resmi — Timer Server'
+          : 'Mode Latihan Santai — Tanpa Timer'
       }
       onClose={onClose}
       closeDisabled={starting}
@@ -106,7 +110,9 @@ export function PreExamModal({
             size="md"
             loading={starting}
             onClick={handleConfirmStart}
-            className="w-full sm:w-auto"
+            className={`w-full sm:w-auto ${
+              isPractice ? 'bg-practice hover:bg-practice-hover' : ''
+            }`}
           >
             {starting ? 'Menyiapkan...' : isPractice ? 'Mulai Latihan' : 'Mulai Ujian'}
           </Button>
@@ -121,18 +127,28 @@ export function PreExamModal({
 
           <div className="grid grid-cols-2 gap-4 py-3.5 border-y border-outline">
             <div className="flex items-start gap-2.5">
-              <FileText className="w-4 h-4 text-primary shrink-0 mt-0.5" aria-hidden="true" />
+              <FileText
+                className={`w-4 h-4 shrink-0 mt-0.5 ${isPractice ? 'text-practice' : 'text-primary'}`}
+                aria-hidden="true"
+              />
               <div>
                 <p className="text-[12px] font-medium text-on-surface-variant">Jumlah Soal</p>
                 <p className="text-[14px] font-mono font-semibold text-on-surface tabular-nums">
-                  {effectiveQuestionCount} soal
-                  {isPractice && shuffle ? ' · Acak' : ''}
+                  {effectiveQuestionCount} soal{' '}
+                  {isPractice && (
+                    <span className="font-sans font-normal text-[12px] text-on-surface-variant">
+                      ({shuffle ? 'acak' : 'urut'})
+                    </span>
+                  )}
                 </p>
               </div>
             </div>
 
             <div className="flex items-start gap-2.5">
-              <Clock className="w-4 h-4 text-primary shrink-0 mt-0.5" aria-hidden="true" />
+              <Clock
+                className={`w-4 h-4 shrink-0 mt-0.5 ${isPractice ? 'text-practice' : 'text-primary'}`}
+                aria-hidden="true"
+              />
               <div>
                 <p className="text-[12px] font-medium text-on-surface-variant">Durasi</p>
                 <p className="text-[14px] font-mono font-semibold text-on-surface tabular-nums">
@@ -142,98 +158,96 @@ export function PreExamModal({
             </div>
           </div>
 
-          {/* Drill Customization Controls (PRACTICE mode only) */}
+          {/* Drill Customization Controls (PRACTICE mode only — Native Radios) */}
           {isPractice && (
-            <div className="space-y-4 rounded-xl border border-outline bg-canvas p-4">
+            <div className="space-y-4 rounded-lg border border-outline bg-canvas p-4">
               {countOptions.length > 1 && (
-                <div className="space-y-2">
+                <fieldset className="space-y-2 border-0 p-0 m-0">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[13px] leading-[18px] font-semibold text-on-surface">
+                    <legend className="text-[13px] leading-[18px] font-semibold text-on-surface">
                       Jumlah Soal Drill
-                    </span>
+                    </legend>
                     <span className="font-mono text-[12px] text-on-surface-variant tabular-nums">
                       Tersedia {target.questionCount} soal
                     </span>
                   </div>
-                  <div
-                    role="radiogroup"
-                    aria-label="Pilih jumlah soal drill"
-                    className="flex flex-wrap items-center gap-2"
-                  >
+                  <div className="flex flex-wrap items-center gap-2">
                     {countOptions.map((opt) => {
                       const active = selectedLimit === opt;
                       const label = opt === null ? `Semua (${target.questionCount})` : `${opt} Soal`;
                       return (
-                        <button
+                        <label
                           key={opt === null ? 'all' : opt}
-                          type="button"
-                          role="radio"
-                          aria-checked={active}
-                          disabled={starting}
-                          onClick={() => setSelectedLimit(opt)}
-                          className={`min-h-[38px] px-3.5 py-1.5 rounded-lg border text-[13px] leading-[18px] font-medium font-mono tabular-nums whitespace-nowrap transition-colors duration-100 ease-out cursor-pointer disabled:opacity-50 ${
+                          className={`inline-flex items-center justify-center min-h-[40px] px-3.5 py-1.5 rounded-lg border text-[13px] leading-[18px] font-medium font-mono tabular-nums whitespace-nowrap transition-colors duration-100 ease-out cursor-pointer has-[:disabled]:opacity-50 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-practice has-[:focus-visible]:outline-offset-2 ${
                             active
-                              ? 'border-primary bg-primary text-on-primary'
+                              ? 'border-practice bg-practice text-on-practice'
                               : 'border-outline bg-surface text-on-surface hover:border-on-surface-variant/40'
                           }`}
                         >
+                          <input
+                            type="radio"
+                            name="pre-exam-limit"
+                            value={opt === null ? 'all' : String(opt)}
+                            checked={active}
+                            disabled={starting}
+                            onChange={() => setSelectedLimit(opt)}
+                            className="sr-only"
+                          />
                           {label}
-                        </button>
+                        </label>
                       );
                     })}
                   </div>
-                </div>
+                </fieldset>
               )}
 
-              <div className="space-y-2">
-                <div className="flex items-center gap-1.5 text-[13px] leading-[18px] font-semibold text-on-surface">
-                  <Shuffle className="w-3.5 h-3.5 text-primary shrink-0" aria-hidden="true" />
+              <fieldset className="space-y-2 border-0 p-0 m-0">
+                <legend className="flex items-center gap-1.5 text-[13px] leading-[18px] font-semibold text-on-surface">
+                  <Shuffle className="w-3.5 h-3.5 text-practice shrink-0" aria-hidden="true" />
                   <span>Urutan Soal</span>
-                </div>
-                <div
-                  role="radiogroup"
-                  aria-label="Pilih urutan soal"
-                  className="grid grid-cols-2 gap-2"
-                >
-                  {(
-                    [
-                      { value: false, label: 'Urut', desc: 'Sesuai urutan bank soal' },
-                      { value: true, label: 'Acak', desc: 'Diacak otomatis tiap sesi' },
-                    ] as const
-                  ).map((item) => {
+                </legend>
+                <div className="grid grid-cols-2 gap-2">
+                  {PRACTICE_ORDER_OPTIONS.map((item) => {
                     const active = shuffle === item.value;
                     return (
-                      <button
+                      <label
                         key={String(item.value)}
-                        type="button"
-                        role="radio"
-                        aria-checked={active}
-                        disabled={starting}
-                        onClick={() => setShuffle(item.value)}
-                        className={`min-h-[44px] px-3 py-2 rounded-lg border text-left transition-colors duration-100 ease-out cursor-pointer disabled:opacity-50 ${
+                        className={`min-h-[44px] px-3 py-2 rounded-lg border text-left transition-colors duration-100 ease-out cursor-pointer has-[:disabled]:opacity-50 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-practice has-[:focus-visible]:outline-offset-2 ${
                           active
-                            ? 'border-primary bg-primary-tint text-on-surface'
+                            ? 'border-practice bg-practice-tint text-on-surface'
                             : 'border-outline bg-surface text-on-surface hover:border-on-surface-variant/40'
                         }`}
                       >
+                        <input
+                          type="radio"
+                          name="pre-exam-order"
+                          value={String(item.value)}
+                          checked={active}
+                          disabled={starting}
+                          onChange={() => setShuffle(item.value)}
+                          className="sr-only"
+                        />
                         <span className="block text-[13px] leading-[18px] font-semibold">
                           {item.label}
                         </span>
                         <span className="block text-[11px] leading-[15px] text-on-surface-variant">
                           {item.desc}
                         </span>
-                      </button>
+                      </label>
                     );
                   })}
                 </div>
-              </div>
+              </fieldset>
             </div>
           )}
 
           {policy && (
             <div className="space-y-2.5">
               <div className="flex items-center gap-2 text-[13px] font-semibold text-on-surface">
-                <ShieldCheck className="w-4 h-4 text-primary shrink-0" aria-hidden="true" />
+                <ShieldCheck
+                  className={`w-4 h-4 shrink-0 ${isPractice ? 'text-practice' : 'text-primary'}`}
+                  aria-hidden="true"
+                />
                 <span>
                   {target.mode === 'SIMULATION'
                     ? 'Ambang Batas SKD 2026 (Jalur Umum)'

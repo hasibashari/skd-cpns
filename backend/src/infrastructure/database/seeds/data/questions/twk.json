@@ -1,0 +1,1082 @@
+[
+  {
+    "slug": "twk-001",
+    "subject": "TWK",
+    "topic": "Empat Konsensus Kebangsaan",
+    "difficulty": "SEDANG",
+    "content": "Dalam sistem ketatanegaraan Indonesia, Empat Konsensus Kebangsaan menjadi fondasi utama kehidupan berbangsa dan bernegara. Manakah urutan komponen Empat Konsensus Kebangsaan yang tepat?",
+    "explanation": "Empat Konsensus Kebangsaan (sebelumnya dikenal sebagai Empat Pilar Kebangsaan) terdiri atas Pancasila sebagai dasar dan ideologi negara, UUD NRI Tahun 1945 sebagai konstitusi negara, NKRI sebagai bentuk negara, dan Bhinneka Tunggal Ika sebagai semboyan negara.",
+    "assetPath": null,
+    "options": [
+      {
+        "key": "A",
+        "content": "Pancasila, UUD NRI Tahun 1945, NKRI, dan Bhinneka Tunggal Ika",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "content": "Pancasila, Sumpah Pemuda, Proklamasi 1945, dan NKRI",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "content": "UUD NRI Tahun 1945, Tap MPR, Perpu, dan Peraturan Pemerintah",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "content": "Bhinneka Tunggal Ika, Wawasan Nusantara, Ketahanan Nasional, dan Otonomi Daerah",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "content": "Pancasila, Garuda Pancasila, Bendera Merah Putih, dan Lagu Indonesia Raya",
+        "score": 0
+      }
+    ]
+  },
+  {
+    "slug": "twk-002",
+    "subject": "TWK",
+    "topic": "Empat Konsensus Kebangsaan",
+    "difficulty": "SEDANG",
+    "content": "Pasal 1 ayat (1) UUD NRI Tahun 1945 menegaskan bahwa Negara Indonesia ialah Negara Kesatuan yang berbentuk Republik. Berdasarkan Pasal 37 ayat (5) UUD NRI Tahun 1945, ketentuan mengenai bentuk Negara Kesatuan Republik Indonesia memiliki sifat...",
+    "explanation": "Pasal 37 ayat (5) UUD NRI Tahun 1945 secara tegas menyatakan bahwa khusus mengenai bentuk Negara Kesatuan Republik Indonesia tidak dapat dilakukan perubahan.",
+    "assetPath": null,
+    "options": [
+      {
+        "key": "A",
+        "content": "Dapat diubah melalui referendum nasional dengan persetujuan dua pertiga warga negara",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "content": "Khusus mengenai bentuk Negara Kesatuan Republik Indonesia tidak dapat dilakukan perubahan",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "content": "Dapat diubah oleh MPR apabila disetujui oleh seluruh fraksi DPR dan DPD",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "content": "Bersifat sementara dan dapat ditinjau ulang setiap dua puluh lima tahun sekali",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "content": "Dapat diubah melalui Peraturan Pemerintah Pengganti Undang-Undang dalam keadaan genting",
+        "score": 0
+      }
+    ]
+  },
+  {
+    "slug": "twk-003",
+    "subject": "TWK",
+    "topic": "Empat Konsensus Kebangsaan",
+    "difficulty": "SEDANG",
+    "content": "Semboyan Bhinneka Tunggal Ika berasal dari Kitab Sutasoma karya Mpu Tantular pada masa Kerajaan Majapahit. Dalam praktik pelayanan publik modern oleh ASN, implementasi paling konkret dari konsensus Bhinneka Tunggal Ika adalah...",
+    "explanation": "Bhinneka Tunggal Ika menekankan persatuan dalam keberagaman. Bagi ASN, penerapannya diwujudkan melalui pelayanan publik yang inklusif, adil, objektif, dan non-diskriminatif.",
+    "assetPath": null,
+    "options": [
+      {
+        "key": "A",
+        "content": "Mengutamakan pelayanan bagi masyarakat yang memiliki kesamaan bahasa daerah dengan petugas",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "content": "Memberikan layanan administrasi yang setara, adil, dan bebas diskriminasi kepada seluruh warga tanpa memandang latar belakang",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "content": "Mewajibkan seluruh pemohon layanan mengenakan pakaian adat daerah tertentu pada hari kerja",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "content": "Membentuk loket pelayanan terpisah berdasarkan kelompok agama dan suku bangsa",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "content": "Menyeragamkan seluruh tradisi lokal masyarakat agar sesuai dengan budaya pusat",
+        "score": 0
+      }
+    ]
+  },
+  {
+    "slug": "twk-004",
+    "subject": "TWK",
+    "topic": "Empat Konsensus Kebangsaan",
+    "difficulty": "SEDANG",
+    "content": "Sebagai ideologi terbuka, Pancasila memiliki tiga dimensi utama yaitu dimensi idealitas, dimensi normatif, dan dimensi realitas. Maksud dari dimensi realitas pada Pancasila adalah...",
+    "explanation": "Dimensi realitas berarti nilai-nilai dasar yang terkandung dalam Pancasila benar-benar hidup, berakar, dan mencerminkan kenyataan sosial-budaya masyarakat Indonesia.",
+    "assetPath": null,
+    "options": [
+      {
+        "key": "A",
+        "content": "Nilai-nilai Pancasila hanya berlaku sebagai cita-cita filosofis yang tidak perlu diterapkan sehari-hari",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "content": "Nilai-nilai dasar Pancasila bersumber dari budaya dan pengalaman hidup nyata bangsa Indonesia sendiri",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "content": "Pancasila dapat diubah nilai dasarnya mengikuti ideologi negara asing yang lebih modern",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "content": "Norma hukum nasional harus disusun tanpa memperhatikan aspirasi masyarakat daerah",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "content": "Pancasila bersifat kaku dan tertutup terhadap perkembangan ilmu pengetahuan global",
+        "score": 0
+      }
+    ]
+  },
+  {
+    "slug": "twk-005",
+    "subject": "TWK",
+    "topic": "Empat Konsensus Kebangsaan",
+    "difficulty": "SEDANG",
+    "content": "Berdasarkan UUD NRI Tahun 1945 setelah amandemen, lembaga negara yang berwenang menguji undang-undang terhadap Undang-Undang Dasar serta memutus perselisihan hasil pemilihan umum adalah...",
+    "explanation": "Sesuai Pasal 24C ayat (1) UUD NRI Tahun 1945, Mahkamah Konstitusi berwenang mengadili pada tingkat pertama dan terakhir yang putusannya bersifat final untuk menguji UU terhadap UUD dan memutus perselisihan hasil pemilu.",
+    "assetPath": null,
+    "options": [
+      {
+        "key": "A",
+        "content": "Mahkamah Agung",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "content": "Komisi Yudisial",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "content": "Mahkamah Konstitusi",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "content": "Majelis Permusyawaratan Rakyat",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "content": "Dewan Perwakilan Daerah",
+        "score": 0
+      }
+    ]
+  },
+  {
+    "slug": "twk-006",
+    "subject": "TWK",
+    "topic": "Empat Konsensus Kebangsaan",
+    "difficulty": "SEDANG",
+    "content": "Pembangunan infrastruktur jalan tol, pelabuhan, dan jaringan internet merata hingga wilayah 3T (Terdepan, Terluar, Tertinggal) merupakan wujud pengamalan Pancasila khususnya sila...",
+    "explanation": "Pemerataan pembangunan dan akses fasilitas dasar hingga wilayah 3T mencerminkan sila kelima, Keadilan Sosial bagi Seluruh Rakyat Indonesia.",
+    "assetPath": null,
+    "options": [
+      {
+        "key": "A",
+        "content": "Ketuhanan Yang Maha Esa",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "content": "Kemanusiaan yang Adil dan Beradab",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "content": "Persatuan Indonesia",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "content": "Kerakyatan yang Dipimpin oleh Hikmat Kebijaksanaan dalam Permusyawaratan/Perwakilan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "content": "Keadilan Sosial bagi Seluruh Rakyat Indonesia",
+        "score": 5
+      }
+    ]
+  },
+  {
+    "slug": "twk-007",
+    "subject": "TWK",
+    "topic": "Empat Konsensus Kebangsaan",
+    "difficulty": "SEDANG",
+    "content": "Dalam Pembukaan UUD NRI Tahun 1945 alinea keempat tercantum tujuan negara Indonesia. Manakah yang termasuk tujuan negara Indonesia dalam alinea keempat tersebut?",
+    "explanation": "Alinea keempat Pembukaan UUD 1945 memuat empat tujuan negara: melindungi segenap bangsa dan seluruh tumpah darah, memajukan kesejahteraan umum, mencerdaskan kehidupan bangsa, serta ikut melaksanakan ketertiban dunia.",
+    "assetPath": null,
+    "options": [
+      {
+        "key": "A",
+        "content": "Memperluas wilayah kekuasaan Indonesia ke kawasan Asia Tenggara",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "content": "Melindungi segenap bangsa Indonesia dan seluruh tumpah darah Indonesia serta mencerdaskan kehidupan bangsa",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "content": "Membangun sistem perekonomian kapitalistik bebas tanpa peran negara",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "content": "Menjadikan Indonesia sebagai anggota tetap aliansi militer internasional",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "content": "Menghapus seluruh pemerintahan daerah dan memusatkan seluruh kewenangan di ibu kota",
+        "score": 0
+      }
+    ]
+  },
+  {
+    "slug": "twk-008",
+    "subject": "TWK",
+    "topic": "Empat Konsensus Kebangsaan",
+    "difficulty": "SEDANG",
+    "content": "Pelaksanaan otonomi daerah dalam kerangka NKRI memberikan kewenangan luas kepada pemerintah daerah, kecuali urusan pemerintahan absolut yang tetap menjadi kewenangan pemerintah pusat. Manakah yang termasuk urusan pemerintahan absolut?",
+    "explanation": "Menurut UU Pemerintahan Daerah, enam urusan pemerintahan absolut meliputi politik luar negeri, pertahanan, keamanan, yustisi, moneter dan fiskal nasional, serta agama.",
+    "assetPath": null,
+    "options": [
+      {
+        "key": "A",
+        "content": "Pendidikan menengah, kesehatan masyarakat, dan pariwisata daerah",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "content": "Politik luar negeri, pertahanan, keamanan, yustisi, moneter dan fiskal nasional, serta agama",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "content": "Pengelolaan pasar tradisional, tata ruang kabupaten, dan perizinan UMKM",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "content": "Pembangunan jalan provinsi, irigasi pertanian, dan ketenagakerjaan lokal",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "content": "Pengelolaan persampahan, pemadam kebakaran, dan perpustakaan daerah",
+        "score": 0
+      }
+    ]
+  },
+  {
+    "slug": "twk-009",
+    "subject": "TWK",
+    "topic": "Nasionalisme",
+    "difficulty": "SEDANG",
+    "content": "Seorang pengrajin batik di daerah terus berinovasi menggabungkan motif tradisional nusantara dengan desain modern ramah lingkungan serta mempromosikannya ke pasar global tanpa meninggalkan identitas lokal. Sikap ini mencerminkan...",
+    "explanation": "Nasionalisme kultural diwujudkan dengan melestarikan, mengembangkan, dan membanggakan budaya bangsa secara terbuka dan berdaya saing tanpa merendahkan budaya lain.",
+    "assetPath": null,
+    "options": [
+      {
+        "key": "A",
+        "content": "Chauvinisme yang merendahkan kebudayaan bangsa lain",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "content": "Nasionalisme kultural yang adaptif dan menjaga jati diri bangsa",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "content": "Etnosentrisme yang menutup diri dari perubahan zaman",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "content": "Primordialisme sempit yang hanya mengutamakan daerah asal",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "content": "Asimilasi total yang menghilangkan ciri khas budaya asli",
+        "score": 0
+      }
+    ]
+  },
+  {
+    "slug": "twk-010",
+    "subject": "TWK",
+    "topic": "Nasionalisme",
+    "difficulty": "SEDANG",
+    "content": "Peristiwa Sumpah Pemuda pada 28 Oktober 1928 menjadi tonggak penting persatuan nasional Indonesia karena berhasil...",
+    "explanation": "Sumpah Pemuda 1928 mengikat berbagai organisasi pemuda kedaerahan (Jong Java, Jong Sumatranen Bond, Jong Celebes, dll.) ke dalam tekad satu tanah air, satu bangsa, dan bahasa persatuan Indonesia.",
+    "assetPath": null,
+    "options": [
+      {
+        "key": "A",
+        "content": "Mengakhiri seluruh bentuk pemerintahan kolonial Belanda pada tahun yang sama",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "content": "Menyatukan organisasi-organisasi pemuda kedaerahan dalam satu komitmen tanah air, bangsa, dan bahasa persatuan",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "content": "Menetapkan susunan kabinet pemerintahan Republik Indonesia pertama",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "content": "Membentuk angkatan bersenjata nasional di seluruh wilayah Hindia Belanda",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "content": "Menghapus penggunaan seluruh bahasa daerah di wilayah nusantara",
+        "score": 0
+      }
+    ]
+  },
+  {
+    "slug": "twk-011",
+    "subject": "TWK",
+    "topic": "Nasionalisme",
+    "difficulty": "SEDANG",
+    "content": "Berbeda dengan chauvinisme, nasionalisme Indonesia yang berlandaskan Pancasila memiliki karakteristik utama yaitu...",
+    "explanation": "Nasionalisme Pancasila bukan nasionalisme sempit (chauvinisme), melainkan rasa cinta tanah air yang selaras dengan sila kedua (kemanusiaan yang adil dan beradab) serta perdamaian dunia.",
+    "assetPath": null,
+    "options": [
+      {
+        "key": "A",
+        "content": "Menganggap bangsa Indonesia lebih unggul dan berhak menguasai bangsa lain",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "content": "Cinta tanah air yang tetap menjunjung tinggi nilai kemanusiaan, persamaan derajat, dan kerja sama antarbangsa",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "content": "Menolak segala bentuk hubungan diplomatik dan perdagangan internasional",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "content": "Mengutamakan kepentingan golongan sendiri di atas kepentingan masyarakat luas",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "content": "Memaksakan penyeragaman agama dan adat istiadat di seluruh provinsi",
+        "score": 0
+      }
+    ]
+  },
+  {
+    "slug": "twk-012",
+    "subject": "TWK",
+    "topic": "Nasionalisme",
+    "difficulty": "SEDANG",
+    "content": "Dalam era digital, maraknya penyebaran disinformasi bermuatan SARA di media sosial dapat mengancam keutuhan bangsa. Wujud sikap nasionalisme warga negara yang tepat menghadapi kondisi tersebut adalah...",
+    "explanation": "Literasi digital, tabayyun/verifikasi fakta, serta menolak menyebarkan hoaks bermuatan SARA merupakan wujud nyata menjaga persatuan nasional di ruang digital.",
+    "assetPath": null,
+    "options": [
+      {
+        "key": "A",
+        "content": "Segera meneruskan berita sensasional ke grup keluarga agar orang lain waspada",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "content": "Melakukan verifikasi fakta terlebih dahulu, menolak menyebarkan ujaran kebencian, dan melaporkan konten provokatif",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "content": "Membalas unggahan provokatif dengan komentar bernada keras agar pelaku jera",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "content": "Menutup seluruh akses internet di wilayah yang mengalami perbedaan pendapat",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "content": "Bersikap acuh tak acuh karena isu digital tidak berdampak pada kehidupan nyata",
+        "score": 0
+      }
+    ]
+  },
+  {
+    "slug": "twk-013",
+    "subject": "TWK",
+    "topic": "Nasionalisme",
+    "difficulty": "SEDANG",
+    "content": "Kebijakan pemerintah mewajibkan peningkatan Tingkat Komponen Dalam Negeri (TKDN) pada pengadaan barang dan jasa instansi pemerintah bertujuan menumbuhkan nasionalisme di bidang ekonomi, yaitu...",
+    "explanation": "Pengutamaan produk dalam negeri melalui TKDN mendorong pertumbuhan industri nasional, penciptaan lapangan kerja, dan kemandirian ekonomi bangsa.",
+    "assetPath": null,
+    "options": [
+      {
+        "key": "A",
+        "content": "Memutus seluruh kerja sama teknologi dengan negara sahabat",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "content": "Memperkuat kemandirian industri nasional, memberdayakan UMKM, dan menjaga perputaran ekonomi domestik",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "content": "Menaikkan harga barang pemerintah tanpa memperhatikan standar mutu",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "content": "Menghilangkan persaingan usaha yang sehat di dalam negeri",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "content": "Mewajibkan seluruh masyarakat hanya membeli produk dari satu perusahaan milik negara",
+        "score": 0
+      }
+    ]
+  },
+  {
+    "slug": "twk-014",
+    "subject": "TWK",
+    "topic": "Nasionalisme",
+    "difficulty": "SEDANG",
+    "content": "Organisasi Budi Utomo yang didirikan pada 20 Mei 1908 diperingati sebagai Hari Kebangkitan Nasional karena...",
+    "explanation": "Budi Utomo menandai lahirnya kesadaran nasional melalui organisasi modern yang terstruktur, menggantikan pola perjuangan yang sebelumnya bersifat kedaerahan dan sporadis.",
+    "assetPath": null,
+    "options": [
+      {
+        "key": "A",
+        "content": "Merupakan organisasi pergerakan pertama yang menggunakan strategi organisasi modern untuk kemajuan pendidikan dan kesadaran kebangsaan",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "content": "Berhasil memenangkan pertempuran bersenjata melawan tentara kolonial di Batavia",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "content": "Menyusun naskah Proklamasi Kemerdekaan Indonesia secara langsung",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "content": "Merupakan partai politik pertama yang mengikuti pemilu tahun 1955",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "content": "Didirikan oleh pemerintah kolonial sebagai bagian dari Politik Etis",
+        "score": 0
+      }
+    ]
+  },
+  {
+    "slug": "twk-015",
+    "subject": "TWK",
+    "topic": "Integritas",
+    "difficulty": "SEDANG",
+    "content": "Seorang panitia pengadaan barang di sebuah dinas menerima bingkisan hari raya bernilai tinggi dari salah satu penyedia yang sedang mengikuti proses tender. Tindakan yang paling mencerminkan integritas ASN adalah...",
+    "explanation": "Pemberian dari pihak yang memiliki konflik kepentingan (peserta tender) termasuk gratifikasi yang dilarang. ASN berintegritas wajib menolak atau melaporkannya ke UPG/KPK maksimal 30 hari kerja.",
+    "assetPath": null,
+    "options": [
+      {
+        "key": "A",
+        "content": "Menerima bingkisan tersebut sebagai bentuk penghargaan karena proses tender belum selesai",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "content": "Menolak secara tegas dengan sopan atau melaporkan penerimaan gratifikasi kepada Unit Pengendalian Gratifikasi (UPG) / KPK dalam batas waktu 30 hari kerja",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "content": "Membagikan isi bingkisan kepada seluruh pegawai kantor agar tidak dinikmati sendiri",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "content": "Menyimpan bingkisan di rumah dan tetap menilai tender secara objektif",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "content": "Menukar bingkisan dengan uang tunai lalu menyumbangkannya ke kas unit kerja",
+        "score": 0
+      }
+    ]
+  },
+  {
+    "slug": "twk-016",
+    "subject": "TWK",
+    "topic": "Integritas",
+    "difficulty": "SEDANG",
+    "content": "Komisi Pemberantasan Korupsi (KPK) merumuskan sembilan nilai antikorupsi yang terbagi dalam nilai inti, nilai sikap, dan nilai etos kerja. Manakah yang termasuk dalam tiga nilai inti integritas?",
+    "explanation": "Sembilan nilai integritas KPK dibagi menjadi: Nilai Inti (jujur, disiplin, tanggung jawab), Nilai Etos Kerja (mandiri, kerja keras, sederhana), dan Nilai Sikap (berani, peduli, adil).",
+    "assetPath": null,
+    "options": [
+      {
+        "key": "A",
+        "content": "Jujur, disiplin, dan tanggung jawab",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "content": "Berani, peduli, dan adil",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "content": "Mandiri, kerja keras, dan sederhana",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "content": "Loyal, adaptif, dan kolaboratif",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "content": "Cepat, tepat, dan hemat",
+        "score": 0
+      }
+    ]
+  },
+  {
+    "slug": "twk-017",
+    "subject": "TWK",
+    "topic": "Integritas",
+    "difficulty": "SEDANG",
+    "content": "Atasan Anda meminta Anda membuat kuitansi perjalanan dinas dengan nominal lebih besar dari biaya riil untuk menutup kebutuhan rapat internal yang tidak teranggarkan. Sikap berintegritas yang tepat adalah...",
+    "explanation": "Penggelembungan (mark-up) kuitansi perjalanan dinas adalah pelanggaran integritas dan tindak pidana korupsi meskipun alasannya untuk operasional kantor. ASN wajib menolak secara profesional dan memberi solusi prosedural yang sah.",
+    "assetPath": null,
+    "options": [
+      {
+        "key": "A",
+        "content": "Menuruti perintah atasan karena dana tersebut digunakan untuk kepentingan kantor, bukan pribadi",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "content": "Menolak dengan sopan sambil menjelaskan risiko pelanggaran akuntabilitas keuangan negara dan mengusulkan mekanisme revisi anggaran yang sah",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "content": "Membuat kuitansi sesuai permintaan atasan tetapi tidak ikut menandatanganinya",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "content": "Mengajukan cuti mendadak agar tugas tersebut dikerjakan oleh rekan kerja lain",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "content": "Melaporkan atasan ke media sosial sebelum menyampaikan penjelasan secara langsung",
+        "score": 0
+      }
+    ]
+  },
+  {
+    "slug": "twk-018",
+    "subject": "TWK",
+    "topic": "Integritas",
+    "difficulty": "SEDANG",
+    "content": "Konflik kepentingan (conflict of interest) dalam birokrasi terjadi ketika seorang pejabat publik berada pada situasi yang berpotensi memengaruhi objektivitas keputusannya. Contoh pencegahan konflik kepentingan yang benar adalah...",
+    "explanation": "Deklarasi konflik kepentingan (disclosure) dan mengundurkan diri dari proses penilaian (recusal) adalah standar etika integritas publik untuk menjaga objektivitas dan kepercayaan masyarakat.",
+    "assetPath": null,
+    "options": [
+      {
+        "key": "A",
+        "content": "Tetap menjadi ketua tim seleksi pegawai saat adik kandung ikut mendaftar, dengan janji bersikap adil",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "content": "Menyatakan secara tertulis adanya hubungan keluarga dan mengundurkan diri dari tim penilai seleksi tersebut",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "content": "Meminta anggota tim lain memberi nilai tinggi agar tidak terlihat memihak secara langsung",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "content": "Merahasiakan hubungan keluarga sampai pengumuman kelulusan selesai diterbitkan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "content": "Melarang anggota keluarga mengikuti seleksi CPNS di seluruh kementerian",
+        "score": 0
+      }
+    ]
+  },
+  {
+    "slug": "twk-019",
+    "subject": "TWK",
+    "topic": "Integritas",
+    "difficulty": "SEDANG",
+    "content": "Integritas pribadi seorang ASN paling tepat didefinisikan sebagai...",
+    "explanation": "Integritas adalah konsistensi antara nilai moral, ucapan, dan tindakan nyata dalam mematuhi etika dan aturan hukum, baik saat diawasi maupun saat tidak diawasi.",
+    "assetPath": null,
+    "options": [
+      {
+        "key": "A",
+        "content": "Kemampuan menyelesaikan pekerjaan dengan cara apa pun demi mencapai target pimpinan",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "content": "Keselarasan antara pikiran, perkataan, dan perbuatan yang konsisten menjunjung nilai kejujuran, kode etik, serta hukum meski tidak diawasi",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "content": "Kepatuhan mutlak terhadap seluruh instruksi senior tanpa mempertimbangkan peraturan perundang-undangan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "content": "Keberhasilan memperoleh prestasi kerja tertinggi melalui persaingan ketat antarkaryawan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "content": "Keterampilan berkomunikasi di depan publik agar citra instansi selalu terlihat baik",
+        "score": 0
+      }
+    ]
+  },
+  {
+    "slug": "twk-020",
+    "subject": "TWK",
+    "topic": "Integritas",
+    "difficulty": "SEDANG",
+    "content": "Seorang petugas layanan perizinan menemukan kesalahan input data yang ia lakukan sendiri pada dokumen warga yang sudah terbit. Langkah yang menunjukkan tanggung jawab dan integritas adalah...",
+    "explanation": "Integritas menuntut keberanian mengakui kesalahan, bertanggung jawab memperbaikinya secara proaktif, dan memastikan hak masyarakat tidak dirugikan.",
+    "assetPath": null,
+    "options": [
+      {
+        "key": "A",
+        "content": "Membiarkan kesalahan tersebut sampai warga menyadarinya dan datang melapor",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "content": "Segera menghubungi pemohon secara resmi, mengakui kekeliruan, dan memproses perbaikan dokumen tanpa biaya tambahan",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "content": "Menyalahkan sistem aplikasi komputer di hadapan pemohon agar reputasi pribadi terjaga",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "content": "Mengubah arsip di kantor saja tanpa memberitahu pemohon yang memegang dokumen salah",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "content": "Meminta pemohon mengajukan permohonan ulang dari awal dengan antrean reguler",
+        "score": 0
+      }
+    ]
+  },
+  {
+    "slug": "twk-021",
+    "subject": "TWK",
+    "topic": "Bela Negara",
+    "difficulty": "SEDANG",
+    "content": "Berdasarkan Pasal 27 ayat (3) UUD NRI Tahun 1945, hak dan kewajiban warga negara dalam upaya pembelaan negara berbunyi...",
+    "explanation": "Pasal 27 ayat (3) UUD NRI Tahun 1945 menyatakan secara tegas: \"Setiap warga negara berhak dan wajib ikut serta dalam upaya pembelaan negara.\"",
+    "assetPath": null,
+    "options": [
+      {
+        "key": "A",
+        "content": "Setiap warga negara wajib mengikuti wajib militer selama dua tahun penuh",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "content": "Setiap warga negara berhak dan wajib ikut serta dalam upaya pembelaan negara",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "content": "Hanya anggota TNI dan Polri yang berkewajiban melaksanakan bela negara",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "content": "Upaya pembelaan negara hanya dilaksanakan ketika negara dalam keadaan perang terbuka",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "content": "Warga negara sipil dibebaskan dari kewajiban bela negara pada masa damai",
+        "score": 0
+      }
+    ]
+  },
+  {
+    "slug": "twk-022",
+    "subject": "TWK",
+    "topic": "Bela Negara",
+    "difficulty": "SEDANG",
+    "content": "Dalam konsep Sistem Pertahanan dan Keamanan Rakyat Semesta (Sishankamrata) sesuai Pasal 30 ayat (2) UUD NRI Tahun 1945, peran TNI dan Polri dibandingkan dengan rakyat adalah...",
+    "explanation": "Pasal 30 ayat (2) UUD NRI Tahun 1945 menetapkan usaha pertahanan dan keamanan negara dilaksanakan melalui Sishankamrata oleh TNI dan Polri sebagai kekuatan utama, dan rakyat sebagai kekuatan pendukung.",
+    "assetPath": null,
+    "options": [
+      {
+        "key": "A",
+        "content": "Rakyat sebagai kekuatan utama dan TNI/Polri sebagai kekuatan pendukung",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "content": "TNI dan Polri sebagai kekuatan utama, sedangkan rakyat sebagai kekuatan pendukung",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "content": "TNI sebagai satu-satunya kekuatan pertahanan tanpa keterlibatan unsur sipil",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "content": "Polri bertugas khusus pada pertahanan kedaulatan perbatasan darat dan laut",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "content": "Pemerintah daerah memegang komando penuh atas kekuatan utama pertahanan negara",
+        "score": 0
+      }
+    ]
+  },
+  {
+    "slug": "twk-023",
+    "subject": "TWK",
+    "topic": "Bela Negara",
+    "difficulty": "SEDANG",
+    "content": "Lima nilai dasar Bela Negara mencakup cinta tanah air, sadar berbangsa dan bernegara, setia pada Pancasila, rela berkorban untuk bangsa dan negara, serta kemampuan awal bela negara. Contoh implementasi bela negara bagi ASN di bidang kesehatan atau teknologi pada masa damai adalah...",
+    "explanation": "Bela negara non-fisik pada masa damai dilaksanakan sesuai profesi masing-masing, misalnya melindungi infrastruktur informasi publik, melayani masyarakat secara profesional, dan taat pajak.",
+    "assetPath": null,
+    "options": [
+      {
+        "key": "A",
+        "content": "Menunggu panggilan mobilisasi militer sebelum berkontribusi untuk negara",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "content": "Menjaga keamanan data layanan publik dari serangan siber serta memberi layanan prima bagi masyarakat",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "content": "Membeli peralatan pertahanan secara pribadi untuk disimpan di rumah",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "content": "Menghentikan kerja sama riset dengan perguruan tinggi luar negeri",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "content": "Menolak penugasan di daerah perbatasan karena jauh dari keluarga",
+        "score": 0
+      }
+    ]
+  },
+  {
+    "slug": "twk-024",
+    "subject": "TWK",
+    "topic": "Bela Negara",
+    "difficulty": "SEDANG",
+    "content": "Ancaman nirmiliter (non-militer) terhadap kedaulatan negara di abad ke-21 semakin kompleks. Manakah contoh ancaman nirmiliter di dimensi ideologi dan informasi?",
+    "explanation": "Ancaman nirmiliter tidak menggunakan kekuatan bersenjata, tetapi membahayakan kedaulatan dan keutuhan bangsa melalui dimensi ideologi, politik, ekonomi, sosial budaya, serta teknologi informasi.",
+    "assetPath": null,
+    "options": [
+      {
+        "key": "A",
+        "content": "Pelanggaran wilayah udara oleh pesawat tempur negara lain",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "content": "Penyebaran paham radikalisme, terorisme ideologis, dan serangan disinformasi yang memecah belah persatuan bangsa",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "content": "Agresi bersenjata di pulau terluar Indonesia",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "content": "Latihan militer gabungan bersama negara sahabat",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "content": "Bencana alam gempa bumi tektonik di wilayah pesisir",
+        "score": 0
+      }
+    ]
+  },
+  {
+    "slug": "twk-025",
+    "subject": "TWK",
+    "topic": "Bela Negara",
+    "difficulty": "SEDANG",
+    "content": "Kesediaan seorang guru atau tenaga medis CPNS untuk ditempatkan di wilayah perbatasan dan kepulauan terpencil demi menjamin hadirnya layanan negara merupakan perwujudan nilai bela negara, yakni...",
+    "explanation": "Mengutamakan kepentingan bangsa dan masyarakat di atas kepentingan pribadi melalui pengabdian di daerah 3T merupakan wujud nyata nilai rela berkorban untuk bangsa dan negara.",
+    "assetPath": null,
+    "options": [
+      {
+        "key": "A",
+        "content": "Rela berkorban untuk bangsa dan negara",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "content": "Sikap apatis terhadap kenyamanan pribadi",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "content": "Kewajiban administratif semata tanpa makna kebangsaan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "content": "Upaya menghindari pengawasan atasan di pusat",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "content": "Bentuk ketergantungan pada bantuan pemerintah daerah",
+        "score": 0
+      }
+    ]
+  },
+  {
+    "slug": "twk-026",
+    "subject": "TWK",
+    "topic": "Bahasa Negara",
+    "difficulty": "SEDANG",
+    "content": "Perhatikan kalimat berikut: \"Bagi seluruh peserta ujian CPNS diharap membawa kartu ujian asli.\" Kalimat tersebut tidak efektif karena...",
+    "explanation": "Penggunaan preposisi \"bagi\" di depan subjek membuat kalimat kehilangan subjek yang jelas. Perbaikan efektifnya: \"Seluruh peserta ujian CPNS diharap membawa kartu ujian asli.\"",
+    "assetPath": null,
+    "options": [
+      {
+        "key": "A",
+        "content": "Menggunakan kata serapan yang tidak baku",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "content": "Kehilangan fungsi subjek akibat penggunaan kata depan \"bagi\" di awal kalimat",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "content": "Tidak memiliki objek yang jelas pada akhir kalimat",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "content": "Menggunakan tanda baca titik yang tidak tepat",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "content": "Terlalu pendek untuk digunakan dalam pengumuman resmi",
+        "score": 0
+      }
+    ]
+  },
+  {
+    "slug": "twk-027",
+    "subject": "TWK",
+    "topic": "Bahasa Negara",
+    "difficulty": "SEDANG",
+    "content": "Manakah kelompok kata berikut yang seluruhnya merupakan bentuk kata baku sesuai Kamus Besar Bahasa Indonesia (KBBI)?",
+    "explanation": "Bentuk baku dalam KBBI adalah: analisis (bukan analisa), aktivitas (bukan aktifitas), apotek (bukan apotik), dan risiko (bukan resiko).",
+    "assetPath": null,
+    "options": [
+      {
+        "key": "A",
+        "content": "Analisa, aktifitas, apotik, resiko",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "content": "Analisis, aktivitas, apotek, risiko",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "content": "Analisis, aktifitas, apotek, resiko",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "content": "Analisa, aktivitas, apotek, risiko",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "content": "Analisis, aktivitas, apotik, risiko",
+        "score": 0
+      }
+    ]
+  },
+  {
+    "slug": "twk-028",
+    "subject": "TWK",
+    "topic": "Bahasa Negara",
+    "difficulty": "SEDANG",
+    "content": "Bacalah paragraf berikut: \"Transformasi digital birokrasi tidak sekadar memindahkan formulir kertas ke layar komputer. Perubahan tersebut menuntut penyederhanaan prosedur kerja, interoperabilitas data antarinstansi, serta peningkatan literasi digital aparatur. Tanpa pembenahan budaya kerja, digitalisasi hanya akan memindahkan kerumitan lama ke medium baru.\" Gagasan utama paragraf tersebut adalah...",
+    "explanation": "Paragraf bersifat deduktif-menyeluruh yang menegaskan inti gagasan bahwa transformasi digital birokrasi lebih dari sekadar pemindahan formulir ke komputer, melainkan mencakup perbaikan prosedur, integrasi data, dan budaya kerja.",
+    "assetPath": null,
+    "options": [
+      {
+        "key": "A",
+        "content": "Formulir kertas masih lebih mudah dipahami oleh masyarakat pedesaan",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "content": "Transformasi digital birokrasi menuntut penyederhanaan prosedur, integrasi data, dan pembenahan budaya kerja, bukan sekadar digitalisasi formulir",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "content": "Interoperabilitas data antarinstansi memerlukan anggaran perangkat keras yang sangat besar",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "content": "Kerumitan birokrasi tidak mungkin diselesaikan dengan bantuan teknologi informasi",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "content": "Aparatur negara harus mengikuti pelatihan pemrograman tingkat lanjut",
+        "score": 0
+      }
+    ]
+  },
+  {
+    "slug": "twk-029",
+    "subject": "TWK",
+    "topic": "Bahasa Negara",
+    "difficulty": "SEDANG",
+    "content": "Penulisan gelar akademik dan sapaan pada surat dinas resmi sesuai Ejaan Bahasa Indonesia yang Disempurnakan (EYD V) yang paling tepat adalah...",
+    "explanation": "Sesuai EYD V, singkatan \"Yth.\" diikuti titik tanpa didahului kata \"Kepada\" dan tanpa sapaan ganda sebelum gelar akademik/jabatan; gelar depan dipisahkan titik dan gelar belakang dipisahkan koma serta titik pada tiap unsur singkatan.",
+    "assetPath": null,
+    "options": [
+      {
+        "key": "A",
+        "content": "Yth. Bapak Prof Dr Ahmad Fauzi SH MH",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "content": "Yth. Prof. Dr. Ahmad Fauzi, S.H., M.H.",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "content": "Kepada Yth. Bapak Prof. Dr. Ahmad Fauzi, SH., MH.",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "content": "Yth: Prof. Dr. Ahmad Fauzi, S.H, M.H",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "content": "Kepada Yang Terhormat Prof. Dr. Ahmad Fauzi S.H., M.H.",
+        "score": 0
+      }
+    ]
+  },
+  {
+    "slug": "twk-030",
+    "subject": "TWK",
+    "topic": "Bahasa Negara",
+    "difficulty": "SEDANG",
+    "content": "Kedudukan Bahasa Indonesia sebagai bahasa negara secara resmi tercantum dalam UUD NRI Tahun 1945 pada...",
+    "explanation": "Pasal 36 UUD NRI Tahun 1945 berbunyi: \"Bahasa Negara ialah Bahasa Indonesia.\" (Pasal 35 mengatur Bendera, 36A Lambang Negara, 36B Lagu Kebangsaan).",
+    "assetPath": null,
+    "options": [
+      {
+        "key": "A",
+        "content": "Pasal 35",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "content": "Pasal 36",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "content": "Pasal 36A",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "content": "Pasal 36B",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "content": "Pasal 37",
+        "score": 0
+      }
+    ]
+  }
+]

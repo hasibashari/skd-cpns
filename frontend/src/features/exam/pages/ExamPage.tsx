@@ -8,6 +8,7 @@ import { CardSkeleton } from '../../../shared/components/Skeleton';
 import { useOnlineStatus } from '../../../shared/hooks/useOnlineStatus';
 import { ExamHeader } from '../components/ExamHeader';
 import { FinishConfirmModal } from '../components/FinishConfirmModal';
+import { LeaveExamModal } from '../components/LeaveExamModal';
 import { NavigationGrid } from '../components/NavigationGrid';
 import { QuestionView } from '../components/QuestionView';
 import { useExamSession } from '../hooks/useExamSession';
@@ -19,6 +20,7 @@ export function ExamPage() {
 
   const [showMobileGrid, setShowMobileGrid] = useState(false);
   const [showFinishModal, setShowFinishModal] = useState(false);
+  const [showLeaveModal, setShowLeaveModal] = useState(false);
 
   const redirectToResult = useCallback(
     (id: string) => {
@@ -83,6 +85,7 @@ export function ExamPage() {
         questionNumber={exam.currentQuestion.number}
         totalQuestions={exam.totalQuestions}
         isOffline={!isOnline}
+        onRequestLeave={() => setShowLeaveModal(true)}
         onOpenMobileGrid={() => setShowMobileGrid(true)}
         onOpenFinishModal={openFinishDialog}
       />
@@ -151,6 +154,17 @@ export function ExamPage() {
         error={exam.finishError}
         onCancel={() => setShowFinishModal(false)}
         onConfirm={() => void exam.finishExam()}
+      />
+
+      <LeaveExamModal
+        open={showLeaveModal}
+        sessionMode={exam.session.mode}
+        remainingSeconds={exam.remainingSeconds}
+        onStay={() => setShowLeaveModal(false)}
+        onConfirmLeave={() => {
+          setShowLeaveModal(false);
+          navigate('/');
+        }}
       />
     </>
   );

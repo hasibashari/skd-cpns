@@ -1,3 +1,4 @@
+import { CheckCircle2, XCircle } from 'lucide-react';
 import { ProgressBar } from '../../../shared/components/ProgressBar';
 import type { SessionSummary, SubjectCode } from '../../../shared/types/domain';
 
@@ -43,42 +44,48 @@ export function ScoreSummaryPanel({ session }: ScoreSummaryPanelProps) {
   return (
     <section
       aria-label="Ringkasan skor"
-      className="rounded-xl border border-outline bg-surface p-4 sm:p-6 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-6 items-center"
+      className="rounded-lg border border-outline bg-surface p-5 sm:p-6 grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-6 items-center"
     >
-      {/* Left: Title + Big Mono Score + Status Pill */}
-      <div className="md:col-span-5 flex md:flex-col items-center md:items-start justify-between gap-2 pb-4 md:pb-0 md:pr-6 border-b md:border-b-0 md:border-r border-outline">
+      {/* Left: Title + Big Mono Score + Clean Icon+Text Status */}
+      <div className="md:col-span-5 flex md:flex-col items-center md:items-start justify-between gap-3 pb-4 md:pb-0 md:pr-6 border-b md:border-b-0 md:border-r border-outline">
         <div className="flex flex-col gap-1 min-w-0">
-          <span className="text-[14px] leading-[20px] text-on-surface-variant truncate">
+          <span className="text-[13px] leading-[18px] font-medium text-on-surface-variant truncate">
             {session.title}
           </span>
-          <span className="font-mono text-[32px] md:text-[40px] leading-[40px] md:leading-[48px] tracking-[-0.5px] font-semibold text-on-surface tabular-nums">
+          <span className="font-mono text-[34px] md:text-[42px] leading-[40px] md:leading-[48px] tracking-[-0.5px] font-semibold text-on-surface tabular-nums">
             {session.totalScore}
           </span>
         </div>
 
         {isSimulation && session.isPassed !== null ? (
-          <span
+          <div
             role="status"
-            className={`inline-flex items-center rounded-full px-3 py-1 text-[12px] md:text-[13px] leading-[16px] md:leading-[18px] font-medium shrink-0 ${
-              session.isPassed
-                ? 'bg-success-tint text-on-success-tint'
-                : 'bg-error-tint text-on-error-tint'
+            className={`inline-flex items-center gap-1.5 text-[13px] leading-[18px] font-semibold shrink-0 ${
+              session.isPassed ? 'text-success' : 'text-error'
             }`}
           >
-            {session.isPassed ? 'Lulus Ambang Batas' : 'Belum Lulus Ambang Batas'}
-          </span>
+            {session.isPassed ? (
+              <CheckCircle2 className="w-4 h-4 shrink-0" aria-hidden="true" />
+            ) : (
+              <XCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
+            )}
+            <span>{session.isPassed ? 'Lulus Ambang Batas' : 'Belum Lulus Ambang Batas'}</span>
+          </div>
         ) : (
-          <span
+          <div
             role="status"
-            className="inline-flex items-center rounded-full bg-primary-tint text-on-primary-tint px-3 py-1 text-[12px] md:text-[13px] leading-[16px] md:leading-[18px] font-medium shrink-0"
+            className="inline-flex items-center gap-1.5 text-[13px] leading-[18px] font-semibold text-practice shrink-0"
           >
-            Selesai · {session.answeredCount}/{session.totalQuestions}
-          </span>
+            <CheckCircle2 className="w-4 h-4 shrink-0" aria-hidden="true" />
+            <span>
+              Selesai ({session.answeredCount}/{session.totalQuestions} terjawab)
+            </span>
+          </div>
         )}
       </div>
 
-      {/* Right: Minimal Horizontal Progress Bars */}
-      <div className="md:col-span-7 flex flex-col gap-3 sm:gap-4">
+      {/* Right: Horizontal Progress Bars */}
+      <div className="md:col-span-7 flex flex-col gap-3.5 sm:gap-4">
         {subtestBars.map((bar) => {
           const passedSubtest = bar.threshold !== null ? bar.score >= bar.threshold : null;
           const tone =
@@ -91,18 +98,18 @@ export function ScoreSummaryPanel({ session }: ScoreSummaryPanelProps) {
           return (
             <div key={bar.code} className="flex flex-col gap-1.5">
               <div className="flex items-baseline justify-between gap-2">
-                <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-                  <span className="text-[13px] md:text-[14px] leading-[18px] md:leading-[20px] font-semibold text-on-surface">
+                <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+                  <span className="font-mono text-[13px] md:text-[14px] leading-[18px] md:leading-[20px] font-semibold text-on-surface">
                     {bar.code}
                   </span>
                   {bar.threshold !== null && (
                     <span className="font-mono text-[12px] leading-[16px] text-on-surface-variant tabular-nums">
-                      Ambang batas {bar.threshold}
+                      PG {bar.threshold}
                     </span>
                   )}
                   {passedSubtest !== null && (
                     <span
-                      className={`text-[12px] leading-[16px] font-medium ${
+                      className={`text-[12px] leading-[16px] font-semibold ${
                         passedSubtest ? 'text-success' : 'text-error'
                       }`}
                     >

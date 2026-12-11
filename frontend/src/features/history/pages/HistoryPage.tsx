@@ -12,8 +12,8 @@ export function HistoryPage() {
   const { sessions, loading, error, reload } = useHistory(`${mode}:${user?.id ?? 'guest'}`);
 
   return (
-    <main className="mx-auto w-full max-w-[960px] px-4 md:px-8 pt-6 md:py-8 flex flex-col gap-6">
-      <header className="flex items-center justify-between gap-4">
+    <main className="mx-auto w-full max-w-[960px] px-4 md:px-8 py-6 md:py-8 flex flex-col gap-6">
+      <header className="flex items-center justify-between gap-4 pb-4 border-b border-outline">
         <h1 className="text-[24px] leading-[32px] tracking-[-0.3px] font-bold text-on-canvas">
           Riwayat
         </h1>

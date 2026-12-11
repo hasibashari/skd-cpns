@@ -10,6 +10,7 @@ import { CardSkeleton } from '../../../shared/components/Skeleton';
 import { subjectFullName } from '../../../shared/constants/subjects';
 import { ApiClientError } from '../../../shared/services/httpClient';
 import type { SubjectCode } from '../../../shared/types/domain';
+import { computePracticeProgress } from '../../../shared/utils/practiceProgress';
 import { useAuth } from '../../auth';
 import { examApi } from '../../exam';
 import { useHistory } from '../../history';
@@ -34,21 +35,10 @@ export function PracticePage() {
   const { policy, packages, topics, loading, error, reload } = useCatalog();
   const { sessions } = useHistory(`${authMode}:${user?.id ?? 'guest'}`);
 
-  const { completedTopics, completedSubjects } = useMemo(() => {
-    const topicSet = new Set<string>();
-    const subjectSet = new Set<SubjectCode>();
-
-    for (const session of sessions) {
-      if (session.status !== 'FINISHED' || session.mode !== 'PRACTICE') continue;
-      if (session.subjectFilter && session.topicFilter) {
-        topicSet.add(`${session.subjectFilter}::${session.topicFilter}`);
-      } else if (session.subjectFilter) {
-        subjectSet.add(session.subjectFilter);
-      }
-    }
-
-    return { completedTopics: topicSet, completedSubjects: subjectSet };
-  }, [sessions]);
+  const { completedTopicKeys, completedSubjects } = useMemo(
+    () => computePracticeProgress(sessions, topics, policy),
+    [sessions, topics, policy]
+  );
 
   const {
     selectedSubject,
@@ -57,7 +47,7 @@ export function PracticePage() {
     setCompletionFilter,
     practicePackages,
     filteredTopics,
-  } = usePracticeFilter(packages, topics, completedTopics, completedSubjects, initialSubject);
+  } = usePracticeFilter(packages, topics, completedTopicKeys, completedSubjects, initialSubject);
 
   const [preExamTarget, setPreExamTarget] = useState<PreExamTarget | null>(null);
   const [starting, setStarting] = useState(false);
@@ -80,7 +70,7 @@ export function PracticePage() {
   const openTopicPreExam = (topicItem: TopicSummary) => {
     setStartError(null);
     setPreExamTarget({
-      title: `Latihan ${topicItem.subject} · ${topicItem.topic}`,
+      title: `Latihan ${topicItem.subject}: ${topicItem.topic}`,
       description: `Latihan terfokus submateri ${topicItem.topic} (${subjectFullName(
         topicItem.subject
       )}) tanpa batas waktu dengan pembahasan lengkap.`,
@@ -121,22 +111,27 @@ export function PracticePage() {
   };
 
   return (
-    <main className="mx-auto w-full max-w-[960px] px-4 md:px-8 pt-6 md:py-8 flex flex-col gap-6">
+    <main className="mx-auto w-full max-w-[960px] px-4 md:px-8 py-6 md:py-8 flex flex-col gap-6">
       {/* Inline Header */}
-      <header className="flex items-center justify-between gap-4">
-        <h1 className="text-[24px] leading-[32px] tracking-[-0.3px] font-bold text-on-canvas">
-          Latihan Soal
-        </h1>
+      <header className="flex items-center justify-between gap-4 pb-4 border-b border-outline">
+        <div className="min-w-0">
+          <h1 className="text-[24px] leading-[32px] tracking-[-0.3px] font-bold text-on-canvas">
+            Latihan Soal
+          </h1>
+          <p className="mt-0.5 text-[13px] leading-[18px] text-on-surface-variant">
+            Mode santai tanpa batas waktu dengan pembahasan setiap soal.
+          </p>
+        </div>
 
-        <div>
+        <div className="shrink-0">
           <label htmlFor="topic-filter" className="sr-only">
-            Filter topik
+            Filter status topik
           </label>
           <select
             id="topic-filter"
             value={completionFilter}
             onChange={(e) => setCompletionFilter(e.target.value as TopicCompletionFilter)}
-            className="rounded-lg border border-outline bg-surface text-on-surface text-[13px] leading-[18px] font-medium py-2 pl-3 pr-8 focus:border-primary focus:outline-none cursor-pointer"
+            className="min-h-[40px] rounded-lg border border-outline bg-surface text-on-surface text-[13px] leading-[18px] font-medium py-2 pl-3 pr-8 focus:border-practice focus:outline-none cursor-pointer"
           >
             <option value="all">Semua Topik</option>
             <option value="unfinished">Belum Dikerjakan</option>
@@ -165,6 +160,8 @@ export function PracticePage() {
           }}
           practicePackages={practicePackages}
           filteredTopics={filteredTopics}
+          completedTopics={completedTopicKeys}
+          completedSubjects={completedSubjects}
           onSelectPackage={openPackagePreExam}
           onSelectTopic={openTopicPreExam}
         />

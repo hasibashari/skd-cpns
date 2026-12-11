@@ -10,12 +10,12 @@ export function DesktopSidebar() {
       className="hidden md:flex w-56 shrink-0 border-r border-outline bg-surface sticky top-0 h-screen flex-col justify-between p-4"
     >
       <div className="flex flex-col gap-6">
-        <div className="px-2 pt-1">
+        <div className="px-2.5 pt-1 pb-3 border-b border-outline">
           <Link
             to="/"
-            className="text-[16px] leading-[24px] font-semibold text-on-surface tracking-tight hover:text-primary transition-colors duration-100 ease-out"
+            className="font-display text-[17px] leading-[24px] font-bold text-on-surface tracking-tight hover:text-primary transition-colors duration-100 ease-out whitespace-nowrap"
           >
-            CAT SKD
+            CAT SKD 2026
           </Link>
         </div>
 

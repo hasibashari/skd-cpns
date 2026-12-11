@@ -54,16 +54,22 @@ export function SimulationPage() {
   };
 
   return (
-    <main className="mx-auto w-full max-w-[960px] px-4 md:px-8 pt-6 md:py-8 flex flex-col gap-6">
-      <header className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-        <h1 className="text-[24px] leading-[32px] tracking-[-0.3px] font-bold text-on-canvas">
-          Simulasi CAT
-        </h1>
+    <main className="mx-auto w-full max-w-[960px] px-4 md:px-8 py-6 md:py-8 flex flex-col gap-6">
+      <header className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2 pb-4 border-b border-outline">
+        <div>
+          <h1 className="text-[24px] leading-[32px] tracking-[-0.3px] font-bold text-on-canvas">
+            Simulasi CAT
+          </h1>
+          <p className="mt-0.5 text-[13px] leading-[18px] text-on-surface-variant">
+            Ujian berbatas waktu sesuai format SKD CPNS Jalur Umum.
+          </p>
+        </div>
         {policy && (
-          <span className="font-mono text-[13px] leading-[18px] font-medium text-on-surface-variant tabular-nums">
-            {policy.simulation.totalQuestions} Soal ·{' '}
-            {Math.round(policy.simulation.durationSeconds / 60)} Menit · Timer Server
-          </span>
+          <div className="flex items-center gap-4 font-mono text-[13px] leading-[18px] font-medium text-on-surface-variant tabular-nums">
+            <span>{policy.simulation.totalQuestions} Soal</span>
+            <span className="h-3.5 w-px bg-outline" aria-hidden="true" />
+            <span>{Math.round(policy.simulation.durationSeconds / 60)} Menit</span>
+          </div>
         )}
       </header>
 

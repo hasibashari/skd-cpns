@@ -11,7 +11,7 @@ export function ResultPage() {
 
   if (loading) {
     return (
-      <main className="mx-auto w-full max-w-[900px] px-4 md:px-8 pt-6 md:py-8 flex flex-col gap-6">
+      <main className="mx-auto w-full max-w-[900px] px-4 md:px-8 py-6 md:py-8 flex flex-col gap-6">
         <CardSkeleton lines={3} />
         <CardSkeleton lines={4} />
       </main>
@@ -20,7 +20,7 @@ export function ResultPage() {
 
   if (error || !data) {
     return (
-      <main className="mx-auto w-full max-w-[900px] px-4 md:px-8 pt-6 md:py-8 flex flex-col gap-4">
+      <main className="mx-auto w-full max-w-[900px] px-4 md:px-8 py-6 md:py-8 flex flex-col gap-4">
         <div>
           <Link
             to="/riwayat"
@@ -43,7 +43,7 @@ export function ResultPage() {
   ).length;
 
   return (
-    <main className="mx-auto w-full max-w-[900px] px-4 md:px-8 pt-6 md:py-8 flex flex-col gap-5 sm:gap-6">
+    <main className="mx-auto w-full max-w-[900px] px-4 md:px-8 py-6 md:py-8 flex flex-col gap-5 sm:gap-6">
       {/* Top Back Link */}
       <div>
         <Link

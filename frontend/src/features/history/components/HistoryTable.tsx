@@ -7,7 +7,7 @@ export function HistoryTable({ sessions }: { sessions: SessionSummary[] }) {
   return (
     <>
       {/* Desktop Table */}
-      <div className="hidden md:block rounded-xl border border-outline bg-surface overflow-hidden">
+      <div className="hidden md:block rounded-lg border border-outline bg-surface overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
@@ -55,7 +55,7 @@ export function HistoryTable({ sessions }: { sessions: SessionSummary[] }) {
                         to={`/hasil/${s.id}`}
                         className="text-[14px] font-semibold text-primary hover:underline"
                       >
-                        Pembahasan
+                        Hasil &amp; Pembahasan
                       </Link>
                     ) : (
                       <Link
@@ -78,7 +78,7 @@ export function HistoryTable({ sessions }: { sessions: SessionSummary[] }) {
         {sessions.map((s) => (
           <article
             key={s.id}
-            className="rounded-xl border border-outline bg-surface p-4 flex flex-col gap-3"
+            className="rounded-lg border border-outline bg-surface p-4 flex flex-col gap-3"
           >
             <div className="flex items-start justify-between gap-2">
               <div className="min-w-0">
@@ -124,7 +124,7 @@ export function HistoryTable({ sessions }: { sessions: SessionSummary[] }) {
                 to={`/hasil/${s.id}`}
                 className="w-full inline-flex items-center justify-center rounded-lg border border-outline bg-surface text-primary px-4 py-2 text-[14px] font-semibold hover:bg-primary-tint hover:border-primary transition-colors duration-100 ease-out"
               >
-                Pembahasan
+                Hasil &amp; Pembahasan
               </Link>
             ) : (
               <Link

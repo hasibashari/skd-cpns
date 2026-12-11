@@ -20,7 +20,7 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   ghost:
     'bg-transparent text-on-surface-variant hover:bg-canvas hover:text-on-surface disabled:opacity-50',
   danger:
-    'bg-error text-on-error hover:bg-on-error-tint disabled:opacity-50',
+    'bg-error text-on-error hover:bg-error-hover disabled:opacity-50',
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {

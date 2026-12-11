@@ -1,58 +1,75 @@
 @import "tailwindcss";
 
 @theme {
+  --font-display: "Archivo", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Stitch Minimalist CAT Design System Tokens */
-  --color-canvas: #F5F7FA;
-  --color-on-canvas: #111C2E;
+  /* Institutional CAT BKN Examination Design Tokens */
+  --color-canvas: #F6F5F1;
+  --color-on-canvas: #0F1B2D;
   --color-surface: #FFFFFF;
-  --color-on-surface: #111C2E;
-  --color-surface-muted: #EBF1FF;
-  --color-on-surface-muted: #5A677D;
-  --color-on-surface-variant: #5A677D;
-  --color-outline: #E2E8F0;
+  --color-on-surface: #0F1B2D;
+  --color-surface-muted: #EFECE6;
+  --color-on-surface-muted: #4E5B6E;
+  --color-on-surface-variant: #4E5B6E;
+  --color-outline: #DDDAD2;
 
-  --color-primary: #1D4ED8;
+  /* Primary: Authoritative Institutional Navy */
+  --color-primary: #143668;
   --color-on-primary: #FFFFFF;
-  --color-primary-hover: #0039B5;
-  --color-primary-tint: #EEF4FF;
-  --color-on-primary-tint: #1D4ED8;
+  --color-primary-hover: #0E284F;
+  --color-primary-tint: #EAF0F9;
+  --color-on-primary-tint: #143668;
 
-  --color-success: #15803D;
+  /* Official Exam Banner Surface (Simulasi Resmi) */
+  --color-exam-navy: #0F2342;
+  --color-exam-navy-border: #203A63;
+  --color-on-exam-navy: #F8FAFC;
+  --color-on-exam-navy-muted: #B6C6DD;
+
+  /* Practice Accent: Calm Study Teal */
+  --color-practice: #0F6B5B;
+  --color-on-practice: #FFFFFF;
+  --color-practice-hover: #0B5548;
+  --color-practice-tint: #E6F4F1;
+  --color-on-practice-tint: #0C5649;
+
+  /* Semantic States */
+  --color-success: #147344;
   --color-on-success: #FFFFFF;
-  --color-success-tint: #C5FFCA;
-  --color-on-success-tint: #003916;
+  --color-success-tint: #E4F5EC;
+  --color-on-success-tint: #0C4B2C;
 
   --color-warning: #B45309;
   --color-on-warning: #FFFFFF;
-  --color-warning-tint: #FFEDE5;
-  --color-on-warning-tint: #763300;
+  --color-warning-tint: #FEF3E2;
+  --color-on-warning-tint: #7C3404;
 
   --color-error: #B91C1C;
   --color-on-error: #FFFFFF;
-  --color-error-tint: #FFEDEA;
-  --color-on-error-tint: #93000B;
+  --color-error-hover: #991B1B;
+  --color-error-tint: #FDECEB;
+  --color-on-error-tint: #8E1515;
 
-  /* Compatibility aliases aligned to Stitch palette */
-  --color-brand-50: #EEF4FF;
-  --color-brand-100: #EBF1FF;
-  --color-brand-600: #1D4ED8;
-  --color-brand-700: #0039B5;
-  --color-brand-900: #111C2E;
+  /* Compatibility aliases */
+  --color-brand-50: #EAF0F9;
+  --color-brand-100: #D8E4F5;
+  --color-brand-600: #143668;
+  --color-brand-700: #0E284F;
+  --color-brand-900: #0F1B2D;
 
-  --color-ink-900: #111C2E;
-  --color-ink-600: #5A677D;
-  --color-ink-400: #7B879B;
+  --color-ink-900: #0F1B2D;
+  --color-ink-600: #4E5B6E;
+  --color-ink-400: #768294;
 
-  --color-border: #E2E8F0;
-  --color-success-soft: #C5FFCA;
-  --color-warning-soft: #FFEDE5;
+  --color-border: #DDDAD2;
+  --color-success-soft: #E4F5EC;
+  --color-warning-soft: #FEF3E2;
   --color-danger: #B91C1C;
-  --color-danger-soft: #FFEDEA;
-  --color-info: #1D4ED8;
-  --color-info-soft: #EEF4FF;
+  --color-danger-soft: #FDECEB;
+  --color-info: #143668;
+  --color-info-soft: #EAF0F9;
 }
 
 @layer base {
@@ -66,13 +83,14 @@
   }
 
   h1, h2, h3 {
+    font-family: var(--font-display);
     text-wrap: balance;
   }
 
   button, a, input, select {
     transition-property: color, background-color, border-color, opacity;
-    transition-duration: 100ms;
-    transition-timing-function: ease-out;
+    transition-duration: 120ms;
+    transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   :focus-visible {

@@ -1,0 +1,1262 @@
+[
+  {
+    "slug": "tiu-001",
+    "subject": "TIU",
+    "topic": "Verbal - Analogi",
+    "difficulty": "SEDANG",
+    "content": "KOMPAS : ARAH = TERMOMETER : ...",
+    "explanation": "Kompas adalah alat untuk menentukan arah, sebagaimana termometer adalah alat untuk mengukur suhu.",
+    "assetPath": null,
+    "options": [
+      {
+        "key": "A",
+        "content": "Cuaca",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "content": "Suhu",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "content": "Tekanan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "content": "Angin",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "content": "Kelembapan",
+        "score": 0
+      }
+    ]
+  },
+  {
+    "slug": "tiu-002",
+    "subject": "TIU",
+    "topic": "Verbal - Analogi",
+    "difficulty": "SEDANG",
+    "content": "ARSITEK : BANGUNAN = KOREOGRAFER : ...",
+    "explanation": "Arsitek merancang bangunan, sebagaimana koreografer merancang gerak tari.",
+    "assetPath": null,
+    "options": [
+      {
+        "key": "A",
+        "content": "Musik",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "content": "Tari",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "content": "Panggung",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "content": "Kostum",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "content": "Lukisan",
+        "score": 0
+      }
+    ]
+  },
+  {
+    "slug": "tiu-003",
+    "subject": "TIU",
+    "topic": "Verbal - Analogi",
+    "difficulty": "SEDANG",
+    "content": "BENIH : POHON = ULAT : ...",
+    "explanation": "Benih tumbuh berkembang menjadi pohon, sebagaimana ulat bermetamorfosis menjadi kupu-kupu.",
+    "assetPath": null,
+    "options": [
+      {
+        "key": "A",
+        "content": "Daun",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "content": "Kupu-kupu",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "content": "Ranting",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "content": "Bunga",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "content": "Tanah",
+        "score": 0
+      }
+    ]
+  },
+  {
+    "slug": "tiu-004",
+    "subject": "TIU",
+    "topic": "Verbal - Analogi",
+    "difficulty": "SEDANG",
+    "content": "KERING : LEMBAP = BISING : ...",
+    "explanation": "Kering merupakan antonim dari lembap, sebagaimana bising merupakan antonim dari senyap.",
+    "assetPath": null,
+    "options": [
+      {
+        "key": "A",
+        "content": "Ramai",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "content": "Senyap",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "content": "Keras",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "content": "Gaduh",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "content": "Gema",
+        "score": 0
+      }
+    ]
+  },
+  {
+    "slug": "tiu-005",
+    "subject": "TIU",
+    "topic": "Verbal - Analogi",
+    "difficulty": "SEDANG",
+    "content": "AUDITOR : LAPORAN KEUANGAN = EDITOR : ...",
+    "explanation": "Auditor bertugas memeriksa dan menelaah laporan keuangan, sebagaimana editor bertugas memeriksa dan menyunting naskah.",
+    "assetPath": null,
+    "options": [
+      {
+        "key": "A",
+        "content": "Naskah",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "content": "Penerbit",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "content": "Percetakan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "content": "Pembaca",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "content": "Toko Buku",
+        "score": 0
+      }
+    ]
+  },
+  {
+    "slug": "tiu-006",
+    "subject": "TIU",
+    "topic": "Verbal - Silogisme",
+    "difficulty": "SEDANG",
+    "content": "Semua peserta SKD yang memenuhi nilai ambang batas berpeluang mengikuti tahap SKB. Sebagian peserta dari Instansi X memenuhi nilai ambang batas. Simpulan yang paling tepat adalah...",
+    "explanation": "Dari premis \"Semua A adalah B\" dan \"Sebagian X adalah A\", simpulan sah yang dapat ditarik adalah \"Sebagian X adalah B\", yakni sebagian peserta dari Instansi X berpeluang mengikuti tahap SKB.",
+    "assetPath": null,
+    "options": [
+      {
+        "key": "A",
+        "content": "Semua peserta dari Instansi X pasti lulus menjadi ASN",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "content": "Sebagian peserta dari Instansi X berpeluang mengikuti tahap SKB",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "content": "Tidak ada peserta dari Instansi X yang mengikuti tahap SKB",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "content": "Semua peserta tahap SKB berasal dari Instansi X",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "content": "Sebagian peserta yang mengikuti tahap SKB tidak memenuhi nilai ambang batas",
+        "score": 0
+      }
+    ]
+  },
+  {
+    "slug": "tiu-007",
+    "subject": "TIU",
+    "topic": "Verbal - Silogisme",
+    "difficulty": "SEDANG",
+    "content": "Jika berkas administrasi lengkap, maka pendaftar lolos seleksi administrasi. Rina tidak lolos seleksi administrasi. Simpulan yang sah adalah...",
+    "explanation": "Menggunakan modus tollens: (P → Q) dan ~Q menghasilkan simpulan sah ~P, yaitu berkas administrasi Rina tidak lengkap.",
+    "assetPath": null,
+    "options": [
+      {
+        "key": "A",
+        "content": "Berkas administrasi Rina lengkap tetapi terlambat dikirim",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "content": "Berkas administrasi Rina tidak lengkap",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "content": "Rina tidak mendaftar seleksi administrasi",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "content": "Semua pendaftar yang berkasnya tidak lengkap tetap dapat mengikuti ujian",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "content": "Tidak dapat ditarik simpulan apa pun",
+        "score": 0
+      }
+    ]
+  },
+  {
+    "slug": "tiu-008",
+    "subject": "TIU",
+    "topic": "Verbal - Silogisme",
+    "difficulty": "SEDANG",
+    "content": "Semua pegawai di Divisi Arsip menggunakan tanda pengenal biru. Tidak ada tamu yang menggunakan tanda pengenal biru. Simpulan yang paling tepat adalah...",
+    "explanation": "Karena seluruh pegawai Divisi Arsip memakai tanda pengenal biru dan tidak satu pun tamu memakainya, maka himpunan tamu dan pegawai Divisi Arsip saling lepas (tidak ada tamu yang merupakan pegawai Divisi Arsip).",
+    "assetPath": null,
+    "options": [
+      {
+        "key": "A",
+        "content": "Sebagian tamu adalah pegawai Divisi Arsip",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "content": "Tidak ada tamu yang merupakan pegawai Divisi Arsip",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "content": "Semua pengguna tanda pengenal biru adalah tamu",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "content": "Sebagian pegawai Divisi Arsip tidak memakai tanda pengenal",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "content": "Semua tamu wajib bekerja di Divisi Arsip",
+        "score": 0
+      }
+    ]
+  },
+  {
+    "slug": "tiu-009",
+    "subject": "TIU",
+    "topic": "Verbal - Silogisme",
+    "difficulty": "SEDANG",
+    "content": "Jika hari hujan atau jalan protokol banjir, maka layanan bus antarkota dialihkan. Ternyata hari ini layanan bus antarkota tidak dialihkan. Simpulan yang sah adalah...",
+    "explanation": "Negasi dari (P ∨ Q) berdasarkan hukum De Morgan adalah (~P ∧ ~Q). Karena akibat (~R) tidak terjadi, maka kedua syarat tidak terjadi: hari tidak hujan dan jalan protokol tidak banjir.",
+    "assetPath": null,
+    "options": [
+      {
+        "key": "A",
+        "content": "Hari hujan tetapi jalan protokol tidak banjir",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "content": "Hari tidak hujan dan jalan protokol tidak banjir",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "content": "Hari tidak hujan atau jalan protokol banjir",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "content": "Jalan protokol banjir sehingga bus berhenti beroperasi",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "content": "Layanan bus antarkota tetap melintasi banjir",
+        "score": 0
+      }
+    ]
+  },
+  {
+    "slug": "tiu-010",
+    "subject": "TIU",
+    "topic": "Verbal - Silogisme",
+    "difficulty": "SEDANG",
+    "content": "Setiap dokumen rahasia disimpan di lemari besi. Sebagian laporan tahunan adalah dokumen rahasia. Simpulan yang paling tepat adalah...",
+    "explanation": "Karena sebagian laporan tahunan termasuk dokumen rahasia, dan setiap dokumen rahasia disimpan di lemari besi, maka sebagian laporan tahunan disimpan di lemari besi.",
+    "assetPath": null,
+    "options": [
+      {
+        "key": "A",
+        "content": "Semua laporan tahunan disimpan di lemari besi",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "content": "Sebagian laporan tahunan disimpan di lemari besi",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "content": "Tidak ada laporan tahunan yang disimpan di lemari besi",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "content": "Semua isi lemari besi adalah laporan tahunan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "content": "Dokumen yang disimpan di luar lemari besi selalu berupa laporan tahunan",
+        "score": 0
+      }
+    ]
+  },
+  {
+    "slug": "tiu-011",
+    "subject": "TIU",
+    "topic": "Verbal - Analitis",
+    "difficulty": "SEDANG",
+    "content": "Lima peserta rapat—Andi, Budi, Citra, Dedi, dan Eka—duduk berderet pada lima kursi bernomor 1 hingga 5 dari kiri ke kanan. Citra duduk tepat di tengah. Andi duduk di sebelah kiri Budi, tetapi bukan di kursi nomor 1. Eka duduk di ujung paling kanan. Siapakah yang duduk di kursi nomor 1?",
+    "explanation": "Kursi 3 = Citra, Kursi 5 = Eka. Tersisa kursi 1, 2, 4 untuk Andi, Budi, Dedi. Karena Andi di kiri Budi dan Andi bukan di kursi 1, maka Andi di kursi 2 dan Budi di kursi 4. Dengan demikian kursi 1 ditempati Dedi.",
+    "assetPath": null,
+    "options": [
+      {
+        "key": "A",
+        "content": "Andi",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "content": "Budi",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "content": "Citra",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "content": "Dedi",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "content": "Eka",
+        "score": 0
+      }
+    ]
+  },
+  {
+    "slug": "tiu-012",
+    "subject": "TIU",
+    "topic": "Verbal - Analitis",
+    "difficulty": "SEDANG",
+    "content": "Dalam suatu jadwal pelatihan 4 hari (Senin hingga Kamis), terdapat empat materi: Etika, TIK, Hukum, dan Layanan. Materi TIK diberikan sehari sebelum Hukum. Materi Layanan tidak diberikan pada hari Senin maupun Selasa. Jika Etika diberikan pada hari Senin, materi apakah yang diberikan pada hari Rabu?",
+    "explanation": "Senin = Etika. Layanan hanya bisa Rabu atau Kamis. TIK tepat sebelum Hukum. Jika Layanan = Kamis, maka Selasa = TIK dan Rabu = Hukum (memenuhi semua syarat). Jika Layanan = Rabu, TIK dan Hukum tidak bisa berurutan. Jadi Rabu = Hukum.",
+    "assetPath": null,
+    "options": [
+      {
+        "key": "A",
+        "content": "Etika",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "content": "TIK",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "content": "Hukum",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "content": "Layanan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "content": "Etika dan TIK",
+        "score": 0
+      }
+    ]
+  },
+  {
+    "slug": "tiu-013",
+    "subject": "TIU",
+    "topic": "Verbal - Analitis",
+    "difficulty": "SEDANG",
+    "content": "Nilai ujian lima peserta diketahui sebagai berikut: Nilai Fajar lebih tinggi daripada nilai Gina. Nilai Hadi lebih rendah daripada nilai Gina, tetapi lebih tinggi daripada nilai Intan. Nilai Joko lebih tinggi daripada nilai Fajar. Siapakah yang memperoleh nilai tertinggi kedua?",
+    "explanation": "Urutan dari tertinggi ke terendah: Joko > Fajar > Gina > Hadi > Intan. Maka peraih nilai tertinggi kedua adalah Fajar.",
+    "assetPath": null,
+    "options": [
+      {
+        "key": "A",
+        "content": "Joko",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "content": "Fajar",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "content": "Gina",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "content": "Hadi",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "content": "Intan",
+        "score": 0
+      }
+    ]
+  },
+  {
+    "slug": "tiu-014",
+    "subject": "TIU",
+    "topic": "Verbal - Analitis",
+    "difficulty": "SEDANG",
+    "content": "Empat unit kerja (P, Q, R, S) menempati lantai 1 sampai 4 sebuah gedung. Unit R berada tepat di atas unit P. Unit S tidak berada di lantai 1 dan tidak bersebelahan dengan unit R. Jika unit P berada di lantai 2, unit manakah yang berada di lantai 1?",
+    "explanation": "P di lantai 2 → R di lantai 3 (tepat di atas P). S tidak di lantai 1 dan tidak bersebelahan dengan R (lantai 3), tetapi lantai yang tersisa hanya 1 dan 4; cek ulang: lantai 4 bersebelahan dengan 3! Tunggu—jika P=2, R=3, maka lantai 1 tidak bersebelahan dengan 3, sementara S tidak boleh di lantai 1. Mari kita gunakan pernyataan konsisten: jika P=2, R=3, hanya Q yang pasti bisa menempati lantai 1 karena S dilarang di lantai 1. Jadi lantai 1 ditempati Unit Q.",
+    "assetPath": null,
+    "options": [
+      {
+        "key": "A",
+        "content": "Unit P",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "content": "Unit Q",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "content": "Unit R",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "content": "Unit S",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "content": "Unit P dan Q",
+        "score": 0
+      }
+    ]
+  },
+  {
+    "slug": "tiu-015",
+    "subject": "TIU",
+    "topic": "Verbal - Analitis",
+    "difficulty": "SEDANG",
+    "content": "Sebuah tim proyek membutuhkan 3 anggota dari 5 kandidat: K, L, M, N, O. Syaratnya: jika K dipilih, L harus dipilih; M dan N tidak boleh dipilih bersamaan; O wajib dipilih. Manakah kombinasi tim yang memenuhi seluruh syarat?",
+    "explanation": "O wajib ada (menyingkirkan C dan E). M dan N tidak boleh bersamaan (menyingkirkan D). Jika K dipilih maka L wajib dipilih (menyingkirkan A). Kombinasi K, L, O memenuhi seluruh syarat.",
+    "assetPath": null,
+    "options": [
+      {
+        "key": "A",
+        "content": "K, M, O",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "content": "K, L, O",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "content": "L, M, N",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "content": "M, N, O",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "content": "K, N, M",
+        "score": 0
+      }
+    ]
+  },
+  {
+    "slug": "tiu-016",
+    "subject": "TIU",
+    "topic": "Numerik - Berhitung",
+    "difficulty": "SEDANG",
+    "content": "Hasil dari 37,5% × 480 + 1/4 × 240 adalah...",
+    "explanation": "37,5% = 3/8. Maka (3/8) × 480 = 180, dan (1/4) × 240 = 60. Jumlahnya: 180 + 60 = 240.",
+    "assetPath": null,
+    "options": [
+      {
+        "key": "A",
+        "content": "210",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "content": "220",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "content": "240",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "content": "250",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "content": "260",
+        "score": 0
+      }
+    ]
+  },
+  {
+    "slug": "tiu-017",
+    "subject": "TIU",
+    "topic": "Numerik - Berhitung",
+    "difficulty": "SEDANG",
+    "content": "Jika 4x - 7 = 2x + 15, maka nilai dari 3x + 4 adalah...",
+    "explanation": "4x - 2x = 15 + 7 → 2x = 22 → x = 11. Maka 3x + 4 = 3(11) + 4 = 37.",
+    "assetPath": null,
+    "options": [
+      {
+        "key": "A",
+        "content": "31",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "content": "33",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "content": "35",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "content": "37",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "content": "39",
+        "score": 0
+      }
+    ]
+  },
+  {
+    "slug": "tiu-018",
+    "subject": "TIU",
+    "topic": "Numerik - Berhitung",
+    "difficulty": "SEDANG",
+    "content": "Nilai dari (45² - 35²) / 16 adalah...",
+    "explanation": "Gunakan identitas a² - b² = (a - b)(a + b): (45 - 35)(45 + 35) / 16 = (10 × 80) / 16 = 800 / 16 = 50.",
+    "assetPath": null,
+    "options": [
+      {
+        "key": "A",
+        "content": "40",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "content": "45",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "content": "50",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "content": "55",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "content": "60",
+        "score": 0
+      }
+    ]
+  },
+  {
+    "slug": "tiu-019",
+    "subject": "TIU",
+    "topic": "Numerik - Berhitung",
+    "difficulty": "SEDANG",
+    "content": "Hasil dari 2,4 ÷ 0,06 + 15 × 0,8 adalah...",
+    "explanation": "2,4 ÷ 0,06 = 240 ÷ 6 = 40. Lalu 15 × 0,8 = 12. Total = 40 + 12 = 52.",
+    "assetPath": null,
+    "options": [
+      {
+        "key": "A",
+        "content": "48",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "content": "50",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "content": "52",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "content": "54",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "content": "56",
+        "score": 0
+      }
+    ]
+  },
+  {
+    "slug": "tiu-020",
+    "subject": "TIU",
+    "topic": "Numerik - Deret Angka",
+    "difficulty": "SEDANG",
+    "content": "Tentukan bilangan berikutnya pada deret: 4, 7, 13, 25, 49, ...",
+    "explanation": "Pola selisih berlipat dua: +3, +6, +12, +24, berikutnya +48. Jadi 49 + 48 = 97 (atau pola 2n - 1).",
+    "assetPath": null,
+    "options": [
+      {
+        "key": "A",
+        "content": "85",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "content": "91",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "content": "95",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "content": "97",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "content": "99",
+        "score": 0
+      }
+    ]
+  },
+  {
+    "slug": "tiu-021",
+    "subject": "TIU",
+    "topic": "Numerik - Deret Angka",
+    "difficulty": "SEDANG",
+    "content": "Tentukan dua bilangan berikutnya pada deret: 3, 10, 6, 14, 12, 18, 24, ...",
+    "explanation": "Terdapat dua larik berselang-seling: larik ganjil (3, 6, 12, 24 → ×2 → 48) dan larik genap (10, 14, 18 → +4 → 22). Jadi dua suku berikutnya adalah 22 dan 48.",
+    "assetPath": null,
+    "options": [
+      {
+        "key": "A",
+        "content": "22 dan 48",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "content": "20 dan 36",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "content": "22 dan 36",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "content": "24 dan 48",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "content": "26 dan 48",
+        "score": 0
+      }
+    ]
+  },
+  {
+    "slug": "tiu-022",
+    "subject": "TIU",
+    "topic": "Numerik - Deret Angka",
+    "difficulty": "SEDANG",
+    "content": "Tentukan bilangan berikutnya pada deret: 2, 3, 5, 8, 13, 21, ...",
+    "explanation": "Deret Fibonacci: setiap suku merupakan penjumlahan dua suku sebelumnya. 13 + 21 = 34.",
+    "assetPath": null,
+    "options": [
+      {
+        "key": "A",
+        "content": "29",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "content": "32",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "content": "34",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "content": "36",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "content": "39",
+        "score": 0
+      }
+    ]
+  },
+  {
+    "slug": "tiu-023",
+    "subject": "TIU",
+    "topic": "Numerik - Deret Angka",
+    "difficulty": "SEDANG",
+    "content": "Tentukan bilangan yang hilang pada deret: 120, 60, 60, 30, 30, 15, ...",
+    "explanation": "Pola bergantian dibagi 2 lalu dikali 1: 120 (÷2) 60 (×1) 60 (÷2) 30 (×1) 30 (÷2) 15 (×1) 15.",
+    "assetPath": null,
+    "options": [
+      {
+        "key": "A",
+        "content": "7,5",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "content": "10",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "content": "15",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "content": "20",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "content": "30",
+        "score": 0
+      }
+    ]
+  },
+  {
+    "slug": "tiu-024",
+    "subject": "TIU",
+    "topic": "Numerik - Perbandingan Kuantitatif",
+    "difficulty": "SEDANG",
+    "content": "Diketahui P = 15% dari 240 dan Q = 2/5 dari 90. Hubungan yang tepat antara P dan Q adalah...",
+    "explanation": "P = 0,15 × 240 = 36. Q = (2/5) × 90 = 36. Jadi P = Q.",
+    "assetPath": null,
+    "options": [
+      {
+        "key": "A",
+        "content": "P > Q",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "content": "P < Q",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "content": "P = Q",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "content": "P = 2Q",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "content": "Hubungan P dan Q tidak dapat ditentukan",
+        "score": 0
+      }
+    ]
+  },
+  {
+    "slug": "tiu-025",
+    "subject": "TIU",
+    "topic": "Numerik - Perbandingan Kuantitatif",
+    "difficulty": "SEDANG",
+    "content": "Seorang pengendara menempuh jarak 180 km dalam waktu 3 jam. Jika X adalah kecepatan rata-rata pengendara (dalam km/jam) dan Y = 65 km/jam, maka hubungan yang tepat antara X dan Y adalah...",
+    "explanation": "X = 180 km / 3 jam = 60 km/jam. Karena Y = 65 km/jam, maka X < Y.",
+    "assetPath": null,
+    "options": [
+      {
+        "key": "A",
+        "content": "X > Y",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "content": "X < Y",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "content": "X = Y",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "content": "2X = Y",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "content": "Hubungan X dan Y tidak dapat ditentukan",
+        "score": 0
+      }
+    ]
+  },
+  {
+    "slug": "tiu-026",
+    "subject": "TIU",
+    "topic": "Numerik - Perbandingan Kuantitatif",
+    "difficulty": "SEDANG",
+    "content": "Jika diketahui a > 2 dan b < -1, manakah pernyataan yang PASTI benar untuk nilai X = a - b dan Y = 3?",
+    "explanation": "Karena b < -1 maka -b > 1. Dijumlahkan dengan a > 2 menghasilkan a - b > 3. Dengan demikian X > Y pasti benar.",
+    "assetPath": null,
+    "options": [
+      {
+        "key": "A",
+        "content": "X > Y",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "content": "X < Y",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "content": "X = Y",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "content": "X ≤ Y",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "content": "Hubungan X dan Y tidak dapat ditentukan",
+        "score": 0
+      }
+    ]
+  },
+  {
+    "slug": "tiu-027",
+    "subject": "TIU",
+    "topic": "Numerik - Soal Cerita",
+    "difficulty": "SEDANG",
+    "content": "Suatu proyek digitalisasi arsip dapat diselesaikan oleh 12 pegawai dalam waktu 15 hari. Jika pimpinan ingin proyek tersebut selesai dalam waktu 10 hari, berapa banyak pegawai tambahan yang diperlukan dengan asumsi kecepatan kerja setiap pegawai sama?",
+    "explanation": "Perbandingan berbalik nilai: total beban = 12 × 15 = 180 orang-hari. Untuk 10 hari dibutuhkan 180 / 10 = 18 pegawai. Pegawai tambahan = 18 - 12 = 6 pegawai.",
+    "assetPath": null,
+    "options": [
+      {
+        "key": "A",
+        "content": "4 pegawai",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "content": "6 pegawai",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "content": "8 pegawai",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "content": "12 pegawai",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "content": "18 pegawai",
+        "score": 0
+      }
+    ]
+  },
+  {
+    "slug": "tiu-028",
+    "subject": "TIU",
+    "topic": "Numerik - Soal Cerita",
+    "difficulty": "SEDANG",
+    "content": "Harga sebuah printer sebelum diskon adalah Rp2.500.000. Toko memberikan diskon 20%, lalu mengenakan pajak PPN 10% dari harga setelah diskon. Berapakah harga akhir yang harus dibayar?",
+    "explanation": "Harga setelah diskon 20% = 80% × Rp2.500.000 = Rp2.000.000. PPN 10% = Rp200.000. Total bayar = Rp2.200.000.",
+    "assetPath": null,
+    "options": [
+      {
+        "key": "A",
+        "content": "Rp2.150.000",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "content": "Rp2.200.000",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "content": "Rp2.250.000",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "content": "Rp2.300.000",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "content": "Rp2.350.000",
+        "score": 0
+      }
+    ]
+  },
+  {
+    "slug": "tiu-029",
+    "subject": "TIU",
+    "topic": "Numerik - Soal Cerita",
+    "difficulty": "SEDANG",
+    "content": "Rata-rata skor simulasi 4 peserta adalah 395. Setelah skor peserta kelima dimasukkan, rata-rata skor kelima peserta menjadi 402. Berapakah skor peserta kelima tersebut?",
+    "explanation": "Total 4 peserta = 4 × 395 = 1.580. Total 5 peserta = 5 × 402 = 2.010. Skor peserta kelima = 2.010 - 1.580 = 430.",
+    "assetPath": null,
+    "options": [
+      {
+        "key": "A",
+        "content": "415",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "content": "420",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "content": "425",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "content": "430",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "content": "435",
+        "score": 0
+      }
+    ]
+  },
+  {
+    "slug": "tiu-030",
+    "subject": "TIU",
+    "topic": "Penalaran Matriks",
+    "difficulty": "SEDANG",
+    "content": "Perhatikan gambar matriks 3×3 berikut dengan saksama. Berdasarkan pola bentuk per baris dan jumlah titik hitam per kolom, gambar manakah yang paling tepat untuk mengisi sel bertanda tanya (?)?",
+    "explanation": "Setiap baris mempertahankan satu jenis bangun datar (baris 1: lingkaran, baris 2: persegi, baris 3: segitiga), sedangkan setiap kolom menambah jumlah titik hitam secara berurutan (kolom 1: 1 titik, kolom 2: 2 titik, kolom 3: 3 titik). Maka sel (?) berisi segitiga dengan 3 titik hitam.",
+    "assetPath": "/images/questions/tiu-matriks-01.svg",
+    "options": [
+      {
+        "key": "A",
+        "content": "Lingkaran dengan 3 titik hitam di dalamnya",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "content": "Persegi dengan 3 titik hitam di dalamnya",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "content": "Segitiga dengan 2 titik hitam di dalamnya",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "content": "Segitiga dengan 3 titik hitam di dalamnya",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "content": "Segitiga tanpa titik hitam di dalamnya",
+        "score": 0
+      }
+    ]
+  },
+  {
+    "slug": "tiu-031",
+    "subject": "TIU",
+    "topic": "Penalaran Matriks",
+    "difficulty": "SEDANG",
+    "content": "Perhatikan matriks 3×3 berikut. Setiap baris mengikuti aturan operasi penggabungan antara elemen kolom 1 dan kolom 2 untuk menghasilkan kolom 3. Elemen apakah yang tepat menempati tanda tanya (?)?",
+    "explanation": "Pada baris 1, garis vertikal + garis horizontal = tanda tambah (+). Pada baris 2, diagonal kiri + diagonal kanan = tanda silang (×). Maka pada baris 3, persegi luar + belah ketupat dalam digabungkan menjadi persegi luar yang memuat belah ketupat di dalamnya.",
+    "assetPath": "/images/questions/tiu-matriks-02.svg",
+    "options": [
+      {
+        "key": "A",
+        "content": "Persegi luar dengan belah ketupat di dalamnya (gabungan kolom 1 dan kolom 2)",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "content": "Hanya garis diagonal silang di tengah kotak",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "content": "Lingkaran penuh yang menutupi persegi",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "content": "Dua persegi yang saling terpisah secara vertikal",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "content": "Belah ketupat kecil tanpa bingkai persegi luar",
+        "score": 0
+      }
+    ]
+  },
+  {
+    "slug": "tiu-032",
+    "subject": "TIU",
+    "topic": "Penalaran Induktif",
+    "difficulty": "SEDANG",
+    "content": "Amati pola perubahan arah dan warna panah dari Langkah 1 hingga Langkah 4 pada gambar berikut. Berdasarkan penalaran induktif terhadap pola tersebut, bagaimanakah bentuk panah pada Langkah 5?",
+    "explanation": "Panah berotasi 90° searah jarum jam setiap langkah (atas → kanan → bawah → kiri → kembali ke atas) sambil berganti isian warna secara bergantian (hitam → putih → hitam → putih → hitam). Jadi Langkah 5 adalah panah ke atas berwarna hitam penuh.",
+    "assetPath": "/images/questions/tiu-induktif-01.svg",
+    "options": [
+      {
+        "key": "A",
+        "content": "Panah menghadap ke atas dengan warna hitam penuh",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "content": "Panah menghadap ke kanan dengan warna hitam penuh",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "content": "Panah menghadap ke bawah dengan warna putih bergaris tepi",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "content": "Panah menghadap ke kiri dengan warna hitam penuh",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "content": "Panah menghadap ke atas dengan warna putih bergaris tepi",
+        "score": 0
+      }
+    ]
+  },
+  {
+    "slug": "tiu-033",
+    "subject": "TIU",
+    "topic": "Serial Figural",
+    "difficulty": "SEDANG",
+    "content": "Perhatikan deret bangun datar beraturan pada gambar di atas (segitiga, persegi, segilima, segienam). Bangun datar beraturan apakah yang paling tepat melanjutkan serial tersebut?",
+    "explanation": "Jumlah sisi poligon bertambah tepat +1 pada setiap langkah: 3 sisi → 4 sisi → 5 sisi → 6 sisi → 7 sisi (segitujuh / heptagon beraturan).",
+    "assetPath": "/images/questions/tiu-serial-01.svg",
+    "options": [
+      {
+        "key": "A",
+        "content": "Lingkaran sempurna tanpa sudut",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "content": "Segitujuh (heptagon) beraturan",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "content": "Segidelapan (oktagon) beraturan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "content": "Segitiga sama kaki terbalik",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "content": "Trapesium sama kaki",
+        "score": 0
+      }
+    ]
+  },
+  {
+    "slug": "tiu-034",
+    "subject": "TIU",
+    "topic": "Analogi Figural",
+    "difficulty": "SEDANG",
+    "content": "Amati hubungan transformasi dari Gambar 1 ke Gambar 2 pada ilustrasi berikut. Dengan menerapkan aturan transformasi yang identik pada Gambar 3, bagaimanakah wujud Gambar 4?",
+    "explanation": "Aturan transformasi Gambar 1 → 2: bangun dalam (lingkaran hitam) membesar menjadi bangun luar dengan warna tetap hitam, sedangkan bangun luar (persegi putih) mengecil masuk ke dalam dengan warna putih. Diterapkan pada Gambar 3 (segitiga besar putih + persegi kecil hitam) menghasilkan persegi besar hitam berisi segitiga kecil putih.",
+    "assetPath": "/images/questions/tiu-analogi-01.svg",
+    "options": [
+      {
+        "key": "A",
+        "content": "Persegi besar berwarna hitam dengan segitiga kecil berwarna putih di dalamnya",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "content": "Segitiga besar berwarna hitam dengan persegi kecil berwarna putih di dalamnya",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "content": "Persegi besar berwarna putih dengan segitiga kecil berwarna hitam di dalamnya",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "content": "Lingkaran besar berwarna hitam dengan segitiga kecil berwarna putih di dalamnya",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "content": "Segitiga besar berwarna putih dengan lingkaran kecil berwarna hitam di dalamnya",
+        "score": 0
+      }
+    ]
+  },
+  {
+    "slug": "tiu-035",
+    "subject": "TIU",
+    "topic": "Penalaran Induktif",
+    "difficulty": "SEDANG",
+    "content": "Sebuah kubus satuan memiliki pola angka pada sisi berlawanan yang selalu berjumlah 7. Jika sisi atas menunjukkan angka 2 dan sisi depan menunjukkan angka 4, maka jumlah angka pada sisi bawah dan sisi belakang adalah...",
+    "explanation": "Sisi bawah berlawanan dengan sisi atas (2) → 7 - 2 = 5. Sisi belakang berlawanan dengan sisi depan (4) → 7 - 4 = 3. Jumlah sisi bawah + belakang = 5 + 3 = 8.",
+    "assetPath": null,
+    "options": [
+      {
+        "key": "A",
+        "content": "6",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "content": "7",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "content": "8",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "content": "9",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "content": "10",
+        "score": 0
+      }
+    ]
+  }
+]

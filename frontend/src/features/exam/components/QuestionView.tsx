@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Check, CloudOff, Flag, Loader2 } from 'lucide-react';
+import { AlertCircle, Check, CloudOff, Flag, Loader2 } from 'lucide-react';
 import { Button } from '../../../shared/components/Button';
 import { useReadingPreference } from '../../../shared/hooks/useReadingPreference';
 import type { ActiveQuestion } from '../types/exam.types';
@@ -55,12 +55,16 @@ export function QuestionView({
       aria-label={`Soal nomor ${question.number}`}
       className="lg:col-span-8 flex justify-center"
     >
-      <article className="w-full max-w-[720px] rounded-xl border border-outline bg-surface p-4 sm:p-8 flex flex-col gap-5 sm:gap-6">
-        {/* Top Strip */}
-        <div className="flex items-center justify-between gap-2 pb-3 sm:pb-4 border-b border-outline">
-          <div className="flex items-center gap-2 min-w-0">
-            <span className="font-mono text-[12px] sm:text-[14px] leading-[16px] sm:leading-[20px] font-medium text-on-surface-variant tabular-nums whitespace-nowrap">
-              Soal {question.number} / {totalQuestions} · {question.subject}
+      <article className="w-full max-w-[720px] rounded-lg border border-outline bg-surface p-4 sm:p-8 flex flex-col gap-5 sm:gap-6">
+        {/* Structured Exam Sheet Strip */}
+        <div className="flex items-center justify-between gap-3 pb-3 sm:pb-4 border-b border-outline">
+          <div className="flex items-center gap-3 min-w-0">
+            <span className="font-mono text-[13px] sm:text-[14px] leading-[20px] font-semibold text-on-surface tabular-nums whitespace-nowrap">
+              Soal {question.number} / {totalQuestions}
+            </span>
+            <span className="h-3.5 w-px bg-outline shrink-0" aria-hidden="true" />
+            <span className="font-mono text-[12px] sm:text-[13px] leading-[18px] font-medium text-on-surface-variant whitespace-nowrap">
+              {question.subject}
             </span>
           </div>
 
@@ -74,21 +78,21 @@ export function QuestionView({
               </>
             ) : saveError ? (
               <>
-                <span className="inline-block w-2 h-2 rounded-full bg-error" aria-hidden="true" />
+                <AlertCircle className="w-3.5 h-3.5 text-error shrink-0" aria-hidden="true" />
                 <span className="text-[12px] leading-[16px] font-medium text-error">
                   Belum tersimpan
                 </span>
               </>
             ) : isConfirmedSaved ? (
               <>
-                <span className="inline-block w-2 h-2 rounded-full bg-success" aria-hidden="true" />
+                <Check className="w-3.5 h-3.5 text-success shrink-0" strokeWidth={2.5} aria-hidden="true" />
                 <span className="text-[12px] leading-[16px] font-medium text-success">
                   Tersimpan
                 </span>
               </>
             ) : (
               <span className="text-[12px] leading-[16px] font-medium text-on-surface-variant">
-                Kosong
+                Belum dijawab
               </span>
             )}
           </div>
@@ -115,32 +119,35 @@ export function QuestionView({
           </div>
         )}
 
-        {/* Question Text (17px, line-height 29px) */}
+        {/* Question Text */}
         <p className={`${questionTextClass} text-on-surface text-pretty whitespace-pre-line`}>
           {question.content}
         </p>
 
-        {/* 5 Full-Width Interactive Answer Option Cards (A-E) */}
-        <div
-          role="radiogroup"
-          aria-label={`Pilihan jawaban soal nomor ${question.number}`}
-          className="flex flex-col gap-2.5"
-        >
+        {/* Native Radio Group (A-E): full keyboard arrow navigation + roving tabIndex */}
+        <fieldset className="flex flex-col gap-2.5 border-0 p-0 m-0">
+          <legend className="sr-only">
+            Pilihan jawaban soal nomor {question.number}
+          </legend>
           {question.options.map((opt) => {
             const isSelected = draftOptionId === opt.id;
             return (
-              <button
+              <label
                 key={opt.id}
-                type="button"
-                role="radio"
-                aria-checked={isSelected}
-                onClick={() => onSelectOption(opt.id)}
-                className={`w-full text-left rounded-lg border px-3 sm:px-4 py-3 sm:py-3.5 flex items-start gap-3 transition-colors duration-100 ease-out cursor-pointer ${
+                className={`relative w-full text-left rounded-lg border px-3 sm:px-4 py-3 sm:py-3.5 flex items-start gap-3 transition-colors duration-100 ease-out cursor-pointer has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-primary has-[:focus-visible]:outline-offset-2 ${
                   isSelected
                     ? 'border-primary bg-primary-tint ring-1 ring-primary/20'
                     : 'border-outline bg-surface hover:border-on-surface-variant/40 hover:bg-canvas'
                 }`}
               >
+                <input
+                  type="radio"
+                  name={`exam-question-${question.id}`}
+                  value={opt.id}
+                  checked={isSelected}
+                  onChange={() => onSelectOption(opt.id)}
+                  className="sr-only"
+                />
                 <span
                   aria-hidden="true"
                   className={`w-7 h-7 rounded-md font-mono text-[13px] leading-none font-semibold inline-flex items-center justify-center shrink-0 mt-0.5 transition-colors duration-100 ease-out ${
@@ -161,10 +168,10 @@ export function QuestionView({
                     aria-hidden="true"
                   />
                 )}
-              </button>
+              </label>
             );
           })}
-        </div>
+        </fieldset>
 
         {/* Save Error Banner with Explicit Retry */}
         {saveError && (
@@ -198,13 +205,12 @@ export function QuestionView({
 
         {/* Bottom Action Bar */}
         <footer className="pt-4 border-t border-outline flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-4">
-          {/* Mobile top row: Ragu-ragu + Sebelumnya; Desktop left: Ragu-ragu */}
           <div className="flex items-center justify-between sm:justify-start gap-2">
             <button
               type="button"
               onClick={onToggleFlag}
               aria-pressed={isFlagged}
-              className={`inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-lg border px-3 sm:px-4 py-2 sm:py-2.5 text-[13px] sm:text-[14px] leading-[18px] sm:leading-[20px] font-semibold transition-colors duration-100 ease-out cursor-pointer whitespace-nowrap ${
+              className={`inline-flex items-center justify-center gap-1.5 sm:gap-2 min-h-[42px] rounded-lg border px-3 sm:px-4 py-2 text-[13px] sm:text-[14px] leading-[18px] sm:leading-[20px] font-semibold transition-colors duration-100 ease-out cursor-pointer whitespace-nowrap ${
                 isFlagged
                   ? 'border-warning bg-warning-tint text-on-warning-tint'
                   : 'border-outline bg-surface text-on-surface-variant hover:bg-canvas hover:text-on-surface'
@@ -218,19 +224,18 @@ export function QuestionView({
               type="button"
               onClick={onPrev}
               disabled={currentIndex === 0}
-              className="sm:hidden inline-flex items-center justify-center rounded-lg border border-outline bg-surface text-on-surface px-3.5 py-2 text-[14px] leading-[20px] font-semibold hover:bg-canvas disabled:opacity-45 disabled:cursor-not-allowed transition-colors duration-100 ease-out cursor-pointer"
+              className="sm:hidden inline-flex items-center justify-center min-h-[42px] rounded-lg border border-outline bg-surface text-on-surface px-3.5 py-2 text-[14px] leading-[20px] font-semibold hover:bg-canvas disabled:opacity-45 disabled:cursor-not-allowed transition-colors duration-100 ease-out cursor-pointer"
             >
               Sebelumnya
             </button>
           </div>
 
-          {/* Desktop right: Sebelumnya + Simpan & Lanjut; Mobile bottom: full-width Simpan & Lanjut */}
           <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={onPrev}
               disabled={currentIndex === 0}
-              className="hidden sm:inline-flex items-center justify-center rounded-lg border border-outline bg-surface text-on-surface px-4 py-2.5 text-[14px] leading-[20px] font-semibold hover:bg-canvas disabled:opacity-45 disabled:cursor-not-allowed transition-colors duration-100 ease-out cursor-pointer"
+              className="hidden sm:inline-flex items-center justify-center min-h-[42px] rounded-lg border border-outline bg-surface text-on-surface px-4 py-2 text-[14px] leading-[20px] font-semibold hover:bg-canvas disabled:opacity-45 disabled:cursor-not-allowed transition-colors duration-100 ease-out cursor-pointer"
             >
               Sebelumnya
             </button>

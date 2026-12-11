@@ -38,12 +38,12 @@ export function ReviewFilterBar({
 
   return (
     <div className="flex flex-wrap items-center justify-between gap-3">
-      {/* Filter Pills */}
+      {/* Segmented Filter Tabs */}
       <div className="overflow-x-auto no-scrollbar max-w-full">
         <div
           role="tablist"
           aria-label="Filter pembahasan"
-          className="inline-flex items-center gap-1 rounded-full border border-outline bg-surface p-1"
+          className="inline-flex items-center gap-1 rounded-lg border border-outline bg-surface p-1"
         >
           {tabs.map((tab) => {
             const active = filter === tab.key;
@@ -54,10 +54,10 @@ export function ReviewFilterBar({
                 type="button"
                 aria-selected={active}
                 onClick={() => onFilterChange(tab.key)}
-                className={`rounded-full px-3.5 sm:px-4 py-1.5 text-[13px] leading-[18px] font-medium whitespace-nowrap transition-colors duration-100 ease-out cursor-pointer ${
+                className={`min-h-[36px] rounded-md px-3.5 sm:px-4 py-1.5 text-[13px] leading-[18px] font-semibold whitespace-nowrap transition-colors duration-100 ease-out cursor-pointer ${
                   active
                     ? 'bg-primary text-on-primary'
-                    : 'text-on-surface-variant hover:text-on-surface'
+                    : 'text-on-surface-variant hover:text-on-surface hover:bg-canvas'
                 }`}
               >
                 {tab.label}
