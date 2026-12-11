@@ -93,6 +93,9 @@ export function createSessionsService(
         packageSlug?: string;
         subject?: SubjectCode;
         topic?: string | null;
+        topics?: string[] | null;
+        limit?: number | null;
+        shuffle?: boolean;
       },
       nowMs: number = Date.now()
     ) {
@@ -100,7 +103,7 @@ export function createSessionsService(
         throw new AppError(401, 'IDENTITY_REQUIRED', 'Identitas sesi tidak tersedia.');
       }
 
-      const resolved =
+      let resolved =
         input.packageId !== undefined || input.packageSlug !== undefined
           ? deps.packagesService.resolvePackageQuestionSet({
               packageId: input.packageId,
@@ -110,8 +113,27 @@ export function createSessionsService(
           ? deps.practiceService.resolvePracticeQuestionSet({
               subject: input.subject,
               topic: input.topic,
+              topics: input.topics,
+              limit: input.limit,
+              shuffle: input.shuffle,
             })
           : null;
+
+      // Allow Drill customization (topics/limit/shuffle) when starting a PRACTICE package directly
+      if (
+        resolved &&
+        resolved.mode === 'PRACTICE' &&
+        resolved.subjectFilter &&
+        (input.topics !== undefined || input.limit !== undefined || input.shuffle !== undefined)
+      ) {
+        resolved = deps.practiceService.resolvePracticeQuestionSet({
+          subject: resolved.subjectFilter,
+          topic: resolved.topicFilter,
+          topics: input.topics,
+          limit: input.limit,
+          shuffle: input.shuffle,
+        });
+      }
 
       if (!resolved) {
         throw new AppError(

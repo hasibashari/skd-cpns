@@ -73,6 +73,7 @@ export function ProfilePage() {
           ) : (
             <Link
               to="/masuk"
+              state={{ from: '/profil' }}
               className="w-full sm:w-auto inline-flex items-center justify-center rounded-lg bg-primary text-on-primary px-4 py-2.5 text-[14px] leading-[20px] font-semibold hover:bg-primary-hover transition-colors duration-100 ease-out"
             >
               Masuk atau Daftar

@@ -4,7 +4,6 @@ import { DashboardPage } from '../../features/dashboard';
 import { ExamPage } from '../../features/exam';
 import { HistoryPage } from '../../features/history';
 import { SimulationPage } from '../../features/packages';
-import { PracticePage } from '../../features/practice';
 import { ResultPage } from '../../features/results';
 import { ExamLayout } from '../layouts/ExamLayout';
 import { MainLayout } from '../layouts/MainLayout';
@@ -14,7 +13,7 @@ export function AppRouter() {
     <Routes>
       <Route element={<MainLayout />}>
         <Route path="/" element={<DashboardPage />} />
-        <Route path="/latihan" element={<PracticePage />} />
+        <Route path="/latihan" element={<Navigate to="/" replace />} />
         <Route path="/simulasi" element={<SimulationPage />} />
         <Route path="/riwayat" element={<HistoryPage />} />
         <Route path="/profil" element={<ProfilePage />} />

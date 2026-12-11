@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { CloudOff, Flag, Loader2 } from 'lucide-react';
+import { Check, CloudOff, Flag, Loader2 } from 'lucide-react';
 import { Button } from '../../../shared/components/Button';
 import { useReadingPreference } from '../../../shared/hooks/useReadingPreference';
 import type { ActiveQuestion } from '../types/exam.types';
@@ -124,7 +124,7 @@ export function QuestionView({
         <div
           role="radiogroup"
           aria-label={`Pilihan jawaban soal nomor ${question.number}`}
-          className="flex flex-col gap-2"
+          className="flex flex-col gap-2.5"
         >
           {question.options.map((opt) => {
             const isSelected = draftOptionId === opt.id;
@@ -135,22 +135,32 @@ export function QuestionView({
                 role="radio"
                 aria-checked={isSelected}
                 onClick={() => onSelectOption(opt.id)}
-                className={`w-full text-left rounded-lg border px-3 sm:px-4 py-3 sm:py-3.5 flex items-start gap-2.5 sm:gap-4 transition-colors duration-100 ease-out cursor-pointer ${
+                className={`w-full text-left rounded-lg border px-3 sm:px-4 py-3 sm:py-3.5 flex items-start gap-3 transition-colors duration-100 ease-out cursor-pointer ${
                   isSelected
-                    ? 'border-primary bg-primary-tint'
-                    : 'border-outline bg-surface hover:border-primary hover:bg-primary-tint'
+                    ? 'border-primary bg-primary-tint ring-1 ring-primary/20'
+                    : 'border-outline bg-surface hover:border-on-surface-variant/40 hover:bg-canvas'
                 }`}
               >
                 <span
-                  className={`font-mono text-[14px] leading-[20px] font-medium shrink-0 mt-0.5 ${
-                    isSelected ? 'text-on-primary-tint' : 'text-on-surface-variant'
+                  aria-hidden="true"
+                  className={`w-7 h-7 rounded-md font-mono text-[13px] leading-none font-semibold inline-flex items-center justify-center shrink-0 mt-0.5 transition-colors duration-100 ease-out ${
+                    isSelected
+                      ? 'bg-primary text-on-primary'
+                      : 'border border-outline bg-canvas text-on-surface-variant'
                   }`}
                 >
-                  {opt.optionKey}.
+                  {opt.optionKey}
                 </span>
-                <span className={`${optionTextClass} text-on-surface flex-1`}>
+                <span className={`${optionTextClass} text-on-surface flex-1 pt-0.5`}>
                   {opt.content}
                 </span>
+                {isSelected && (
+                  <Check
+                    className="w-4 h-4 text-primary shrink-0 mt-1.5"
+                    strokeWidth={2.5}
+                    aria-hidden="true"
+                  />
+                )}
               </button>
             );
           })}

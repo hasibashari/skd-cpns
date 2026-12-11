@@ -21,6 +21,7 @@ export function HistoryPage() {
         {mode === 'GUEST' ? (
           <Link
             to="/masuk"
+            state={{ from: '/riwayat' }}
             className="text-[14px] leading-[20px] font-semibold text-on-surface-variant hover:text-primary transition-colors duration-100 ease-out"
           >
             Masuk
@@ -45,13 +46,13 @@ export function HistoryPage() {
         <EmptyState
           icon={<History className="w-5 h-5" />}
           title="Belum ada riwayat ujian"
-          description="Mulai Simulasi CAT atau Latihan Soal untuk melihat skor dan pembahasan di sini."
+          description="Mulai Simulasi CAT atau Latihan Cepat dari Beranda untuk melihat skor dan pembahasan di sini."
           action={
             <Link
-              to="/latihan"
-              className="inline-flex items-center justify-center rounded-lg bg-primary text-on-primary px-4 py-2.5 text-[14px] leading-[20px] font-semibold hover:bg-primary-hover transition-colors duration-100 ease-out"
+              to="/"
+              className="inline-flex items-center justify-center rounded-lg bg-primary text-on-primary px-4 py-2.5 text-[14px] leading-[20px] font-semibold hover:bg-primary-hover transition-colors duration-100 ease-out whitespace-nowrap"
             >
-              Mulai Latihan
+              Ke Beranda
             </Link>
           }
         />

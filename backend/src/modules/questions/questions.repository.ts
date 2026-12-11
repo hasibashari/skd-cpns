@@ -44,10 +44,38 @@ export function createQuestionsRepository(db: Database.Database) {
       return listTopicsStmt.all() as TopicCountRecord[];
     },
 
-    findPublishedQuestionIds(subject: SubjectCode, topic: string | null): number[] {
+    findPublishedQuestionIds(
+      subject: SubjectCode,
+      topicOrTopics: string | string[] | null
+    ): number[] {
+      if (Array.isArray(topicOrTopics)) {
+        const uniqueTopics = Array.from(
+          new Set(topicOrTopics.map((t) => t.trim()).filter((t) => t.length > 0))
+        );
+        if (uniqueTopics.length === 0) {
+          const rows = findPublishedIdsBySubjectStmt.all(subject) as { id: number }[];
+          return rows.map((r) => r.id);
+        }
+        if (uniqueTopics.length === 1) {
+          const rows = findPublishedIdsBySubjectAndTopicStmt.all(subject, uniqueTopics[0]) as {
+            id: number;
+          }[];
+          return rows.map((r) => r.id);
+        }
+        const placeholders = uniqueTopics.map(() => '?').join(', ');
+        const rows = db
+          .prepare(
+            `SELECT id FROM questions
+             WHERE subject = ? AND topic IN (${placeholders}) AND content_status = 'PUBLISHED'
+             ORDER BY id ASC`
+          )
+          .all(subject, ...uniqueTopics) as { id: number }[];
+        return rows.map((r) => r.id);
+      }
+
       const rows = (
-        topic
-          ? findPublishedIdsBySubjectAndTopicStmt.all(subject, topic)
+        topicOrTopics
+          ? findPublishedIdsBySubjectAndTopicStmt.all(subject, topicOrTopics)
           : findPublishedIdsBySubjectStmt.all(subject)
       ) as { id: number }[];
       return rows.map((r) => r.id);

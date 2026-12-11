@@ -241,6 +241,133 @@ describe('SKD CPNS 2026 Modular Backend Unit & Integration Suite', () => {
     assert.equal(finished.body.session.isPassed, null);
   });
 
+  it('drill mode supports limit, shuffle, stock clamping, validation, and keeps full simulation locked', async () => {
+    const guest = new CookieClient(baseUrl);
+
+    // 1. Module drill with limit & shuffle
+    const drillStart = await guest.request('/api/sessions/start', {
+      method: 'POST',
+      body: JSON.stringify({ subject: 'TIU', limit: 10, shuffle: true }),
+    });
+    assert.equal(drillStart.status, 201);
+    assert.equal(drillStart.body.session.questionCount, 10);
+    assert.equal(drillStart.body.session.title, 'Latihan TIU · 10 Soal (Acak)');
+    assert.equal(drillStart.body.session.expiresAt, null);
+
+    const drillId = drillStart.body.session.id as string;
+    const drillActive = await guest.request(`/api/sessions/${drillId}`);
+    assert.equal(drillActive.status, 200);
+    assert.equal(drillActive.body.session.questions.length, 10);
+    assert.deepEqual(
+      drillActive.body.session.questions.map((q: any) => q.number),
+      [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    );
+    assert.ok(drillActive.body.session.questions.every((q: any) => q.subject === 'TIU'));
+
+    const serializedDrill = JSON.stringify(drillActive.body.session.questions);
+    assert.equal(serializedDrill.includes('"score"'), false);
+    assert.equal(serializedDrill.includes('"explanation"'), false);
+
+    // Answer first question and finish dynamically
+    const firstQ = drillActive.body.session.questions[0];
+    const saveDrill = await guest.request(`/api/sessions/${drillId}/answer`, {
+      method: 'POST',
+      body: JSON.stringify({ questionId: firstQ.id, selectedOptionId: firstQ.options[0].id }),
+    });
+    assert.equal(saveDrill.status, 200);
+
+    const drillFinished = await guest.request(`/api/sessions/${drillId}/finish`, {
+      method: 'POST',
+    });
+    assert.equal(drillFinished.status, 200);
+    assert.equal(drillFinished.body.session.status, 'FINISHED');
+    assert.equal(drillFinished.body.session.isPassed, null);
+    assert.equal(drillFinished.body.session.totalQuestions, 10);
+    assert.equal(drillFinished.body.session.questionDistribution.TIU, 10);
+
+    // 2. Topic drill clamps limit safely when limit exceeds available stock
+    const topicRow = db
+      .prepare(`SELECT COUNT(*) AS c FROM questions WHERE subject = 'TIU' AND topic = 'Penalaran Matriks'`)
+      .get() as { c: number };
+    const clampedStart = await guest.request('/api/sessions/start', {
+      method: 'POST',
+      body: JSON.stringify({
+        subject: 'TIU',
+        topic: 'Penalaran Matriks',
+        limit: 999,
+        shuffle: false,
+      }),
+    });
+    assert.equal(clampedStart.status, 201);
+    assert.equal(clampedStart.body.session.questionCount, topicRow.c);
+    assert.equal(clampedStart.body.session.title, 'Latihan TIU — Penalaran Matriks');
+
+    // 3. Invalid limits rejected with 400 INVALID_LIMIT
+    for (const badLimit of [0, -3, 2.5, 'abc']) {
+      const badRes = await guest.request('/api/sessions/start', {
+        method: 'POST',
+        body: JSON.stringify({ subject: 'TWK', limit: badLimit }),
+      });
+      assert.equal(badRes.status, 400);
+      assert.equal(badRes.body.error?.code, 'INVALID_LIMIT');
+    }
+
+    // 4. Multi-topic selection with limit & shuffle
+    const multiTopics = ['Penalaran Induktif', 'Penalaran Matriks'];
+    const multiStock = (
+      db
+        .prepare(
+          `SELECT COUNT(*) AS c FROM questions WHERE subject = 'TIU' AND topic IN ('Penalaran Induktif', 'Penalaran Matriks')`
+        )
+        .get() as { c: number }
+    ).c;
+    const multiLimit = Math.min(4, multiStock);
+
+    const multiStart = await guest.request('/api/sessions/start', {
+      method: 'POST',
+      body: JSON.stringify({
+        subject: 'TIU',
+        topics: multiTopics,
+        limit: multiLimit,
+        shuffle: true,
+      }),
+    });
+    assert.equal(multiStart.status, 201);
+    assert.equal(multiStart.body.session.questionCount, multiLimit);
+    assert.equal(multiStart.body.session.title, `Latihan TIU (2 Topik) · ${multiLimit} Soal (Acak)`);
+
+    const multiActive = await guest.request(`/api/sessions/${multiStart.body.session.id}`);
+    assert.equal(multiActive.status, 200);
+    assert.equal(multiActive.body.session.topicFilter, 'Penalaran Induktif, Penalaran Matriks');
+    assert.ok(
+      multiActive.body.session.questions.every(
+        (q: any) => q.subject === 'TIU' && multiTopics.includes(q.topic)
+      )
+    );
+
+    // 5. Invalid topics payloads rejected with 400 INVALID_TOPICS
+    for (const badTopics of [[], 'Penalaran Matriks', [''], [123]]) {
+      const badTopicRes = await guest.request('/api/sessions/start', {
+        method: 'POST',
+        body: JSON.stringify({ subject: 'TIU', topics: badTopics }),
+      });
+      assert.equal(badTopicRes.status, 400);
+      assert.equal(badTopicRes.body.error?.code, 'INVALID_TOPICS');
+    }
+
+    // 6. Full simulation package ignores limit/shuffle/topics and remains locked to 110 questions
+    const simPkg = db
+      .prepare(`SELECT id FROM packages WHERE mode = 'SIMULATION' LIMIT 1`)
+      .get() as { id: number };
+    const simStart = await guest.request('/api/sessions/start', {
+      method: 'POST',
+      body: JSON.stringify({ packageId: simPkg.id, limit: 5, shuffle: true }),
+    });
+    assert.equal(simStart.status, 201);
+    assert.equal(simStart.body.session.questionCount, 110);
+    assert.ok(simStart.body.session.expiresAt !== null);
+  });
+
   it('rejects answers after server deadline expires and auto-finalizes session', () => {
     const { services } = createModularRoutes(db, { assetsDir: envConfig.questionAssetsDir });
     const owner: { userId: number | null; guestTokenHash: string | null } = {

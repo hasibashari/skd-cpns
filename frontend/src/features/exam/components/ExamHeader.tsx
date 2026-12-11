@@ -39,8 +39,8 @@ export function ExamHeader({
         <div className="flex items-center gap-2 sm:gap-4 min-w-0">
           <button
             type="button"
-            onClick={() => navigate(sessionMode === 'PRACTICE' ? '/latihan' : '/')}
-            aria-label="Kembali"
+            onClick={() => navigate('/')}
+            aria-label={sessionMode === 'PRACTICE' ? 'Kembali ke Beranda' : 'Kembali'}
             className="inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-lg border border-outline bg-surface text-on-surface hover:bg-canvas transition-colors duration-100 ease-out shrink-0 cursor-pointer"
           >
             <ArrowLeft className="w-4 h-4 sm:w-[18px] sm:h-[18px]" aria-hidden="true" />

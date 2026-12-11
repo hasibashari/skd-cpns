@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import { Eye, EyeOff } from 'lucide-react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { ArrowLeft, Eye, EyeOff } from 'lucide-react';
 import { Button } from '../../../shared/components/Button';
 import { ErrorAlert } from '../../../shared/components/ErrorAlert';
 import { ApiClientError } from '../../../shared/services/httpClient';
@@ -9,6 +9,11 @@ import { useAuth } from '../hooks/AuthProvider';
 export function AuthPage() {
   const { login, register, mode, user } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
+  const fromPath =
+    typeof (location.state as { from?: unknown } | null)?.from === 'string'
+      ? (location.state as { from: string }).from
+      : '/';
 
   const [tab, setTab] = useState<'login' | 'register'>('login');
   const [name, setName] = useState('');
@@ -57,7 +62,7 @@ export function AuthPage() {
       } else {
         await register(name, email, password);
       }
-      navigate('/riwayat');
+      navigate(fromPath, { replace: true });
     } catch (err) {
       setError(
         err instanceof ApiClientError ? err.message : 'Proses autentikasi gagal. Coba lagi.'
@@ -81,9 +86,10 @@ export function AuthPage() {
         <button
           type="button"
           onClick={handleGoBack}
-          className="text-[14px] leading-[20px] font-semibold text-on-surface-variant hover:text-primary transition-colors duration-100 ease-out cursor-pointer"
+          className="inline-flex items-center gap-1.5 text-[14px] leading-[20px] font-semibold text-on-surface-variant hover:text-primary transition-colors duration-100 ease-out cursor-pointer"
         >
-          ← Kembali
+          <ArrowLeft className="w-4 h-4 shrink-0" aria-hidden="true" />
+          <span>Kembali</span>
         </button>
       </div>
 

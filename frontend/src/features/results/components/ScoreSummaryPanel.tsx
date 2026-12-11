@@ -90,15 +90,35 @@ export function ScoreSummaryPanel({ session }: ScoreSummaryPanelProps) {
 
           return (
             <div key={bar.code} className="flex flex-col gap-1.5">
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-[13px] md:text-[14px] leading-[18px] md:leading-[20px] font-semibold text-on-surface">
-                  {bar.code}
-                </span>
-                <span className="font-mono text-[12px] md:text-[14px] leading-[16px] md:leading-[20px] font-medium text-on-surface tabular-nums">
-                  {bar.threshold !== null
-                    ? `${bar.score} / ${bar.threshold}`
-                    : `${bar.score} / ${bar.max}`}
-                </span>
+              <div className="flex items-baseline justify-between gap-2">
+                <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                  <span className="text-[13px] md:text-[14px] leading-[18px] md:leading-[20px] font-semibold text-on-surface">
+                    {bar.code}
+                  </span>
+                  {bar.threshold !== null && (
+                    <span className="font-mono text-[12px] leading-[16px] text-on-surface-variant tabular-nums">
+                      Ambang batas {bar.threshold}
+                    </span>
+                  )}
+                  {passedSubtest !== null && (
+                    <span
+                      className={`text-[12px] leading-[16px] font-medium ${
+                        passedSubtest ? 'text-success' : 'text-error'
+                      }`}
+                    >
+                      {passedSubtest ? 'Memenuhi' : 'Belum memenuhi'}
+                    </span>
+                  )}
+                </div>
+
+                <div className="flex items-baseline gap-1 font-mono tabular-nums">
+                  <span className="text-[14px] leading-[20px] font-semibold text-on-surface">
+                    {bar.score}
+                  </span>
+                  <span className="text-[12px] leading-[16px] text-on-surface-variant">
+                    / {bar.max}
+                  </span>
+                </div>
               </div>
 
               <ProgressBar
@@ -106,7 +126,9 @@ export function ScoreSummaryPanel({ session }: ScoreSummaryPanelProps) {
                 max={bar.max}
                 threshold={bar.threshold}
                 tone={tone}
-                label={`Skor ${bar.code} ${bar.score} dari ${bar.max}`}
+                label={`Skor ${bar.code} ${bar.score} dari ${bar.max}${
+                  bar.threshold !== null ? `, ambang batas ${bar.threshold}` : ''
+                }`}
               />
             </div>
           );

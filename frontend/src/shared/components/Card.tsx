@@ -10,7 +10,7 @@ interface CardProps extends HTMLAttributes<HTMLDivElement> {
 const VARIANT_CLASSES: Record<NonNullable<CardProps['variant']>, string> = {
   default: 'bg-surface border border-outline rounded-xl',
   sheet: 'bg-surface border border-outline rounded-lg',
-  hero: 'bg-surface border border-outline rounded-xl',
+  hero: 'bg-primary-tint/50 border border-primary/30 rounded-xl',
 };
 
 export function Card({

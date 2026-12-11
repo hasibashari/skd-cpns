@@ -13,7 +13,7 @@ export function BottomNavigation() {
       aria-label="Navigasi bawah"
       className="md:hidden fixed bottom-0 inset-x-0 z-30 border-t border-outline bg-surface pb-safe"
     >
-      <div className="grid grid-cols-5 h-16">
+      <div className="grid grid-cols-4 h-16">
         {PRIMARY_NAV_ITEMS.map((item) => {
           const Icon = item.icon;
           const active = item.match(pathname, search);

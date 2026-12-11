@@ -1,4 +1,5 @@
 import { Link, useParams } from 'react-router-dom';
+import { ArrowLeft } from 'lucide-react';
 import { ErrorAlert } from '../../../shared/components/ErrorAlert';
 import { CardSkeleton } from '../../../shared/components/Skeleton';
 import { ReviewSection, useReviewSession } from '../../review';
@@ -23,9 +24,10 @@ export function ResultPage() {
         <div>
           <Link
             to="/riwayat"
-            className="text-[14px] leading-[20px] font-semibold text-on-surface-variant hover:text-primary transition-colors duration-100 ease-out"
+            className="inline-flex items-center gap-1.5 text-[14px] leading-[20px] font-semibold text-on-surface-variant hover:text-primary transition-colors duration-100 ease-out"
           >
-            ← Riwayat
+            <ArrowLeft className="w-4 h-4 shrink-0" aria-hidden="true" />
+            <span>Riwayat</span>
           </Link>
         </div>
         <h1 className="text-[20px] leading-[28px] font-semibold text-on-surface">
@@ -46,9 +48,10 @@ export function ResultPage() {
       <div>
         <Link
           to="/riwayat"
-          className="text-[14px] leading-[20px] font-semibold text-on-surface-variant hover:text-primary transition-colors duration-100 ease-out"
+          className="inline-flex items-center gap-1.5 text-[14px] leading-[20px] font-semibold text-on-surface-variant hover:text-primary transition-colors duration-100 ease-out"
         >
-          ← Riwayat
+          <ArrowLeft className="w-4 h-4 shrink-0" aria-hidden="true" />
+          <span>Riwayat</span>
         </Link>
       </div>
 

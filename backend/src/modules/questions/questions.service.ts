@@ -24,8 +24,11 @@ export function createQuestionsService(db: Database.Database, assetsDir: string)
       }));
     },
 
-    getPublishedQuestionIds(subject: SubjectCode, topic: string | null): number[] {
-      return repo.findPublishedQuestionIds(subject, topic);
+    getPublishedQuestionIds(
+      subject: SubjectCode,
+      topicOrTopics: string | string[] | null
+    ): number[] {
+      return repo.findPublishedQuestionIds(subject, topicOrTopics);
     },
 
     verifyOptionBelongsToQuestion(optionId: number, questionId: number) {

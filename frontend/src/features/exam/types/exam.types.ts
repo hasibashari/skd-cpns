@@ -38,6 +38,9 @@ export interface StartSessionInput {
   packageSlug?: string;
   subject?: SubjectCode;
   topic?: string | null;
+  topics?: string[] | null;
+  limit?: number | null;
+  shuffle?: boolean;
 }
 
 export interface StartSessionResponse {

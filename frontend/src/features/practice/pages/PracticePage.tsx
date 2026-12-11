@@ -1,7 +1,11 @@
 import { useMemo, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { ErrorAlert } from '../../../shared/components/ErrorAlert';
-import { PreExamModal, type PreExamTarget } from '../../../shared/components/PreExamModal';
+import {
+  PreExamModal,
+  type PreExamStartOptions,
+  type PreExamTarget,
+} from '../../../shared/components/PreExamModal';
 import { CardSkeleton } from '../../../shared/components/Skeleton';
 import { subjectFullName } from '../../../shared/constants/subjects';
 import { ApiClientError } from '../../../shared/services/httpClient';
@@ -68,6 +72,8 @@ export function PracticePage() {
       questionCount: pkg.questionCount,
       durationSeconds: pkg.durationSeconds,
       packageId: pkg.id,
+      subject: pkg.subject ?? undefined,
+      topic: pkg.topic ?? null,
     });
   };
 
@@ -86,14 +92,22 @@ export function PracticePage() {
     });
   };
 
-  const handleStartExam = async () => {
+  const handleStartExam = async (options?: PreExamStartOptions) => {
     if (!preExamTarget) return;
     setStarting(true);
     setStartError(null);
     try {
-      const payload = preExamTarget.packageId
-        ? { packageId: preExamTarget.packageId }
-        : { subject: preExamTarget.subject, topic: preExamTarget.topic };
+      const payload =
+        preExamTarget.mode === 'PRACTICE' && preExamTarget.subject
+          ? {
+              subject: preExamTarget.subject,
+              topic: preExamTarget.topic ?? null,
+              limit: options?.limit ?? undefined,
+              shuffle: options?.shuffle ?? false,
+            }
+          : preExamTarget.packageId
+            ? { packageId: preExamTarget.packageId }
+            : { subject: preExamTarget.subject, topic: preExamTarget.topic };
       const { session } = await examApi.startSession(payload);
       setPreExamTarget(null);
       navigate(`/ujian/${session.id}`);
@@ -162,7 +176,7 @@ export function PracticePage() {
         starting={starting}
         error={startError}
         onClose={() => setPreExamTarget(null)}
-        onStart={() => void handleStartExam()}
+        onStart={(options) => void handleStartExam(options)}
       />
     </main>
   );

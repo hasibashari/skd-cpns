@@ -1,7 +1,7 @@
-import { FilePenLine, History, Home, Timer, User, type LucideIcon } from 'lucide-react';
+import { History, Home, Timer, User, type LucideIcon } from 'lucide-react';
 
 export interface NavItem {
-  id: 'beranda' | 'latihan' | 'simulasi' | 'riwayat' | 'profil';
+  id: 'beranda' | 'simulasi' | 'riwayat' | 'profil';
   label: string;
   to: string;
   icon: LucideIcon;
@@ -15,15 +15,7 @@ export const PRIMARY_NAV_ITEMS: NavItem[] = [
     to: '/',
     icon: Home,
     match: (pathname, search) =>
-      pathname === '/' && search !== '?mode=latihan' && search !== '?mode=simulasi',
-  },
-  {
-    id: 'latihan',
-    label: 'Latihan',
-    to: '/latihan',
-    icon: FilePenLine,
-    match: (pathname, search) =>
-      pathname.startsWith('/latihan') || (pathname === '/' && search === '?mode=latihan'),
+      pathname === '/' && search !== '?mode=simulasi',
   },
   {
     id: 'simulasi',
