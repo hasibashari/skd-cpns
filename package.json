@@ -5,12 +5,14 @@
   "type": "module",
   "scripts": {
     "dev": "tsx server.ts",
+    "dev:backend": "tsx backend/src/server.ts",
+    "dev:frontend": "vite --config frontend/vite.config.ts",
     "start": "tsx server.ts",
-    "build": "vite build",
-    "preview": "vite preview",
-    "clean": "rm -rf dist server.js",
-    "lint": "tsc --noEmit",
-    "test": "tsx --test tests/*.test.ts"
+    "build": "vite build --config frontend/vite.config.ts",
+    "preview": "vite preview --config frontend/vite.config.ts",
+    "clean": "rm -rf frontend/dist dist server.js",
+    "lint": "tsc -p frontend/tsconfig.json --noEmit && tsc -p backend/tsconfig.json --noEmit && tsc -p tsconfig.json --noEmit",
+    "test": "tsx --test backend/tests/*.test.ts"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",

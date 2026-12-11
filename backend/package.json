@@ -1,0 +1,12 @@
+{
+  "name": "skd-cpns-backend",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx src/server.ts",
+    "start": "tsx src/server.ts",
+    "lint": "tsc --noEmit",
+    "test": "tsx --test tests/*.test.ts"
+  }
+}
