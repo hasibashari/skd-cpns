@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 160" width="600" height="160" role="img" aria-label="Serial figural penambahan jumlah sisi bangun datar dari segitiga hingga segienam">
+  <rect width="600" height="160" fill="#ffffff" rx="8"/>
+  <!-- 3 sisi -->
+  <rect x="16" y="20" width="104" height="104" rx="6" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/>
+  <polygon points="68,38 98,98 38,98" fill="#dbeafe" stroke="#0f172a" stroke-width="2.5"/>
+  <text x="68" y="144" font-family="sans-serif" font-size="12" fill="#475569" text-anchor="middle">3 sisi</text>
+
+  <!-- 4 sisi -->
+  <rect x="132" y="20" width="104" height="104" rx="6" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/>
+  <rect x="154" y="42" width="60" height="60" fill="#dbeafe" stroke="#0f172a" stroke-width="2.5"/>
+  <text x="184" y="144" font-family="sans-serif" font-size="12" fill="#475569" text-anchor="middle">4 sisi</text>
+
+  <!-- 5 sisi -->
+  <rect x="248" y="20" width="104" height="104" rx="6" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/>
+  <polygon points="300,38 331,61 319,98 281,98 269,61" fill="#dbeafe" stroke="#0f172a" stroke-width="2.5"/>
+  <text x="300" y="144" font-family="sans-serif" font-size="12" fill="#475569" text-anchor="middle">5 sisi</text>
+
+  <!-- 6 sisi -->
+  <rect x="364" y="20" width="104" height="104" rx="6" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/>
+  <polygon points="416,38 446,55 446,89 416,106 386,89 386,55" fill="#dbeafe" stroke="#0f172a" stroke-width="2.5"/>
+  <text x="416" y="144" font-family="sans-serif" font-size="12" fill="#475569" text-anchor="middle">6 sisi</text>
+
+  <!-- ? -->
+  <rect x="480" y="20" width="104" height="104" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="532" y="86" font-family="monospace" font-size="40" font-weight="700" fill="#1d4ed8" text-anchor="middle">?</text>
+  <text x="532" y="144" font-family="sans-serif" font-size="12" fill="#1d4ed8" font-weight="600" text-anchor="middle">Berikutnya</text>
+</svg>

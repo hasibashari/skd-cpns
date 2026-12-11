@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 170" width="600" height="170" role="img" aria-label="Analogi figural pertukaran bangun dalam dan luar beserta inversi warna">
+  <rect width="600" height="170" fill="#ffffff" rx="8"/>
+  <!-- A: Persegi besar putih, lingkaran kecil hitam -->
+  <rect x="18" y="26" width="112" height="112" rx="6" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/>
+  <rect x="42" y="50" width="64" height="64" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+  <circle cx="74" cy="82" r="16" fill="#0f172a"/>
+  <text x="74" y="158" font-family="sans-serif" font-size="12" fill="#475569" text-anchor="middle">Gambar 1</text>
+
+  <text x="148" y="90" font-family="sans-serif" font-size="24" font-weight="700" fill="#334155" text-anchor="middle">→</text>
+
+  <!-- B: Lingkaran besar hitam, persegi kecil putih -->
+  <rect x="166" y="26" width="112" height="112" rx="6" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/>
+  <circle cx="222" cy="82" r="34" fill="#0f172a"/>
+  <rect x="206" y="66" width="32" height="32" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+  <text x="222" y="158" font-family="sans-serif" font-size="12" fill="#475569" text-anchor="middle">Gambar 2</text>
+
+  <text x="300" y="90" font-family="sans-serif" font-size="22" font-weight="700" fill="#64748b" text-anchor="middle">::</text>
+
+  <!-- C: Segitiga besar putih, persegi kecil hitam -->
+  <rect x="322" y="26" width="112" height="112" rx="6" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/>
+  <polygon points="378,44 414,114 342,114" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+  <rect x="366" y="82" width="24" height="24" fill="#0f172a"/>
+  <text x="378" y="158" font-family="sans-serif" font-size="12" fill="#475569" text-anchor="middle">Gambar 3</text>
+
+  <text x="452" y="90" font-family="sans-serif" font-size="24" font-weight="700" fill="#334155" text-anchor="middle">→</text>
+
+  <!-- D: ? -->
+  <rect x="470" y="26" width="112" height="112" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="526" y="96" font-family="monospace" font-size="40" font-weight="700" fill="#1d4ed8" text-anchor="middle">?</text>
+  <text x="526" y="158" font-family="sans-serif" font-size="12" fill="#1d4ed8" font-weight="600" text-anchor="middle">Gambar 4</text>
+</svg>

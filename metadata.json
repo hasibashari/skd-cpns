@@ -1,0 +1,6 @@
+{
+  "name": "CAT SKD CPNS 2026",
+  "description": "Aplikasi web latihan dan simulasi CAT Seleksi Kompetensi Dasar (SKD) CPNS 2026 Jalur Umum dengan penilaian otomatis, pembahasan soal, dan riwayat ujian.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 160" width="600" height="160" role="img" aria-label="Deret penalaran induktif rotasi panah 90 derajat searah jarum jam">
+  <rect width="600" height="160" fill="#ffffff" rx="8"/>
+  <!-- Box 1: Atas, hitam -->
+  <rect x="16" y="24" width="104" height="104" rx="6" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/>
+  <polygon points="68,42 90,76 76,76 76,108 60,108 60,76 46,76" fill="#0f172a"/>
+  <text x="68" y="148" font-family="sans-serif" font-size="13" fill="#475569" text-anchor="middle">Langkah 1</text>
+
+  <!-- Box 2: Kanan, putih bergaris -->
+  <rect x="132" y="24" width="104" height="104" rx="6" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/>
+  <polygon points="218,76 184,98 184,84 152,84 152,68 184,68 184,54" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+  <text x="184" y="148" font-family="sans-serif" font-size="13" fill="#475569" text-anchor="middle">Langkah 2</text>
+
+  <!-- Box 3: Bawah, hitam -->
+  <rect x="248" y="24" width="104" height="104" rx="6" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/>
+  <polygon points="300,110 278,76 292,76 292,44 308,44 308,76 322,76" fill="#0f172a"/>
+  <text x="300" y="148" font-family="sans-serif" font-size="13" fill="#475569" text-anchor="middle">Langkah 3</text>
+
+  <!-- Box 4: Kiri, putih bergaris -->
+  <rect x="364" y="24" width="104" height="104" rx="6" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/>
+  <polygon points="382,76 416,54 416,68 448,68 448,84 416,84 416,98" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+  <text x="416" y="148" font-family="sans-serif" font-size="13" fill="#475569" text-anchor="middle">Langkah 4</text>
+
+  <!-- Box 5: ? -->
+  <rect x="480" y="24" width="104" height="104" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="532" y="90" font-family="monospace" font-size="40" font-weight="700" fill="#1d4ed8" text-anchor="middle">?</text>
+  <text x="532" y="148" font-family="sans-serif" font-size="13" fill="#1d4ed8" font-weight="600" text-anchor="middle">Langkah 5</text>
+</svg>

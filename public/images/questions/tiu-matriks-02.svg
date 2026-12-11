@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 420" width="420" height="420" role="img" aria-label="Matriks figural 3x3 penggabungan garis kolom 1 dan kolom 2 menjadi kolom 3">
+  <rect width="420" height="420" fill="#ffffff" rx="8"/>
+  <g stroke="#0f172a" stroke-width="2" fill="none">
+    <rect x="20" y="20" width="380" height="380"/>
+    <line x1="146.6" y1="20" x2="146.6" y2="400"/>
+    <line x1="273.3" y1="20" x2="273.3" y2="400"/>
+    <line x1="20" y1="146.6" x2="400" y2="146.6"/>
+    <line x1="20" y1="273.3" x2="400" y2="273.3"/>
+  </g>
+  <!-- Baris 1: Garis vertikal + garis horizontal = tanda tambah -->
+  <line x1="83" y1="45" x2="83" y2="121" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/>
+  <line x1="172" y1="83" x2="248" y2="83" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/>
+  <line x1="336" y1="45" x2="336" y2="121" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/>
+  <line x1="298" y1="83" x2="374" y2="83" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Baris 2: Diagonal kiri-atas ke kanan-bawah + kanan-atas ke kiri-bawah = X -->
+  <line x1="50" y1="177" x2="116" y2="243" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/>
+  <line x1="243" y1="177" x2="177" y2="243" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/>
+  <line x1="303" y1="177" x2="369" y2="243" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/>
+  <line x1="369" y1="177" x2="303" y2="243" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Baris 3: Persegi luar + belah ketupat dalam = ? -->
+  <rect x="51" y="304" width="64" height="64" fill="none" stroke="#0f172a" stroke-width="4"/>
+  <polygon points="210,304 242,336 210,368 178,336" fill="none" stroke="#0f172a" stroke-width="4"/>
+
+  <rect x="285" y="285" width="102" height="102" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="6 4" rx="6"/>
+  <text x="336" y="350" font-family="monospace" font-size="44" font-weight="700" fill="#1d4ed8" text-anchor="middle">?</text>
+</svg>
