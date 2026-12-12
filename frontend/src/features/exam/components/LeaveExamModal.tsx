@@ -27,7 +27,7 @@ export function LeaveExamModal({
       subtitle={isSimulation ? 'Simulasi CAT Resmi' : 'Mode Latihan'}
       onClose={onStay}
       footer={
-        <div className="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-2">
+        <div className="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-2.5">
           <Button
             variant="secondary"
             size="md"

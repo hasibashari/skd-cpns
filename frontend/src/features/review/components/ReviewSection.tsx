@@ -75,6 +75,7 @@ function ReviewNumberGrid({
 
 export function ReviewSection({ items, showSubjectSelect }: ReviewSectionProps) {
   const {
+    availableSubjects,
     subjectFilter,
     setSubjectFilter,
     filteredItems,
@@ -92,6 +93,7 @@ export function ReviewSection({ items, showSubjectSelect }: ReviewSectionProps) 
   return (
     <section aria-label="Pembahasan soal" className="flex flex-col gap-3 sm:gap-4">
       <ReviewFilterBar
+        availableSubjects={availableSubjects}
         subjectFilter={subjectFilter}
         showSubjectSelect={showSubjectSelect}
         filteredCount={filteredItems.length}

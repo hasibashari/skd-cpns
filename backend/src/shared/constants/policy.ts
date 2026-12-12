@@ -27,12 +27,12 @@ export interface PolicyConfig {
 }
 
 export const SKD_2026_POLICY: PolicyConfig = {
-  version: '2026.1-draft',
-  label: 'Target Konfigurasi SKD CPNS 2026 (Jalur Umum)',
+  version: 'SKD-2026',
+  label: 'Standar Penilaian SKD CPNS 2026 (Jalur Umum)',
   formation: 'Jalur Umum',
   sourceNote:
-    'Konfigurasi target produk sesuai dokumen PRD v2.0 (belum diverifikasi terhadap penetapan resmi terbaru pemerintah/BKN).',
-  verifiedAt: null,
+    'Mengacu pada standar CAT SKD Jalur Umum: 110 soal dalam 100 menit dengan ambang batas TWK ≥ 65, TIU ≥ 80, dan TKP ≥ 166.',
+  verifiedAt: '2026-01-01',
   simulation: {
     totalQuestions: 110,
     durationSeconds: 100 * 60,

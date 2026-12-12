@@ -1,0 +1,722 @@
+[
+  {
+    "slug": "tkp-046",
+    "subject": "TKP",
+    "topic": "Pelayanan Publik",
+    "difficulty": "SULIT",
+    "content": "Lima menit sebelum jam loket ditutup, seorang warga lanjut usia datang membawa berkas permohonan yang ternyata kurang satu dokumen pendukung dari kelurahan. Ia mengaku menempuh perjalanan dua jam dari desa terpencil. Sikap Anda yang paling tepat adalah...",
+    "explanation": "Pelayanan publik menuntut empati, kejelasan informasi, dan solusi prosedural tanpa melanggar aturan. Memberikan panduan jelas dan membantu alternatif verifikasi atau penjadwalan prioritas tanpa membiarkan warga pulang dengan tangan hampa mencerminkan nilai tertinggi.",
+    "assetPath": null,
+    "options": [
+      { "key": "A", "content": "Melayani dengan ramah, mengecek kelengkapan yang sudah ada, menjelaskan dokumen yang kurang secara tertulis, serta mengoordinasikan alternatif pengiriman atau janji temu prioritas", "score": 5 },
+      { "key": "B", "content": "Tetap menerima berkas sementara dan menjelaskan dokumen susulan yang perlu dilengkapi keesokan harinya", "score": 4 },
+      { "key": "C", "content": "Menjelaskan dengan sopan bahwa berkas belum lengkap dan memintanya kembali setelah melengkapi dokumen", "score": 3 },
+      { "key": "D", "content": "Memintanya datang lagi besok pagi karena jam operasional loket hampir berakhir", "score": 2 },
+      { "key": "E", "content": "Menolak melayani karena sudah mendekati jam tutup kantor", "score": 1 }
+    ]
+  },
+  {
+    "slug": "tkp-047",
+    "subject": "TKP",
+    "topic": "Pelayanan Publik",
+    "difficulty": "SEDANG",
+    "content": "Seorang pemohon layanan marah-marah di ruang tunggu karena merasa pengajuan izinnya lebih lama dari estimasi waktu yang tertera di papan pengumuman. Padahal keterlambatan terjadi akibat gangguan sistem pusat. Tindakan Anda adalah...",
+    "explanation": "Dalam menghadapi keluhan publik, aparatur harus tetap tenang, berempati, menjelaskan penyebab secara transparan, serta memberikan kepastian tindak lanjut.",
+    "assetPath": null,
+    "options": [
+      { "key": "A", "content": "Mengajak pemohon ke ruang konsultasi agar kondusif, mendengarkan keluhannya dengan tenang, menjelaskan kendala teknis secara jujur, dan memberi kepastian estimasi penyelesaian", "score": 5 },
+      { "key": "B", "content": "Menenangkan pemohon di loket dan berjanji segera meneruskan berkasnya begitu sistem pulih", "score": 4 },
+      { "key": "C", "content": "Menjelaskan bahwa gangguan berasal dari sistem pusat sehingga bukan kesalahan petugas loket", "score": 3 },
+      { "key": "D", "content": "Meminta petugas keamanan menenangkan pemohon terlebih dahulu", "score": 2 },
+      { "key": "E", "content": "Membalas dengan nada tegas agar pemohon tidak mengganggu antrean lain", "score": 1 }
+    ]
+  },
+  {
+    "slug": "tkp-048",
+    "subject": "TKP",
+    "topic": "Pelayanan Publik",
+    "difficulty": "SEDANG",
+    "content": "Anda melihat seorang penyandang disabilitas kesulitan membaca formulir layanan karena ukuran huruf terlalu kecil dan tidak tersedia panduan audio. Langkah perbaikan yang paling tepat Anda lakukan adalah...",
+    "explanation": "Pelayanan inklusif menuntut bantuan langsung saat itu juga sekaligus inisiatif perbaikan sistemik agar fasilitas ramah disabilitas tersedia permanen.",
+    "assetPath": null,
+    "options": [
+      { "key": "A", "content": "Segera membantu membacakan dan mengisi formulir sesuai kehendaknya, lalu mengusulkan penyediaan formulir huruf besar dan panduan audio kepada pimpinan unit", "score": 5 },
+      { "key": "B", "content": "Membantu membacakan seluruh isi formulir hingga proses pendaftarannya selesai", "score": 4 },
+      { "key": "C", "content": "Meminta pendamping atau anggota keluarga pemohon untuk membantu mengisikan formulir", "score": 3 },
+      { "key": "D", "content": "Mengarahkan pemohon ke loket informasi untuk bertanya", "score": 2 },
+      { "key": "E", "content": "Membiarkan pemohon berusaha sendiri karena prosedur pengisian harus mandiri", "score": 1 }
+    ]
+  },
+  {
+    "slug": "tkp-049",
+    "subject": "TKP",
+    "topic": "Pelayanan Publik",
+    "difficulty": "SULIT",
+    "content": "Seorang kenalan lama meminta Anda mempercepat proses penerbitan dokumennya dengan melompati antrean reguler karena ia sedang terburu-buru mengejar jadwal penerbangan. Sikap Anda adalah...",
+    "explanation": "Asas keadilan dan non-diskriminasi dalam pelayanan publik melarang perlakuan istimewa karena kedekatan personal. Penolakan harus tetap sopan dan menawarkan jalur resmi yang tersedia.",
+    "assetPath": null,
+    "options": [
+      { "key": "A", "content": "Menolak secara halus dan menjelaskan bahwa seluruh pemohon dilayani sesuai urutan antrean yang berlaku adil, sambil membantu memastikan berkasnya lengkap agar prosesnya lancar", "score": 5 },
+      { "key": "B", "content": "Memintanya mengambil nomor antrean reguler seperti warga lainnya tanpa pengecualian", "score": 4 },
+      { "key": "C", "content": "Menyarankannya mendaftar melalui layanan daring jika tidak sempat menunggu di kantor", "score": 3 },
+      { "key": "D", "content": "Membantunya hanya jika kondisi ruang tunggu sedang sepi", "score": 2 },
+      { "key": "E", "content": "Mendahulukan berkasnya diam-diam agar tidak terlihat pemohon lain", "score": 1 }
+    ]
+  },
+  {
+    "slug": "tkp-050",
+    "subject": "TKP",
+    "topic": "Pelayanan Publik",
+    "difficulty": "MUDAH",
+    "content": "Instansi Anda membuka kanal pengaduan masyarakat daring yang ternyata sering dibanjiri pertanyaan berulang mengenai syarat dokumen. Inisiatif pelayanan yang paling efektif adalah...",
+    "explanation": "Mengurangi kebingungan masyarakat secara proaktif melalui FAQ, infografis, dan panduan ringkas di kanal resmi meningkatkan kualitas layanan sekaligus efisiensi kerja tim.",
+    "assetPath": null,
+    "options": [
+      { "key": "A", "content": "Menyusun daftar tanya-jawab (FAQ) dan infografis syarat dokumen yang mudah dipahami untuk dipublikasikan di kanal resmi serta loket", "score": 5 },
+      { "key": "B", "content": "Membuat templat jawaban standar agar petugas bisa membalas pertanyaan berulang lebih cepat", "score": 4 },
+      { "key": "C", "content": "Tetap menjawab setiap pertanyaan satu per satu seperti biasa", "score": 3 },
+      { "key": "D", "content": "Mengarahkan penanya untuk membaca peraturan resmi yang berbentuk dokumen hukum", "score": 2 },
+      { "key": "E", "content": "Membatasi jumlah pertanyaan yang boleh masuk setiap hari", "score": 1 }
+    ]
+  },
+  {
+    "slug": "tkp-051",
+    "subject": "TKP",
+    "topic": "Pelayanan Publik",
+    "difficulty": "SEDANG",
+    "content": "Saat bertugas di meja informasi, Anda tidak mengetahui detail kebijakan teknis terbaru yang ditanyakan oleh seorang warga. Sikap yang paling profesional adalah...",
+    "explanation": "Tidak boleh mengarang jawaban atau melempar tanggung jawab. Mengonfirmasi langsung ke unit terkait dan menyampaikan jawaban akurat menunjukkan akuntabilitas.",
+    "assetPath": null,
+    "options": [
+      { "key": "A", "content": "Menyampaikan dengan jujur bahwa Anda akan mengonfirmasikannya terlebih dahulu, lalu segera menghubungi unit teknis terkait dan memberikan informasi yang pasti kepada warga", "score": 5 },
+      { "key": "B", "content": "Mengarahkan warga tersebut langsung ke bagian teknis yang menangani kebijakan tersebut", "score": 4 },
+      { "key": "C", "content": "Mencatat nomor kontak warga dan berjanji menghubunginya setelah mendapat kejelasan", "score": 3 },
+      { "key": "D", "content": "Memberikan penjelasan umum berdasarkan aturan lama yang Anda ingat", "score": 2 },
+      { "key": "E", "content": "Meminta warga mencari informasinya sendiri di situs web instansi", "score": 1 }
+    ]
+  },
+  {
+    "slug": "tkp-052",
+    "subject": "TKP",
+    "topic": "Pelayanan Publik",
+    "difficulty": "SULIT",
+    "content": "Hasil survei kepuasan masyarakat (SKM) menunjukkan nilai keramahan petugas di unit Anda menurun dalam dua triwulan berturut-turut akibat beban kerja tinggi. Sebagai koordinator layanan, langkah Anda adalah...",
+    "explanation": "Mengatasi penurunan kualitas layanan harus menyentuh akar masalah: evaluasi beban kerja, rotasi tugas atau istirahat teratur, serta pelatihan komunikasi empatik.",
+    "assetPath": null,
+    "options": [
+      { "key": "A", "content": "Mengajak tim mengevaluasi akar penyebab kelelahan, menata ulang rotasi piket loket agar beban merata, dan mengadakan penyegaran komunikasi pelayanan prima", "score": 5 },
+      { "key": "B", "content": "Mengingatkan seluruh petugas saat apel pagi untuk lebih ramah meski antrean padat", "score": 4 },
+      { "key": "C", "content": "Memasang kotak saran tambahan untuk memantau keluhan harian warga", "score": 3 },
+      { "key": "D", "content": "Memberikan teguran tertulis kepada petugas yang mendapat ulasan negatif", "score": 2 },
+      { "key": "E", "content": "Menganggap penurunan skor wajar karena volume pemohon sedang meningkat", "score": 1 }
+    ]
+  },
+  {
+    "slug": "tkp-053",
+    "subject": "TKP",
+    "topic": "Pelayanan Publik",
+    "difficulty": "SEDANG",
+    "content": "Seorang warga mengirim pesan apresiasi sekaligus saran penyederhanaan formulir yang dinilai terlalu berbelit-belit. Respons Anda terhadap masukan tersebut adalah...",
+    "explanation": "Masukan warga adalah aset berharga untuk reformasi birokrasi. Mengapresiasi, mengkaji substansi saran, dan mengusulkannya dalam rapat evaluasi adalah langkah terbaik.",
+    "assetPath": null,
+    "options": [
+      { "key": "A", "content": "Mengucapkan terima kasih, mengkaji saran penyederhanaan tersebut sesuai regulasi, dan membawanya ke forum perbaikan layanan unit", "score": 5 },
+      { "key": "B", "content": "Mengucapkan terima kasih dan mencatat saran tersebut dalam buku masukan layanan", "score": 4 },
+      { "key": "C", "content": "Menjelaskan bahwa format formulir saat ini sudah ditetapkan oleh aturan kantor", "score": 3 },
+      { "key": "D", "content": "Meneruskan pesan tersebut ke grup internal tanpa tindak lanjut", "score": 2 },
+      { "key": "E", "content": "Mengabaikan saran karena tidak ada keluhan resmi yang masuk", "score": 1 }
+    ]
+  },
+  {
+    "slug": "tkp-054",
+    "subject": "TKP",
+    "topic": "Jejaring Kerja",
+    "difficulty": "SULIT",
+    "content": "Proyek lintas divisi yang Anda ikuti terhambat karena divisi lain belum mengirimkan data pendukung selama tiga hari dari jadwal yang disepakati. Agar kolaborasi tetap harmonis dan target tercapai, sikap Anda adalah...",
+    "explanation": "Jejaring kerja yang efektif mengedepankan komunikasi proaktif, mencari tahu kendala mitra, dan menawarkan bantuan kolaboratif daripada menyalahkan.",
+    "assetPath": null,
+    "options": [
+      { "key": "A", "content": "Menghubungi PIC divisi terkait secara baik-baik untuk menanyakan kendala yang dihadapi dan menawarkan bantuan teknis agar data segera terkirim", "score": 5 },
+      { "key": "B", "content": "Mengirimkan pengingat resmi melalui surel dengan menembuskan pimpinan kedua divisi", "score": 4 },
+      { "key": "C", "content": "Mengerjakan bagian lain terlebih dahulu sambil menunggu data dari divisi tersebut", "score": 3 },
+      { "key": "D", "content": "Melaporkan keterlambatan divisi tersebut dalam rapat evaluasi sebagai penyebab utama kendala", "score": 2 },
+      { "key": "E", "content": "Menghentikan seluruh pekerjaan proyek sampai divisi lain menyerahkan data", "score": 1 }
+    ]
+  },
+  {
+    "slug": "tkp-055",
+    "subject": "TKP",
+    "topic": "Jejaring Kerja",
+    "difficulty": "SEDANG",
+    "content": "Anda baru dimutasi ke unit kerja baru yang seluruh anggotanya sudah bekerja sama bertahun-tahun. Pada rapat pertama, ide yang Anda sampaikan kurang mendapat tanggapan. Langkah Anda selanjutnya adalah...",
+    "explanation": "Membangun jejaring di lingkungan baru membutuhkan kerendahan hati, mendengar aktif, memahami konteks tim, dan berkontribusi nyata secara bertahap.",
+    "assetPath": null,
+    "options": [
+      { "key": "A", "content": "Tetap terbuka, aktif berdiskusi secara informal untuk memahami pola kerja tim, dan menyiapkan data pendukung sebelum kembali mengusulkan ide", "score": 5 },
+      { "key": "B", "content": "Mengikuti alur kerja yang sudah ada terlebih dahulu sambil membangun kedekatan personal", "score": 4 },
+      { "key": "C", "content": "Fokus menyelesaikan tugas individu dengan sebaik mungkin agar kinerja terlihat", "score": 3 },
+      { "key": "D", "content": "Menyampaikan keluhan kepada atasan bahwa tim baru sulit menerima masukan", "score": 2 },
+      { "key": "E", "content": "Berhenti memberikan pendapat pada rapat-rapat berikutnya", "score": 1 }
+    ]
+  },
+  {
+    "slug": "tkp-056",
+    "subject": "TKP",
+    "topic": "Jejaring Kerja",
+    "difficulty": "SEDANG",
+    "content": "Dalam sebuah forum koordinasi antarkementerian, terjadi perbedaan tafsir mengenai kewenangan pelaksanaan program. Sebagai perwakilan instansi, Anda sebaiknya...",
+    "explanation": "Kolaborasi antarinstansi menuntut sikap konstruktif: merujuk pada regulasi resmi, fokus pada tujuan bersama bagi publik, dan menghindari ego sektoral.",
+    "assetPath": null,
+    "options": [
+      { "key": "A", "content": "Mengajak forum merujuk bersama pada dasar hukum yang berlaku serta memetakan pembagian peran yang saling melengkapi demi kelancaran program", "score": 5 },
+      { "key": "B", "content": "Menyampaikan argumen instansi Anda secara tenang dan mengusulkan penjadwalan ulang rapat teknis", "score": 4 },
+      { "key": "C", "content": "Mencatat perbedaan pendapat tersebut untuk dilaporkan kepada pimpinan masing-masing", "score": 3 },
+      { "key": "D", "content": "Mempertahankan kewenangan instansi Anda agar tidak diambil alih pihak lain", "score": 2 },
+      { "key": "E", "content": "Menyerahkan seluruh keputusan kepada instansi lain agar rapat cepat selesai", "score": 1 }
+    ]
+  },
+  {
+    "slug": "tkp-057",
+    "subject": "TKP",
+    "topic": "Jejaring Kerja",
+    "difficulty": "MUDAH",
+    "content": "Seorang rekan kerja dari bidang lain meminta bantuan Anda menjelaskan penggunaan sistem pelaporan baru di sela waktu kerja Anda yang cukup padat. Sikap Anda adalah...",
+    "explanation": "Membantu rekan kerja dengan manajemen waktu yang jelas memperkuat jejaring kerja tanpa mengorbankan tugas utama.",
+    "assetPath": null,
+    "options": [
+      { "key": "A", "content": "Menyambut baik permintaannya dan menyepakati waktu singkat di jam istirahat atau setelah tugas prioritas selesai untuk membantunya", "score": 5 },
+      { "key": "B", "content": "Membagikan panduan tertulis yang Anda miliki terlebih dahulu dan menawarkan diskusi jika masih bingung", "score": 4 },
+      { "key": "C", "content": "Mengarahkannya bertanya kepada tim TI yang mengelola sistem tersebut", "score": 3 },
+      { "key": "D", "content": "Menunda membantu tanpa kepastian waktu karena sedang sibuk", "score": 2 },
+      { "key": "E", "content": "Menolak langsung karena hal itu bukan bagian dari uraian tugas Anda", "score": 1 }
+    ]
+  },
+  {
+    "slug": "tkp-058",
+    "subject": "TKP",
+    "topic": "Jejaring Kerja",
+    "difficulty": "SULIT",
+    "content": "Dua rekan satu tim Anda sedang berselisih paham akibat miskomunikasi pembagian tugas sehingga suasana kerja menjadi kaku dan menghambat penyelesaian laporan bersama. Tindakan Anda sebagai anggota tim adalah...",
+    "explanation": "Menjembatani komunikasi yang buntu secara netral dan memfokuskan kembali pada target tim mencerminkan kematangan jejaring kerja.",
+    "assetPath": null,
+    "options": [
+      { "key": "A", "content": "Mengajak keduanya berdiskusi santai secara terbuka untuk meluruskan miskomunikasi dan menyepakati ulang pembagian tugas yang jelas", "score": 5 },
+      { "key": "B", "content": "Berbicara secara terpisah kepada masing-masing pihak agar mau saling menurunkan ego", "score": 4 },
+      { "key": "C", "content": "Mengambil alih sebagian pekerjaan yang terbengkalai agar laporan tetap selesai", "score": 3 },
+      { "key": "D", "content": "Melaporkan perselisihan tersebut kepada atasan agar segera ditengahi", "score": 2 },
+      { "key": "E", "content": "Menjauh dari keduanya agar tidak ikut terseret dalam konflik", "score": 1 }
+    ]
+  },
+  {
+    "slug": "tkp-059",
+    "subject": "TKP",
+    "topic": "Jejaring Kerja",
+    "difficulty": "SEDANG",
+    "content": "Saat mengikuti pelatihan nasional, Anda bertemu banyak peserta dari berbagai daerah dengan tantangan birokrasi yang beragam. Cara terbaik memanfaatkan kesempatan tersebut adalah...",
+    "explanation": "Pelatihan adalah ruang strategis membangun jejaring profesional dan bertukar praktik baik (best practices) untuk diterapkan di unit kerja.",
+    "assetPath": null,
+    "options": [
+      { "key": "A", "content": "Aktif berdiskusi, bertukar praktik baik penyelesaian masalah, dan menjaga kontak profesional untuk kolaborasi jangka panjang", "score": 5 },
+      { "key": "B", "content": "Berkenalan dengan peserta yang berasal dari instansi serumpun saja", "score": 4 },
+      { "key": "C", "content": "Fokus mencatat materi dari narasumber dan berinteraksi seperlunya saat diskusi kelompok", "score": 3 },
+      { "key": "D", "content": "Hanya berkumpul dengan rekan satu daerah agar lebih nyaman", "score": 2 },
+      { "key": "E", "content": "Segera kembali ke kamar setelah sesi kelas selesai tanpa berinteraksi", "score": 1 }
+    ]
+  },
+  {
+    "slug": "tkp-060",
+    "subject": "TKP",
+    "topic": "Jejaring Kerja",
+    "difficulty": "SEDANG",
+    "content": "Mitra kerja eksternal dari perguruan tinggi menawarkan kerja sama riset kebijakan yang sangat relevan dengan program unit Anda, tetapi keputusan kerja sama berada di tangan pimpinan. Langkah Anda adalah...",
+    "explanation": "Menjembatani peluang kemitraan dengan menyusun ringkasan manfaat yang terstruktur untuk pimpinan mempercepat lahirnya kolaborasi produktif.",
+    "assetPath": null,
+    "options": [
+      { "key": "A", "content": "Menyambut baik tawaran tersebut, menghimpun kerangka konsepnya, dan menyusun telaah ringkas untuk diajukan kepada pimpinan", "score": 5 },
+      { "key": "B", "content": "Meminta pihak perguruan tinggi mengirimkan surat resmi kepada pimpinan unit", "score": 4 },
+      { "key": "C", "content": "Menyampaikan informasi tawaran tersebut secara lisan kepada atasan saat bertemu", "score": 3 },
+      { "key": "D", "content": "Menyarankan mereka menghubungi bagian humas instansi", "score": 2 },
+      { "key": "E", "content": "Menolak secara halus karena belum ada instruksi pimpinan", "score": 1 }
+    ]
+  },
+  {
+    "slug": "tkp-061",
+    "subject": "TKP",
+    "topic": "Sosial Budaya",
+    "difficulty": "SULIT",
+    "content": "Anda ditugaskan memimpin program sosialisasi kesehatan di daerah yang masyarakatnya masih sangat memegang tradisi musyawarah adat dan sebagian ragu terhadap prosedur medis modern. Pendekatan sosial budaya yang paling tepat adalah...",
+    "explanation": "Keberhasilan program publik di masyarakat adat bertumpu pada pelibatan tokoh adat/masyarakat, komunikasi yang menghormati kearifan lokal, dan edukasi yang persuasif.",
+    "assetPath": null,
+    "options": [
+      { "key": "A", "content": "Mendekati tokoh adat dan tokoh masyarakat terlebih dahulu untuk berdialog, menyerap aspirasi lokal, dan menggandeng mereka dalam sosialisasi yang santun", "score": 5 },
+      { "key": "B", "content": "Menjelaskan manfaat medis modern menggunakan bahasa yang sederhana melalui pamflet", "score": 4 },
+      { "key": "C", "content": "Mengadakan penyuluhan di balai desa sesuai jadwal resmi yang sudah ditetapkan", "score": 3 },
+      { "key": "D", "content": "Meminta pemerintah kecamatan mewajibkan warga hadir dalam kegiatan sosialisasi", "score": 2 },
+      { "key": "E", "content": "Menganggap tradisi lokal sebagai penghambat yang harus segera ditinggalkan", "score": 1 }
+    ]
+  },
+  {
+    "slug": "tkp-062",
+    "subject": "TKP",
+    "topic": "Sosial Budaya",
+    "difficulty": "SEDANG",
+    "content": "Di ruang kerja Anda, rekan-rekan berasal dari latar belakang suku dan agama yang beragam. Suatu hari muncul candaan bernuansa stereotip suku tertentu yang membuat salah satu rekan tampak tidak nyaman. Sikap Anda adalah...",
+    "explanation": "Menjaga lingkungan kerja yang inklusif berarti berani menghentikan candaan diskriminatif secara bijak tanpa mempermalukan, serta membangun kesadaran saling menghormati.",
+    "assetPath": null,
+    "options": [
+      { "key": "A", "content": "Mengalihkan pembicaraan dengan sopan lalu mengingatkan rekan-rekan secara baik bahwa candaan berbasis suku dapat menyinggung perasaan dan perlu dihindari", "score": 5 },
+      { "key": "B", "content": "Menghibur rekan yang tampak tidak nyaman setelah suasana mencair", "score": 4 },
+      { "key": "C", "content": "Tidak ikut tertawa dan memilih tetap fokus pada pekerjaan masing-masing", "score": 3 },
+      { "key": "D", "content": "Ikut tersenyum sekadar menjaga keakraban agar tidak dianggap kaku", "score": 2 },
+      { "key": "E", "content": "Menambah candaan serupa agar suasana ruangan makin ramai", "score": 1 }
+    ]
+  },
+  {
+    "slug": "tkp-063",
+    "subject": "TKP",
+    "topic": "Sosial Budaya",
+    "difficulty": "MUDAH",
+    "content": "Saat ditempatkan di daerah baru dengan kebiasaan berbahasa daerah dalam percakapan sehari-hari di kantor, Anda yang belum menguasai bahasa tersebut sebaiknya...",
+    "explanation": "Adaptasi sosial budaya yang baik ditunjukkan dengan kemauan belajar bahasa/budaya setempat sambil tetap menggunakan Bahasa Indonesia dalam komunikasi kerja formal.",
+    "assetPath": null,
+    "options": [
+      { "key": "A", "content": "Menghargai kebiasaan tersebut, mulai mempelajari kosakata dasar bahasa daerah, dan dengan sopan mengajak rekan memakai Bahasa Indonesia saat membahas pekerjaan bersama", "score": 5 },
+      { "key": "B", "content": "Berusaha memahami konteks pembicaraan dan sesekali bertanya artinya kepada rekan", "score": 4 },
+      { "key": "C", "content": "Tetap berkomunikasi menggunakan Bahasa Indonesia dalam setiap kesempatan", "score": 3 },
+      { "key": "D", "content": "Meminta pimpinan melarang penggunaan bahasa daerah di lingkungan kantor", "score": 2 },
+      { "key": "E", "content": "Menghindari berkumpul dengan rekan kerja di luar urusan tugas", "score": 1 }
+    ]
+  },
+  {
+    "slug": "tkp-064",
+    "subject": "TKP",
+    "topic": "Sosial Budaya",
+    "difficulty": "SULIT",
+    "content": "Menjelang hari besar keagamaan salah satu kelompok minoritas di kantor, jadwal rapat evaluasi bulanan bertepatan dengan waktu ibadah penting mereka. Sebagai ketua panitia rapat, keputusan Anda adalah...",
+    "explanation": "Penghormatan terhadap keberagaman beragama diwujudkan melalui penyesuaian jadwal kerja yang inklusif agar semua pegawai dapat beribadah dengan tenang.",
+    "assetPath": null,
+    "options": [
+      { "key": "A", "content": "Menggeser jadwal rapat ke waktu lain yang disepakati bersama agar seluruh rekan dapat menjalankan ibadah dengan khusyuk", "score": 5 },
+      { "key": "B", "content": "Tetap mengadakan rapat dengan memberi izin tidak hadir bagi rekan yang beribadah dan mengirimkan notulensi lengkap", "score": 4 },
+      { "key": "C", "content": "Mempersingkat durasi rapat agar selesai sebelum waktu ibadah dimulai", "score": 3 },
+      { "key": "D", "content": "Menanyakan apakah mereka bersedia menunda ibadah demi menghadiri rapat", "score": 2 },
+      { "key": "E", "content": "Mengabaikan jadwal ibadah karena jumlah peserta dari kelompok tersebut sedikit", "score": 1 }
+    ]
+  },
+  {
+    "slug": "tkp-065",
+    "subject": "TKP",
+    "topic": "Sosial Budaya",
+    "difficulty": "SEDANG",
+    "content": "Ketika terjadi musibah banjir di salah satu kecamatan wilayah kerja instansi Anda, banyak warga mengungsi. Sikap kepedulian sosial yang paling tepat Anda tunjukkan adalah...",
+    "explanation": "Kepedulian sosial ASN diwujudkan melalui aksi nyata membantu warga terdampak, mengoordinasikan bantuan, dan memastikan layanan darurat tetap berjalan.",
+    "assetPath": null,
+    "options": [
+      { "key": "A", "content": "Ikut menggalang bantuan kebutuhan darurat bersama rekan kantor serta membantu memastikan layanan publik dasar bagi pengungsi tetap terpenuhi", "score": 5 },
+      { "key": "B", "content": "Menyisihkan sebagian penghasilan pribadi untuk disalurkan melalui posko resmi", "score": 4 },
+      { "key": "C", "content": "Membagikan informasi posko bantuan resmi di media sosial pribadi", "score": 3 },
+      { "key": "D", "content": "Menunggu instruksi khusus dari pimpinan sebelum melakukan apa pun", "score": 2 },
+      { "key": "E", "content": "Menganggap hal tersebut sepenuhnya menjadi tugas badan penanggulangan bencana", "score": 1 }
+    ]
+  },
+  {
+    "slug": "tkp-066",
+    "subject": "TKP",
+    "topic": "Sosial Budaya",
+    "difficulty": "SEDANG",
+    "content": "Lingkungan tempat tinggal Anda berencana mengadakan kerja bakti membersihkan saluran air pada akhir pekan, sementara Anda memiliki banyak pekerjaan rumah pribadi. Sikap Anda adalah...",
+    "explanation": "Partisipasi sosial dalam gotong royong lingkungan menjaga kerukunan dan kepedulian bersama.",
+    "assetPath": null,
+    "options": [
+      { "key": "A", "content": "Mengatur waktu agar tetap dapat hadir berpartisipasi dalam kerja bakti bersama warga, lalu melanjutkan urusan pribadi setelahnya", "score": 5 },
+      { "key": "B", "content": "Hadir sebentar di awal kegiatan dan menyumbangkan konsumsi bagi warga yang bekerja", "score": 4 },
+      { "key": "C", "content": "Meminta izin kepada ketua RT dan mengirimkan sumbangan minuman", "score": 3 },
+      { "key": "D", "content": "Tidak hadir karena akhir pekan adalah waktu istirahat pribadi", "score": 2 },
+      { "key": "E", "content": "Mengabaikan pengumuman kerja bakti dari pengurus lingkungan", "score": 1 }
+    ]
+  },
+  {
+    "slug": "tkp-067",
+    "subject": "TKP",
+    "topic": "Sosial Budaya",
+    "difficulty": "SULIT",
+    "content": "Dalam sebuah diskusi kebijakan, seorang rekan menyampaikan pendapat yang dipengaruhi latar belakang budaya daerahnya dan berbeda jauh dengan pandangan Anda. Respons yang menunjukkan kecerdasan sosial budaya adalah...",
+    "explanation": "Menghargai perspektif budaya yang berbeda sebagai kekayaan sudut pandang, mendengarkan secara objektif, dan mencari titik temu kebijakan adalah sikap dewasa.",
+    "assetPath": null,
+    "options": [
+      { "key": "A", "content": "Mendengarkan pandangannya secara utuh, memahami konteks budaya yang melatarbelakanginya, lalu mencari titik temu yang paling maslahat", "score": 5 },
+      { "key": "B", "content": "Menghormati pendapatnya sambil menyampaikan sudut pandang Anda secara tenang", "score": 4 },
+      { "key": "C", "content": "Mencatat pendapatnya sebagai salah satu opsi alternatif dalam rapat", "score": 3 },
+      { "key": "D", "content": "Menilai bahwa pendekatan budaya daerah kurang relevan untuk kebijakan modern", "score": 2 },
+      { "key": "E", "content": "Memotong pembicaraannya agar diskusi segera kembali ke pandangan Anda", "score": 1 }
+    ]
+  },
+  {
+    "slug": "tkp-068",
+    "subject": "TKP",
+    "topic": "Adaptasi TIK",
+    "difficulty": "SULIT",
+    "content": "Instansi Anda meluncurkan aplikasi tata naskah dinas elektronik baru untuk menggantikan surat kertas. Beberapa pegawai senior tampak kesulitan menggunakannya dan cenderung kembali mengirim berkas fisik. Sikap Anda adalah...",
+    "explanation": "Adaptasi TIK bukan hanya menguasai sistem untuk diri sendiri, melainkan juga membantu transisi rekan kerja agar digitalisasi berjalan merata dan efektif.",
+    "assetPath": null,
+    "options": [
+      { "key": "A", "content": "Mempelajari aplikasi tersebut hingga mahir, lalu berinisiatif membuat panduan langkah ringkas dan mendampingi rekan senior secara sabar saat memakainya", "score": 5 },
+      { "key": "B", "content": "Menggunakan aplikasi tersebut secara konsisten dan bersedia membantu jika ada rekan yang bertanya", "score": 4 },
+      { "key": "C", "content": "Mengikuti pelatihan resmi dan menggunakan aplikasi untuk seluruh tugas pribadi", "score": 3 },
+      { "key": "D", "content": "Tetap melayani berkas fisik dari rekan senior agar tidak terjadi perdebatan", "score": 2 },
+      { "key": "E", "content": "Mengeluhkan lambatnya adaptasi rekan senior di grup percakapan kantor", "score": 1 }
+    ]
+  },
+  {
+    "slug": "tkp-069",
+    "subject": "TKP",
+    "topic": "Adaptasi TIK",
+    "difficulty": "SULIT",
+    "content": "Anda menerima surel yang mengatasnamakan admin TI pusat meminta Anda mengklik tautan dan memasukkan ulang kata sandi akun portal kepegawaian dalam waktu 2 jam agar akun tidak diblokir. Tindakan yang tepat adalah...",
+    "explanation": "Surel mendesak yang meminta kata sandi melalui tautan eksternal adalah indikasi kuat phishing. Verifikasi lewat kanal resmi dan laporkan ke tim keamanan informasi.",
+    "assetPath": null,
+    "options": [
+      { "key": "A", "content": "Tidak mengklik tautan, memeriksa alamat pengirim, mengonfirmasi ke unit TI melalui kanal resmi, dan melaporkan dugaan phishing tersebut", "score": 5 },
+      { "key": "B", "content": "Menghapus surel tersebut dan membuka portal kepegawaian langsung melalui peramban resmi", "score": 4 },
+      { "key": "C", "content": "Bertanya kepada rekan satu ruangan apakah mereka menerima surel serupa", "score": 3 },
+      { "key": "D", "content": "Mengklik tautan tersebut untuk melihat tampilan halamannya terlebih dahulu", "score": 2 },
+      { "key": "E", "content": "Segera memasukkan kata sandi karena khawatir akun terblokir", "score": 1 }
+    ]
+  },
+  {
+    "slug": "tkp-070",
+    "subject": "TKP",
+    "topic": "Adaptasi TIK",
+    "difficulty": "SEDANG",
+    "content": "Dalam rapat daring lintas daerah, koneksi internet Anda tiba-tiba tidak stabil saat giliran Anda mempresentasikan laporan kinerja. Langkah antisipatif dan solutif yang paling tepat adalah...",
+    "explanation": "Kesiapan cadangan teknis (tethering, mematikan video sementara, berbagi salinan salindia ke moderator) menjaga kelancaran rapat profesional.",
+    "assetPath": null,
+    "options": [
+      { "key": "A", "content": "Segera beralih ke jaringan cadangan, menonaktifkan kamera sementara demi kestabilan audio, dan mengirimkan berkas presentasi ke moderator agar bisa dibantu tayangkan", "score": 5 },
+      { "key": "B", "content": "Mematikan kamera dan melanjutkan presentasi melalui audio saja", "score": 4 },
+      { "key": "C", "content": "Meminta izin moderator menunda giliran presentasi beberapa menit sambil memperbaiki jaringan", "score": 3 },
+      { "key": "D", "content": "Terus berbicara meski suara terputus-putus hingga selesai", "score": 2 },
+      { "key": "E", "content": "Keluar dari ruang rapat daring tanpa memberi kabar", "score": 1 }
+    ]
+  },
+  {
+    "slug": "tkp-071",
+    "subject": "TKP",
+    "topic": "Adaptasi TIK",
+    "difficulty": "SEDANG",
+    "content": "Unit Anda masih merekap data pelayanan harian menggunakan banyak file spreadsheet terpisah yang sering menimbulkan kesalahan salin-tempel. Inisiatif pemanfaatan TIK yang paling tepat adalah...",
+    "explanation": "Mengoptimalkan alat kolaborasi/formulir terpusat yang aman dan terstandar mengurangi human error dan mempercepat pelaporan.",
+    "assetPath": null,
+    "options": [
+      { "key": "A", "content": "Merancang templat basis data/spreadsheet terpusat dengan validasi input otomatis serta mengusulkannya kepada pimpinan unit", "score": 5 },
+      { "key": "B", "content": "Menyamakan format kolom di semua file agar lebih mudah digabungkan tiap akhir pekan", "score": 4 },
+      { "key": "C", "content": "Memeriksa ulang hasil salin-tempel secara manual setiap sore", "score": 3 },
+      { "key": "D", "content": "Tetap menggunakan cara lama karena seluruh tim sudah terbiasa", "score": 2 },
+      { "key": "E", "content": "Meminta bagian TI membuat aplikasi baru tanpa menjelaskan kebutuhan alur kerja", "score": 1 }
+    ]
+  },
+  {
+    "slug": "tkp-072",
+    "subject": "TKP",
+    "topic": "Adaptasi TIK",
+    "difficulty": "MUDAH",
+    "content": "Saat bekerja dengan perangkat komputer kantor yang digunakan bergantian, kebiasaan keamanan digital yang wajib Anda terapkan adalah...",
+    "explanation": "Mengunci layar saat meninggalkan meja, keluar (logout) dari akun pribadi/dinas, dan tidak menyimpan kata sandi di peramban publik melindungi data instansi.",
+    "assetPath": null,
+    "options": [
+      { "key": "A", "content": "Selalu keluar (logout) dari seluruh akun dinas, tidak menyimpan kata sandi di peramban, dan menghapus berkas pribadi sementara setelah selesai", "score": 5 },
+      { "key": "B", "content": "Menutup jendela peramban setelah selesai menggunakan komputer", "score": 4 },
+      { "key": "C", "content": "Mengunci layar komputer saat meninggalkan meja sebentar", "score": 3 },
+      { "key": "D", "content": "Membiarkan akun tetap masuk agar besok lebih cepat bekerja", "score": 2 },
+      { "key": "E", "content": "Menuliskan kata sandi di catatan tempel pada monitor", "score": 1 }
+    ]
+  },
+  {
+    "slug": "tkp-073",
+    "subject": "TKP",
+    "topic": "Adaptasi TIK",
+    "difficulty": "SULIT",
+    "content": "Banyak pegawai di unit Anda mulai memanfaatkan kecerdasan buatan generatif (AI) untuk membantu menyusun draf surat dan ringkasan laporan. Sikap bijak dalam pemanfaatan teknologi ini di lingkungan pemerintahan adalah...",
+    "explanation": "Pemanfaatan AI harus menjaga kerahasiaan data negara/pribadi (tidak mengunggah dokumen rahasia ke layanan publik) dan tetap melakukan verifikasi fakta serta penyuntingan manual.",
+    "assetPath": null,
+    "options": [
+      { "key": "A", "content": "Memanfaatkannya hanya untuk draf non-rahasia tanpa mengunggah data sensitif/pribadi warga, serta selalu memverifikasi akurasi dan kaidah bahasanya", "score": 5 },
+      { "key": "B", "content": "Menggunakannya sebagai alat bantu penyusunan kerangka tulisan lalu menyunting seluruh isinya secara manual", "score": 4 },
+      { "key": "C", "content": "Menghindari penggunaannya sama sekali sampai ada surat edaran resmi", "score": 3 },
+      { "key": "D", "content": "Menggunakan hasil keluaran AI langsung sebagai surat resmi tanpa dibaca ulang", "score": 2 },
+      { "key": "E", "content": "Mengunggah data kependudukan warga agar AI dapat membuatkan analisis cepat", "score": 1 }
+    ]
+  },
+  {
+    "slug": "tkp-074",
+    "subject": "TKP",
+    "topic": "Adaptasi TIK",
+    "difficulty": "SEDANG",
+    "content": "Aplikasi layanan publik yang baru dirilis mengalami bug sehingga tombol kirim formulir tidak berfungsi pada ponsel layar kecil. Sebagai anggota tim pengelola layanan, tindakan Anda adalah...",
+    "explanation": "Mendokumentasikan temuan bug secara rinci (perangkat, langkah reproduksi, tangkapan layar) dan segera meneruskannya ke tim pengembang mempercepat perbaikan.",
+    "assetPath": null,
+    "options": [
+      { "key": "A", "content": "Mendokumentasikan detail kendala beserta tangkapan layarnya untuk segera dilaporkan ke tim pengembang, sekaligus memberi tahu warga alternatif akses melalui peramban desktop", "score": 5 },
+      { "key": "B", "content": "Melaporkan kendala tersebut kepada tim pengembang agar segera diperbaiki", "score": 4 },
+      { "key": "C", "content": "Menyarankan warga yang mengeluh untuk membuka aplikasi melalui komputer", "score": 3 },
+      { "key": "D", "content": "Menunggu laporan serupa dari lebih banyak pengguna sebelum meneruskannya", "score": 2 },
+      { "key": "E", "content": "Menyampaikan bahwa kesalahan ada pada jenis ponsel pengguna", "score": 1 }
+    ]
+  },
+  {
+    "slug": "tkp-075",
+    "subject": "TKP",
+    "topic": "Adaptasi TIK",
+    "difficulty": "SEDANG",
+    "content": "Pimpinan meminta laporan visualisasi tren pengaduan masyarakat dalam waktu singkat. Anda belum pernah menggunakan perangkat lunak dasbor interaktif yang disarankan pimpinan. Sikap Anda adalah...",
+    "explanation": "Semangat belajar teknologi baru secara cepat untuk menjawab kebutuhan kerja tanpa menyerah mencerminkan adaptabilitas TIK yang tinggi.",
+    "assetPath": null,
+    "options": [
+      { "key": "A", "content": "Segera mempelajari fitur dasar perangkat lunak tersebut melalui tutorial resmi, mencoba menerapkannya pada data yang ada, dan berkonsultasi singkat jika menemui hambatan", "score": 5 },
+      { "key": "B", "content": "Meminta bantuan rekan yang menguasai perangkat lunak itu untuk mengajari langkah intinya", "score": 4 },
+      { "key": "C", "content": "Membuat grafik menggunakan aplikasi pengolah angka yang sudah dikuasai sambil perlahan belajar aplikasi baru", "score": 3 },
+      { "key": "D", "content": "Menyerahkan data mentah dalam bentuk tabel saja karena belum bisa membuat dasbor", "score": 2 },
+      { "key": "E", "content": "Menolak tugas tersebut dengan alasan tidak pernah mendapat pelatihan khusus", "score": 1 }
+    ]
+  },
+  {
+    "slug": "tkp-076",
+    "subject": "TKP",
+    "topic": "Profesionalisme",
+    "difficulty": "SULIT",
+    "content": "Anda mendapat tugas mendadak dari atasan untuk menyiapkan bahan paparan penting esok pagi, sementara Anda sudah menjadwalkan waktu makan malam perayaan keluarga. Sikap profesional yang paling tepat adalah...",
+    "explanation": "Profesionalisme menuntut tanggung jawab penuh pada tugas prioritas organisasi sambil tetap berkomunikasi dengan baik kepada keluarga.",
+    "assetPath": null,
+    "options": [
+      { "key": "A", "content": "Memastikan bahan paparan diselesaikan dengan kualitas terbaik sesuai tenggat, dan mengomunikasikan situasi kerja kepada keluarga untuk menjadwalkan ulang perayaan", "score": 5 },
+      { "key": "B", "content": "Menyelesaikan kerangka utama paparan terlebih dahulu, menghadiri acara keluarga sebentar, lalu menuntaskannya malam hari", "score": 4 },
+      { "key": "C", "content": "Meminta perpanjangan waktu kepada atasan hingga besok siang jika memungkinkan", "score": 3 },
+      { "key": "D", "content": "Mengerjakan bahan paparan seadanya agar tetap bisa menghadiri acara keluarga tepat waktu", "score": 2 },
+      { "key": "E", "content": "Menolak tugas mendadak tersebut karena di luar jam kerja reguler", "score": 1 }
+    ]
+  },
+  {
+    "slug": "tkp-077",
+    "subject": "TKP",
+    "topic": "Profesionalisme",
+    "difficulty": "SEDANG",
+    "content": "Anda menyadari telah membuat kekeliruan perhitungan pada dokumen analisis yang sudah dibagikan ke dalam folder rapat tim. Rapat baru akan dimulai satu jam lagi. Tindakan Anda adalah...",
+    "explanation": "Mengakui kesalahan dengan cepat, segera memperbaikinya sebelum rapat dimulai, dan menginformasikan pembaruan menunjukkan tanggung jawab profesional.",
+    "assetPath": null,
+    "options": [
+      { "key": "A", "content": "Segera memperbaiki perhitungan tersebut, mengunggah versi revisi sebelum rapat dimulai, dan memberi tahu atasan serta tim atas kekeliruan yang telah dikoreksi", "score": 5 },
+      { "key": "B", "content": "Mengganti file di folder dengan versi perbaikan dan menjelaskan perubahannya saat rapat berlangsung", "score": 4 },
+      { "key": "C", "content": "Menyampaikan koreksi secara lisan saat giliran Anda berbicara di rapat", "score": 3 },
+      { "key": "D", "content": "Membiarkan saja kecuali ada peserta rapat yang menyadarinya", "score": 2 },
+      { "key": "E", "content": "Menyalahkan sumber data awal atas kekeliruan perhitungan tersebut", "score": 1 }
+    ]
+  },
+  {
+    "slug": "tkp-078",
+    "subject": "TKP",
+    "topic": "Profesionalisme",
+    "difficulty": "SEDANG",
+    "content": "Atasan memberikan kritik cukup tajam terhadap draf kebijakan yang Anda susun karena dianggap belum menyentuh akar masalah lapangan. Sikap profesional Anda adalah...",
+    "explanation": "Keterbukaan terhadap kritik konstruktif dan komitmen memperbaiki kualitas kerja adalah ciri profesionalisme.",
+    "assetPath": null,
+    "options": [
+      { "key": "A", "content": "Menerima masukan dengan lapang dada, mencatat poin perbaikan yang diperlukan, dan segera melakukan pendalaman data lapangan untuk menyempurnakan draf", "score": 5 },
+      { "key": "B", "content": "Menanyakan bagian spesifik yang perlu diperbaiki agar revisi sesuai harapan atasan", "score": 4 },
+      { "key": "C", "content": "Memperbaiki draf sesuai arahan tanpa banyak berkomentar", "score": 3 },
+      { "key": "D", "content": "Membela diri bahwa draf tersebut sudah dibuat dengan waktu yang sangat singkat", "score": 2 },
+      { "key": "E", "content": "Merasa tersinggung dan kehilangan semangat untuk merevisi dokumen", "score": 1 }
+    ]
+  },
+  {
+    "slug": "tkp-079",
+    "subject": "TKP",
+    "topic": "Profesionalisme",
+    "difficulty": "MUDAH",
+    "content": "Ketika pekerjaan harian Anda selesai lebih awal dari perkiraan sebelum jam pulang kantor, hal yang paling profesional untuk dilakukan adalah...",
+    "explanation": "Memanfaatkan waktu produktif untuk memeriksa kualitas pekerjaan, membantu rekan, atau merencanakan agenda esok hari mencerminkan etos kerja tinggi.",
+    "assetPath": null,
+    "options": [
+      { "key": "A", "content": "Memeriksa kembali ketelitian hasil kerja, merapikan arsip tugas, serta menawarkan bantuan kepada rekan tim yang masih memiliki beban kerja tinggi", "score": 5 },
+      { "key": "B", "content": "Menyiapkan daftar prioritas pekerjaan untuk keesokan harinya", "score": 4 },
+      { "key": "C", "content": "Membaca artikel atau regulasi terkait bidang tugas untuk menambah wawasan", "score": 3 },
+      { "key": "D", "content": "Bersantai membuka media sosial sambil menunggu jam pulang", "score": 2 },
+      { "key": "E", "content": "Pulang lebih awal tanpa sepengetahuan atasan", "score": 1 }
+    ]
+  },
+  {
+    "slug": "tkp-080",
+    "subject": "TKP",
+    "topic": "Profesionalisme",
+    "difficulty": "SULIT",
+    "content": "Anda diminta menjadi panitia pengadaan barang, padahal salah satu peserta lelang adalah perusahaan milik sepupu Anda yang sangat akrab dengan Anda sejak kecil. Sikap profesional Anda adalah...",
+    "explanation": "Menjaga objektivitas dan mencegah benturan kepentingan dengan menyatakan potensi konflik kepentingan secara terbuka dan mengundurkan diri dari proses penilaian adalah standar etika tertinggi.",
+    "assetPath": null,
+    "options": [
+      { "key": "A", "content": "Melaporkan adanya hubungan kekerabatan tersebut secara tertulis kepada pimpinan dan mengundurkan diri dari tim evaluasi pengadaan demi menjaga objektivitas", "score": 5 },
+      { "key": "B", "content": "Tetap berada di kepanitiaan namun tidak ikut menilai dokumen penawaran perusahaan sepupu Anda", "score": 4 },
+      { "key": "C", "content": "Menilai seluruh peserta secara objektif tanpa memberi tahu siapa pun tentang hubungan kekerabatan itu", "score": 3 },
+      { "key": "D", "content": "Memberi tahu sepupu Anda syarat-syarat agar penawarannya tidak gugur administrasi", "score": 2 },
+      { "key": "E", "content": "Membantu memenangkan perusahaan sepupu Anda selama harganya masih wajar", "score": 1 }
+    ]
+  },
+  {
+    "slug": "tkp-081",
+    "subject": "TKP",
+    "topic": "Profesionalisme",
+    "difficulty": "SEDANG",
+    "content": "Dalam satu pekan Anda menerima tiga penugasan sekaligus dengan tenggat waktu yang hampir bersamaan. Cara kerja profesional untuk menghadapinya adalah...",
+    "explanation": "Manajemen prioritas berdasarkan urgensi dan dampak, komunikasi estimasi realistis kepada atasan, dan eksekusi terstruktur mencegah keterlambatan.",
+    "assetPath": null,
+    "options": [
+      { "key": "A", "content": "Memetakan skala prioritas berdasarkan urgensi dan dampak, menyusun jadwal pengerjaan terukur, serta mengonfirmasi urutan prioritas kepada atasan", "score": 5 },
+      { "key": "B", "content": "Mengerjakan tugas yang paling cepat selesai terlebih dahulu agar daftar pekerjaan berkurang", "score": 4 },
+      { "key": "C", "content": "Mengerjakan ketiga tugas secara bergantian setiap beberapa jam", "score": 3 },
+      { "key": "D", "content": "Mengeluh kepada rekan kerja bahwa beban kerja terlalu menumpuk", "score": 2 },
+      { "key": "E", "content": "Menunda semuanya karena bingung harus memulai dari mana", "score": 1 }
+    ]
+  },
+  {
+    "slug": "tkp-082",
+    "subject": "TKP",
+    "topic": "Profesionalisme",
+    "difficulty": "SEDANG",
+    "content": "Anda menemukan informasi rahasia terkait hasil seleksi atau mutasi pegawai yang belum diumumkan secara resmi karena Anda bertugas mengelola berkas tersebut. Sikap Anda adalah...",
+    "explanation": "Menjaga kerahasiaan informasi jabatan adalah kewajiban kode etik ASN yang mutlak.",
+    "assetPath": null,
+    "options": [
+      { "key": "A", "content": "Menjaga kerahasiaan data tersebut sepenuhnya hingga diumumkan resmi oleh pejabat berwenang", "score": 5 },
+      { "key": "B", "content": "Menyimpan berkas di tempat aman dan hanya membahasnya dengan tim pengelola yang berwenang", "score": 4 },
+      { "key": "C", "content": "Memberi petunjuk umum kepada rekan dekat tanpa menyebut nama", "score": 3 },
+      { "key": "D", "content": "Membocorkan hasilnya kepada sahabat dekat dengan pesan agar tidak disebarkan", "score": 2 },
+      { "key": "E", "content": "Membahas isi dokumen tersebut di grup percakapan tidak resmi", "score": 1 }
+    ]
+  },
+  {
+    "slug": "tkp-083",
+    "subject": "TKP",
+    "topic": "Profesionalisme",
+    "difficulty": "SULIT",
+    "content": "Standar Operasional Prosedur (SOP) di unit Anda sudah tidak diperbarui selama lima tahun sehingga beberapa tahapannya terasa menghambat kecepatan layanan digital saat ini. Tindakan profesional Anda adalah...",
+    "explanation": "Selama SOP belum diubah, aturan tetap ditaati, namun pegawai profesional berinisiatif menyusun usulan pembaruan SOP berbasis evaluasi nyata.",
+    "assetPath": null,
+    "options": [
+      { "key": "A", "content": "Tetap mematuhi SOP yang berlaku sembari menyusun kajian usulan pembaruan SOP yang lebih ringkas dan relevan untuk diajukan kepada pimpinan", "score": 5 },
+      { "key": "B", "content": "Menyampaikan masukan dalam rapat evaluasi unit bahwa SOP lama perlu segera direvisi", "score": 4 },
+      { "key": "C", "content": "Mengikuti SOP lama sepenuhnya sambil menunggu kebijakan baru dari pusat", "score": 3 },
+      { "key": "D", "content": "Memotong sendiri tahapan SOP yang dianggap tidak perlu tanpa persetujuan", "score": 2 },
+      { "key": "E", "content": "Mengabaikan SOP karena merasa sudah ketinggalan zaman", "score": 1 }
+    ]
+  },
+  {
+    "slug": "tkp-084",
+    "subject": "TKP",
+    "topic": "Anti Radikalisme",
+    "difficulty": "SULIT",
+    "content": "Seorang rekan kerja sering membagikan artikel di grup kantor yang isinya merendahkan dasar negara Pancasila dan mengajak rekan lain untuk tidak mematuhi aturan pemerintah yang sah. Sikap tegas dan bijak Anda adalah...",
+    "explanation": "ASN wajib setia pada Pancasila, UUD 1945, dan NKRI. Menolak paham anti-Pancasila, mengingatkan secara santun dengan aturan netralitas/ideologi, dan melaporkan kepada pimpinan/pembina kepegawaian jika berlanjut adalah langkah tepat.",
+    "assetPath": null,
+    "options": [
+      { "key": "A", "content": "Tidak ikut menyebarkan, mengingatkan dengan santun bahwa grup kerja harus bebas dari konten anti-Pancasila, serta melaporkan kepada atasan atau tim pembina ideologi jika tetap berulang", "score": 5 },
+      { "key": "B", "content": "Menegur rekan tersebut secara pribadi agar tidak membagikan konten bermuatan anti-Pancasila di grup kantor", "score": 4 },
+      { "key": "C", "content": "Menyampaikan di grup bahwa grup kantor hanya untuk pembahasan pekerjaan resmi", "score": 3 },
+      { "key": "D", "content": "Keluar dari grup percakapan kantor tanpa memberi penjelasan", "score": 2 },
+      { "key": "E", "content": "Mendiamkan saja karena menganggap itu bagian dari kebebasan berpendapat pribadi", "score": 1 }
+    ]
+  },
+  {
+    "slug": "tkp-085",
+    "subject": "TKP",
+    "topic": "Anti Radikalisme",
+    "difficulty": "SEDANG",
+    "content": "Anda melihat seorang pegawai baru mulai bersikap eksklusif, menolak bekerja sama dengan rekan berbeda keyakinan, dan kerap melontarkan ujaran kebencian terhadap kelompok lain. Langkah pencegahan yang tepat adalah...",
+    "explanation": "Pendekatan dialogis yang merangkul, penegasan nilai toleransi ASN, dan koordinasi dengan pembina kepegawaian mencegah radikalisme berkembang di lingkungan kerja.",
+    "assetPath": null,
+    "options": [
+      { "key": "A", "content": "Mengajak berdialog secara persuasif tentang nilai toleransi dan tugas ASN sebagai perekat bangsa, serta berkoordinasi dengan atasan untuk pembinaan lebih lanjut", "score": 5 },
+      { "key": "B", "content": "Melaporkan perilaku eksklusif dan ujaran kebencian tersebut kepada atasan langsung", "score": 4 },
+      { "key": "C", "content": "Mengingatkannya agar tetap bersikap profesional terhadap seluruh rekan kerja", "score": 3 },
+      { "key": "D", "content": "Menjauhinya dan membiarkan rekan lain menghadapi sendiri", "score": 2 },
+      { "key": "E", "content": "Membalas sikapnya dengan mengucilkannya dari kegiatan kantor", "score": 1 }
+    ]
+  },
+  {
+    "slug": "tkp-086",
+    "subject": "TKP",
+    "topic": "Anti Radikalisme",
+    "difficulty": "SULIT",
+    "content": "Di media sosial pribadi, Anda melihat unggahan provokatif yang menyerukan aksi kekerasan untuk memaksakan kehendak perubahan sistem negara. Sebagai ASN dan warga negara yang sadar hukum, sikap Anda adalah...",
+    "explanation": "Menolak kekerasan dan ekstremisme, tidak menyebarkan ulang konten provokatif, serta melaporkannya melalui kanal pelaporan resmi platform/pihak berwenang membantu memutus rantai radikalisme.",
+    "assetPath": null,
+    "options": [
+      { "key": "A", "content": "Tidak menyebarkan ulang, melaporkan akun atau unggahan tersebut melalui fitur pelaporan platform serta kanal pengaduan konten radikal resmi", "score": 5 },
+      { "key": "B", "content": "Melaporkan unggahan tersebut melalui fitur pelaporan di media sosial", "score": 4 },
+      { "key": "C", "content": "Melewati unggahan tersebut tanpa memberikan komentar atau suka", "score": 3 },
+      { "key": "D", "content": "Berdebat panjang di kolom komentar sehingga unggahan makin ramai", "score": 2 },
+      { "key": "E", "content": "Membagikan unggahan itu ke teman-teman untuk sekadar bahan gosip", "score": 1 }
+    ]
+  },
+  {
+    "slug": "tkp-087",
+    "subject": "TKP",
+    "topic": "Anti Radikalisme",
+    "difficulty": "MUDAH",
+    "content": "Instansi Anda menyelenggarakan pembinaan wawasan kebangsaan dan moderasi beragama bagi seluruh pegawai. Sikap Anda terhadap kegiatan tersebut adalah...",
+    "explanation": "Mengikuti pembinaan dengan antusias dan menerapkan nilai moderasi dalam keseharian memperkuat ketahanan ideologi di birokrasi.",
+    "assetPath": null,
+    "options": [
+      { "key": "A", "content": "Mengikuti kegiatan dengan aktif dan antusias serta mengimplementasikan nilai moderasi dan toleransi dalam lingkungan kerja", "score": 5 },
+      { "key": "B", "content": "Hadir tepat waktu dan menyimak seluruh materi hingga acara selesai", "score": 4 },
+      { "key": "C", "content": "Mengikuti kegiatan sebagai bentuk pemenuhan kewajiban absensi pegawai", "score": 3 },
+      { "key": "D", "content": "Hadir hanya saat sesi pembukaan lalu kembali ke ruang kerja", "score": 2 },
+      { "key": "E", "content": "Mencari alasan izin karena merasa materi tersebut sudah sering diulang", "score": 1 }
+    ]
+  },
+  {
+    "slug": "tkp-088",
+    "subject": "TKP",
+    "topic": "Anti Radikalisme",
+    "difficulty": "SEDANG",
+    "content": "Seorang warga yang Anda kenal mengajak Anda mengikuti kajian tertutup yang materinya ternyata menyalahkan sistem demokrasi Pancasila dan mendorong penolakan terhadap simbol-simbol negara. Sikap Anda adalah...",
+    "explanation": "Menolak ajakan kelompok berpaham radikal secara tegas namun santun, serta waspada terhadap penyebaran paham yang bertentangan dengan konstitusi.",
+    "assetPath": null,
+    "options": [
+      { "key": "A", "content": "Menolak dengan tegas dan santun untuk terlibat lebih lanjut, serta mengingatkan secara baik bahwa sebagai warga negara kita terikat pada Pancasila dan konstitusi yang sah", "score": 5 },
+      { "key": "B", "content": "Mengundurkan diri dari pertemuan tersebut dan memutus keikutsertaan", "score": 4 },
+      { "key": "C", "content": "Diam saja saat pertemuan berlangsung lalu tidak datang lagi di lain waktu", "score": 3 },
+      { "key": "D", "content": "Tetap hadir sesekali demi menjaga hubungan pertemanan", "score": 2 },
+      { "key": "E", "content": "Mengajak rekan kantor lain ikut hadir untuk mendengar materinya", "score": 1 }
+    ]
+  },
+  {
+    "slug": "tkp-089",
+    "subject": "TKP",
+    "topic": "Anti Radikalisme",
+    "difficulty": "SULIT",
+    "content": "Sebagai pengelola buletin internal instansi, Anda menerima kiriman tulisan opini dari salah satu pegawai yang isinya menyudutkan kelompok agama tertentu dengan narasi intoleran. Keputusan Anda adalah...",
+    "explanation": "Media internal instansi harus menjaga persatuan, moderasi, dan etika publik. Menolak naskah intoleran dan mengomunikasikan pedoman editorial secara profesional adalah sikap tepat.",
+    "assetPath": null,
+    "options": [
+      { "key": "A", "content": "Menolak penayangan tulisan tersebut dan menjelaskan kepada penulisnya pedoman editorial instansi yang menjunjung tinggi toleransi serta persatuan bangsa", "score": 5 },
+      { "key": "B", "content": "Menolak naskah tersebut secara tertulis karena tidak sesuai dengan kebijakan redaksi", "score": 4 },
+      { "key": "C", "content": "Meminta penulis mengganti topik tulisan menjadi pembahasan teknis pekerjaan", "score": 3 },
+      { "key": "D", "content": "Memuat tulisan tersebut setelah menghapus beberapa kalimat yang paling keras", "score": 2 },
+      { "key": "E", "content": "Menerbitkan apa adanya sebagai bentuk kebebasan berekspresi penulis", "score": 1 }
+    ]
+  },
+  {
+    "slug": "tkp-090",
+    "subject": "TKP",
+    "topic": "Anti Radikalisme",
+    "difficulty": "SEDANG",
+    "content": "Ketika muncul isu bernuansa SARA yang belum jelas kebenarannya menjelang pemilihan kepala daerah di wilayah Anda, peran terbaik yang dapat Anda lakukan di lingkungan kerja dan sekitar adalah...",
+    "explanation": "Menjaga netralitas ASN, memverifikasi fakta, dan mengajak lingkungan sekitar untuk tidak terprovokasi isu SARA meredam potensi konflik sosial.",
+    "assetPath": null,
+    "options": [
+      { "key": "A", "content": "Menjaga netralitas, memeriksa fakta dari sumber resmi, dan mengajak rekan kerja serta warga sekitar untuk tetap tenang dan tidak terprovokasi isu SARA", "score": 5 },
+      { "key": "B", "content": "Tidak ikut menyebarkan isu tersebut dan tetap fokus bekerja secara netral", "score": 4 },
+      { "key": "C", "content": "Memantau perkembangan berita dari media arus utama tanpa berkomentar", "score": 3 },
+      { "key": "D", "content": "Membahas isu tersebut secara spekulatif bersama rekan saat jam istirahat", "score": 2 },
+      { "key": "E", "content": "Meneruskan pesan berantai tersebut ke grup keluarga untuk berjaga-jaga", "score": 1 }
+    ]
+  }
+]

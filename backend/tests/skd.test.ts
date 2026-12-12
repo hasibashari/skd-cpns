@@ -88,7 +88,7 @@ describe('SKD CPNS 2026 Modular Backend Unit & Integration Suite', () => {
     }
   });
 
-  it('seed is idempotent and contains full 110 SKD 2026 questions with required new subtopics', async () => {
+  it('seed is idempotent and contains full 220 SKD 2026 questions with required new subtopics', async () => {
     const firstCount = (await db.query<{ c: number }>(`SELECT COUNT(*)::int AS c FROM questions`)).rows[0].c;
     const firstOptCount = (await db.query<{ c: number }>(`SELECT COUNT(*)::int AS c FROM options`)).rows[0].c;
     const firstPkgCount = (await db.query<{ c: number }>(`SELECT COUNT(*)::int AS c FROM packages`)).rows[0].c;
@@ -99,10 +99,11 @@ describe('SKD CPNS 2026 Modular Backend Unit & Integration Suite', () => {
     const secondOptCount = (await db.query<{ c: number }>(`SELECT COUNT(*)::int AS c FROM options`)).rows[0].c;
     const secondPkgCount = (await db.query<{ c: number }>(`SELECT COUNT(*)::int AS c FROM packages`)).rows[0].c;
 
-    assert.equal(firstCount, 110);
-    assert.equal(secondCount, 110);
-    assert.equal(firstOptCount, 550);
-    assert.equal(secondOptCount, 550);
+    assert.equal(firstCount, 220);
+    assert.equal(secondCount, 220);
+    assert.equal(firstOptCount, 1100);
+    assert.equal(secondOptCount, 1100);
+    assert.equal(firstPkgCount, 5);
     assert.equal(firstPkgCount, secondPkgCount);
 
     const bySubject = (
@@ -111,7 +112,7 @@ describe('SKD CPNS 2026 Modular Backend Unit & Integration Suite', () => {
       )
     ).rows;
     const map = Object.fromEntries(bySubject.map((r) => [r.subject, r.c]));
-    assert.deepEqual(map, { TWK: 30, TIU: 35, TKP: 45 });
+    assert.deepEqual(map, { TWK: 60, TIU: 70, TKP: 90 });
 
     const requiredTopics = [
       'Empat Konsensus Kebangsaan',

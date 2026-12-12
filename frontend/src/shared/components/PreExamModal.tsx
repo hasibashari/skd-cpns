@@ -95,7 +95,7 @@ export function PreExamModal({
       closeDisabled={starting}
       desktopMaxWidthClass="sm:max-w-lg"
       footer={
-        <div className="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-2">
+        <div className="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-2.5">
           <Button
             variant="secondary"
             size="md"
@@ -121,11 +121,7 @@ export function PreExamModal({
     >
       {target && (
         <div className="space-y-4">
-          <p className="text-[14px] leading-[22px] text-on-surface-variant">
-            {target.description}
-          </p>
-
-          <div className="grid grid-cols-2 gap-4 py-3.5 border-y border-outline">
+          <div className="grid grid-cols-2 gap-3 rounded-lg border border-outline bg-canvas px-4 py-3">
             <div className="flex items-start gap-2.5">
               <FileText
                 className={`w-4 h-4 shrink-0 mt-0.5 ${isPractice ? 'text-practice' : 'text-primary'}`}
@@ -134,12 +130,7 @@ export function PreExamModal({
               <div>
                 <p className="text-[12px] font-medium text-on-surface-variant">Jumlah Soal</p>
                 <p className="text-[14px] font-mono font-semibold text-on-surface tabular-nums">
-                  {effectiveQuestionCount} soal{' '}
-                  {isPractice && (
-                    <span className="font-sans font-normal text-[12px] text-on-surface-variant">
-                      ({shuffle ? 'acak' : 'urut'})
-                    </span>
-                  )}
+                  {effectiveQuestionCount} soal
                 </p>
               </div>
             </div>
@@ -152,7 +143,7 @@ export function PreExamModal({
               <div>
                 <p className="text-[12px] font-medium text-on-surface-variant">Durasi</p>
                 <p className="text-[14px] font-mono font-semibold text-on-surface tabular-nums">
-                  {durationMinutes !== null ? `${durationMinutes} menit` : 'Tanpa batas waktu'}
+                  {durationMinutes !== null ? `${durationMinutes} menit` : 'Tanpa batas'}
                 </p>
               </div>
             </div>

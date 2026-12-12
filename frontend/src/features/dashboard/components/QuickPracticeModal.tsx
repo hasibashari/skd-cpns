@@ -142,7 +142,7 @@ export function QuickPracticeModal({
       closeDisabled={starting}
       desktopMaxWidthClass="sm:max-w-xl"
       footer={
-        <div className="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-2">
+        <div className="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-2.5">
           <Button
             variant="secondary"
             size="md"
@@ -171,39 +171,20 @@ export function QuickPracticeModal({
     >
       {subject && (
         <div className="space-y-4">
-          {/* Live Summary Strip */}
-          <div className="grid grid-cols-2 gap-4 py-3 border-y border-outline">
-            <div className="flex items-start gap-2.5">
-              <FileText className="w-4 h-4 text-practice shrink-0 mt-0.5" aria-hidden="true" />
-              <div>
-                <p className="text-[12px] font-medium text-on-surface-variant">Sesi Latihan</p>
-                <p className="text-[14px] font-mono font-semibold text-on-surface tabular-nums">
-                  {effectiveCount} soal{' '}
-                  {effectiveCount > 0 && (
-                    <span className="font-sans font-normal text-[12px] text-on-surface-variant">
-                      ({shuffle ? 'acak' : 'urut'})
-                    </span>
-                  )}
-                </p>
-              </div>
+          {/* Compact Live Summary Strip */}
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-outline bg-canvas px-3.5 py-2.5 text-[12px] leading-[18px]">
+            <div className="flex items-center gap-2 font-mono font-semibold text-on-surface tabular-nums">
+              <FileText className="w-4 h-4 text-practice shrink-0" aria-hidden="true" />
+              <span>{effectiveCount} soal</span>
+              <span className="text-outline">·</span>
+              <span className="font-sans font-medium text-on-surface-variant">
+                {shuffle ? 'Acak' : 'Berurutan'}
+              </span>
             </div>
-
-            <div className="flex items-start gap-2.5">
-              <ShieldCheck className="w-4 h-4 text-practice shrink-0 mt-0.5" aria-hidden="true" />
-              <div>
-                <p className="text-[12px] font-medium text-on-surface-variant">Batas Maksimal</p>
-                <p className="text-[14px] font-mono font-semibold text-on-surface tabular-nums">
-                  {effectiveMax} soal
-                </p>
-                <p className="text-[11px] leading-[15px] text-on-surface-variant">
-                  {selectedStockCount === 0
-                    ? `Standar SKD maks ${officialMax} soal`
-                    : selectedStockCount > officialMax
-                      ? `Dibatasi standar SKD (dari ${selectedStockCount} stok)`
-                      : `Sesuai stok terpilih (maks SKD ${officialMax})`}
-                </p>
-              </div>
-            </div>
+            <span className="inline-flex items-center gap-1 font-medium text-on-surface-variant">
+              <ShieldCheck className="w-3.5 h-3.5 text-practice shrink-0" aria-hidden="true" />
+              <span>Maks {effectiveMax} soal · Tanpa timer</span>
+            </span>
           </div>
 
           {/* Step 1: Multi-Topic Checklist */}
@@ -214,7 +195,7 @@ export function QuickPracticeModal({
                   Pilih Topik
                 </span>
                 <span className="font-mono text-[12px] text-on-surface-variant tabular-nums">
-                  {selectedTopics.length}/{subjectTopics.length} topik
+                  {selectedTopics.length}/{subjectTopics.length}
                 </span>
               </div>
 
@@ -229,7 +210,7 @@ export function QuickPracticeModal({
             </div>
 
             <fieldset
-              className="max-h-[232px] overflow-y-auto rounded-lg border border-outline bg-surface divide-y divide-outline m-0 p-0"
+              className="rounded-lg border border-outline bg-surface divide-y divide-outline sm:divide-y-0 sm:grid sm:grid-cols-2 sm:gap-px sm:bg-outline m-0 p-0 overflow-hidden"
               aria-label={`Daftar topik ${subject}`}
             >
               {subjectTopics.map((item) => {
@@ -238,8 +219,10 @@ export function QuickPracticeModal({
                 return (
                   <label
                     key={item.topic}
-                    className={`w-full min-h-[46px] px-3.5 py-2.5 flex items-center justify-between gap-3 text-left transition-colors duration-100 ease-out cursor-pointer has-[:disabled]:opacity-50 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-practice has-[:focus-visible]:-outline-offset-2 ${
-                      checked ? 'bg-practice-tint/60 hover:bg-practice-tint' : 'hover:bg-canvas'
+                    className={`w-full min-h-[44px] px-3.5 py-2.5 flex items-center justify-between gap-2.5 text-left transition-colors duration-100 ease-out cursor-pointer has-[:disabled]:opacity-50 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-practice has-[:focus-visible]:-outline-offset-2 ${
+                      checked
+                        ? 'bg-practice-tint/70 hover:bg-practice-tint'
+                        : 'bg-surface hover:bg-canvas'
                     }`}
                   >
                     <input

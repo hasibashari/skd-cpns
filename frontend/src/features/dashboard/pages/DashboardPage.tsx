@@ -1,6 +1,13 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { ArrowRight, CheckCircle2, Clock } from 'lucide-react';
+import {
+  ArrowRight,
+  Brain,
+  Clock,
+  Landmark,
+  Timer,
+  Users,
+} from 'lucide-react';
 import { buttonClasses } from '../../../shared/components/Button';
 import { ErrorAlert } from '../../../shared/components/ErrorAlert';
 import { PreExamModal, type PreExamTarget } from '../../../shared/components/PreExamModal';
@@ -20,16 +27,10 @@ import {
 
 const SUBTEST_ORDER: SubjectCode[] = ['TWK', 'TIU', 'TKP'];
 
-const SUBTEST_NAMES: Record<SubjectCode, string> = {
-  TWK: 'Tes Wawasan Kebangsaan',
-  TIU: 'Tes Intelegensi Umum',
-  TKP: 'Tes Karakteristik Pribadi',
-};
-
-const DEFAULT_OFFICIAL_MAX: Record<SubjectCode, number> = {
-  TWK: 30,
-  TIU: 35,
-  TKP: 45,
+const SUBTEST_ICON: Record<SubjectCode, typeof Landmark> = {
+  TWK: Landmark,
+  TIU: Brain,
+  TKP: Users,
 };
 
 export function DashboardPage() {
@@ -75,18 +76,23 @@ export function DashboardPage() {
     }
   }, [legacyMode, legacySubtest, navigate, setSearchParams]);
 
-  const primarySimulation = useMemo(
-    () => packages.find((p) => p.mode === 'SIMULATION') ?? null,
+  const simulationPackages = useMemo(
+    () => packages.filter((p) => p.mode === 'SIMULATION'),
     [packages]
   );
 
-  const topicsBySubject = useMemo(() => {
-    const grouped: Record<SubjectCode, number> = { TWK: 0, TIU: 0, TKP: 0 };
-    for (const item of topics) {
-      grouped[item.subject] += 1;
-    }
-    return grouped;
-  }, [topics]);
+  const nextSimulation = useMemo(() => {
+    if (simulationPackages.length === 0) return null;
+    const finishedTitles = new Set(
+      sessions
+        .filter((s) => s.mode === 'SIMULATION' && s.status === 'FINISHED')
+        .map((s) => s.title)
+    );
+    return (
+      simulationPackages.find((pkg) => !finishedTitles.has(pkg.title)) ??
+      simulationPackages[0]
+    );
+  }, [simulationPackages, sessions]);
 
   const stockCountBySubject = useMemo(() => {
     const counts: Record<SubjectCode, number> = { TWK: 0, TIU: 0, TKP: 0 };
@@ -106,7 +112,7 @@ export function DashboardPage() {
     [sessions]
   );
 
-  const recentSessions = useMemo(() => sessions.slice(0, 5), [sessions]);
+  const recentSessions = useMemo(() => sessions.slice(0, 4), [sessions]);
 
   const openSimulationPreExam = (pkg: PackageItem) => {
     setStartError(null);
@@ -163,32 +169,39 @@ export function DashboardPage() {
     }
   };
 
-  const simDurationMinutes = primarySimulation?.durationSeconds
-    ? Math.round(primarySimulation.durationSeconds / 60)
+  const simDurationMinutes = nextSimulation?.durationSeconds
+    ? Math.round(nextSimulation.durationSeconds / 60)
     : policy
       ? Math.round(policy.simulation.durationSeconds / 60)
       : 100;
   const simQuestionCount =
-    primarySimulation?.questionCount ?? policy?.simulation.totalQuestions ?? 110;
+    nextSimulation?.questionCount ?? policy?.simulation.totalQuestions ?? 110;
+  const firstName =
+    authMode === 'USER' && user ? user.name.trim().split(/\s+/)[0] : null;
 
   return (
-    <main className="mx-auto w-full max-w-[960px] px-4 md:px-8 py-6 md:py-8 flex flex-col gap-7">
-      {/* Top Bar */}
-      <header className="flex items-center justify-between gap-4 pb-4 border-b border-outline">
-        <h1 className="text-[24px] leading-[32px] tracking-[-0.3px] font-bold text-on-canvas">
-          Beranda
-        </h1>
+    <main className="mx-auto w-full max-w-[960px] px-4 md:px-8 py-5 md:py-7 flex flex-col gap-5 sm:gap-6">
+      {/* Compact Personal Header */}
+      <header className="flex items-center justify-between gap-4">
+        <div className="min-w-0">
+          <h1 className="text-[22px] sm:text-[24px] leading-[28px] sm:leading-[32px] tracking-[-0.3px] font-bold text-on-canvas truncate">
+            {firstName ? `Halo, ${firstName}` : 'Persiapan SKD CPNS'}
+          </h1>
+          <p className="mt-0.5 text-[13px] leading-[18px] text-on-surface-variant">
+            Pilih menu latihan atau mulai simulasi CAT.
+          </p>
+        </div>
 
         {authMode === 'USER' && user ? (
           <Link
             to="/profil"
             aria-label={`Buka profil ${user.name}`}
             title={user.name}
-            className="md:hidden inline-flex items-center gap-2 rounded-full py-1 pl-1 pr-3 border border-outline bg-surface hover:border-primary/60 hover:bg-canvas transition-colors duration-100 ease-out"
+            className="md:hidden inline-flex items-center gap-2 rounded-full py-1 pl-1 pr-3 border border-outline bg-surface hover:border-primary/60 hover:bg-canvas transition-colors duration-100 ease-out shrink-0"
           >
             <UserAvatar name={user.name} size="sm" />
-            <span className="text-[14px] leading-[20px] font-semibold text-on-surface truncate max-w-[120px]">
-              {user.name}
+            <span className="text-[13px] leading-[18px] font-semibold text-on-surface truncate max-w-[100px]">
+              {firstName}
             </span>
           </Link>
         ) : (
@@ -196,10 +209,10 @@ export function DashboardPage() {
             to="/masuk"
             aria-label="Masuk ke akun"
             title="Masuk"
-            className="md:hidden inline-flex items-center gap-2 rounded-full py-1 pl-1 pr-3 border border-outline bg-surface hover:border-primary/60 hover:bg-canvas transition-colors duration-100 ease-out"
+            className="md:hidden inline-flex items-center gap-2 rounded-full py-1 pl-1 pr-3 border border-outline bg-surface hover:border-primary/60 hover:bg-canvas transition-colors duration-100 ease-out shrink-0"
           >
             <UserAvatar size="sm" />
-            <span className="text-[14px] leading-[20px] font-semibold text-on-surface">
+            <span className="text-[13px] leading-[18px] font-semibold text-on-surface">
               Masuk
             </span>
           </Link>
@@ -214,23 +227,23 @@ export function DashboardPage() {
         />
       )}
 
-      {/* Conditional Resume Strip (subtle left-accent bar so Simulation Desk remains dominant) */}
+      {/* Conditional Resume Strip */}
       {activeSession && (
         <section
           aria-label="Lanjutkan sesi"
-          className="rounded-lg border border-outline border-l-4 border-l-warning bg-surface px-4 sm:px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4"
+          className="rounded-xl border border-outline border-l-4 border-l-warning bg-surface px-4 py-3 flex items-center justify-between gap-3"
         >
-          <div className="flex flex-col gap-1 min-w-0">
-            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-0.5">
-              <span className="inline-flex items-center gap-1.5 text-[12px] leading-[16px] font-semibold text-warning shrink-0">
+          <div className="min-w-0 flex flex-col gap-0.5">
+            <div className="flex items-center gap-2 text-[12px] leading-[16px]">
+              <span className="inline-flex items-center gap-1 font-semibold text-warning shrink-0">
                 <Clock className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                Sesi berlangsung
+                Berlangsung
               </span>
-              <span className="font-mono text-[12px] leading-[16px] font-semibold text-on-surface-variant tabular-nums shrink-0">
-                {activeSession.answeredCount}/{activeSession.totalQuestions} dijawab
+              <span className="font-mono font-semibold text-on-surface-variant tabular-nums">
+                {activeSession.answeredCount}/{activeSession.totalQuestions}
               </span>
             </div>
-            <span className="text-[14px] sm:text-[15px] leading-[20px] sm:leading-[22px] font-semibold text-on-surface line-clamp-2 sm:truncate">
+            <span className="text-[14px] leading-[20px] font-semibold text-on-surface truncate">
               {activeSession.title}
             </span>
           </div>
@@ -239,8 +252,8 @@ export function DashboardPage() {
             to={`/ujian/${activeSession.id}`}
             className={buttonClasses({
               variant: 'secondary',
-              size: 'md',
-              className: 'w-full sm:w-auto border-primary/40 text-primary hover:bg-primary-tint shrink-0',
+              size: 'sm',
+              className: 'border-primary/40 text-primary hover:bg-primary-tint shrink-0',
             })}
           >
             Lanjutkan
@@ -248,129 +261,94 @@ export function DashboardPage() {
         </section>
       )}
 
-      {/* Official Timed Simulation Desk (Single Dominant Visual Anchor) */}
+      {/* Quick-Access Menu Grid (Mobile-App Launcher Style) */}
       {catalogLoading ? (
-        <CardSkeleton lines={3} />
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
+          <SkeletonBlock className="h-[104px] rounded-xl" />
+          <SkeletonBlock className="h-[104px] rounded-xl" />
+          <SkeletonBlock className="h-[104px] rounded-xl" />
+          <SkeletonBlock className="h-[104px] rounded-xl" />
+        </div>
       ) : (
-        <section aria-label="Simulasi CAT utama">
-          <article className="rounded-lg border border-exam-navy-border bg-exam-navy text-on-exam-navy p-5 sm:p-7 flex flex-col gap-6">
-            <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-5 sm:gap-8">
-              <div className="flex flex-col gap-2 max-w-xl">
-                <h2 className="text-[22px] sm:text-[26px] leading-[30px] sm:leading-[34px] tracking-[-0.3px] font-bold text-white">
-                  Simulasi CAT SKD
-                </h2>
-                <p className="text-[14px] leading-[22px] text-on-exam-navy-muted">
-                  Ujian resmi Jalur Umum sesuai standar BKN dengan distribusi TWK, TIU, TKP dan
-                  evaluasi ambang batas otomatis.
-                </p>
+        <section aria-label="Menu utama">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
+            <Link
+              to="/simulasi"
+              className="group rounded-xl border border-outline bg-surface p-3 sm:p-4 flex flex-col items-center text-center gap-2 hover:border-practice/50 hover:bg-practice-tint/35 transition-colors duration-100 ease-out"
+            >
+              <span className="w-10 h-10 rounded-xl bg-practice-tint text-practice inline-flex items-center justify-center shrink-0">
+                <Timer className="w-5 h-5" aria-hidden="true" />
+              </span>
+              <div className="min-w-0">
+                <div className="text-[13px] sm:text-[14px] leading-[18px] font-semibold text-on-surface">
+                  Simulasi CAT
+                </div>
+                <div className="mt-0.5 font-mono text-[11px] leading-[15px] text-on-surface-variant tabular-nums">
+                  {simulationPackages.length} Paket
+                </div>
               </div>
+            </Link>
 
-              <div className="shrink-0">
-                {primarySimulation ? (
-                  <button
-                    type="button"
-                    onClick={() => openSimulationPreExam(primarySimulation)}
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-lg bg-white text-exam-navy px-5 py-2.5 min-h-[44px] text-[14px] leading-[20px] font-semibold hover:bg-white/90 transition-colors duration-100 ease-out cursor-pointer whitespace-nowrap"
-                  >
-                    <span>Mulai Simulasi</span>
-                    <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
-                  </button>
-                ) : (
-                  <Link
-                    to="/simulasi"
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-lg bg-white text-exam-navy px-5 py-2.5 min-h-[44px] text-[14px] leading-[20px] font-semibold hover:bg-white/90 transition-colors duration-100 ease-out whitespace-nowrap"
-                  >
-                    <span>Mulai Simulasi</span>
-                    <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
-                  </Link>
-                )}
-              </div>
-            </div>
-
-            <dl className="pt-4 border-t border-exam-navy-border grid grid-cols-2 sm:grid-cols-3 gap-x-4 gap-y-3">
-              <div>
-                <dt className="text-[12px] leading-[16px] text-on-exam-navy-muted">Jumlah Soal</dt>
-                <dd className="mt-0.5 font-mono text-[15px] sm:text-[16px] leading-[22px] font-semibold text-white tabular-nums">
-                  {simQuestionCount} Soal
-                </dd>
-              </div>
-              <div>
-                <dt className="text-[12px] leading-[16px] text-on-exam-navy-muted">Durasi Ujian</dt>
-                <dd className="mt-0.5 font-mono text-[15px] sm:text-[16px] leading-[22px] font-semibold text-white tabular-nums">
-                  {simDurationMinutes} Menit
-                </dd>
-              </div>
-              <div className="col-span-2 sm:col-span-1">
-                <dt className="text-[12px] leading-[16px] text-on-exam-navy-muted">Sistem Waktu</dt>
-                <dd className="mt-0.5 font-mono text-[15px] sm:text-[16px] leading-[22px] font-semibold text-white">
-                  Timer Server
-                </dd>
-              </div>
-            </dl>
-          </article>
-        </section>
-      )}
-
-      {/* Relaxed Untimed Practice: Latihan Cepat (Visually Distinct from Official Simulation) */}
-      {!catalogLoading && !catalogError && (
-        <section aria-label="Latihan Cepat" className="flex flex-col gap-3">
-          <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
-            <div>
-              <h2 className="text-[17px] leading-[24px] font-semibold text-on-surface">
-                Latihan Cepat
-              </h2>
-              <p className="text-[13px] leading-[19px] text-on-surface-variant">
-                Pilih subtes untuk latihan per topik tanpa timer dengan jumlah soal fleksibel.
-              </p>
-            </div>
-          </div>
-
-          <div className="rounded-lg border border-outline bg-surface divide-y divide-outline sm:divide-y-0 sm:divide-x sm:grid sm:grid-cols-3">
             {SUBTEST_ORDER.map((subject) => {
-              const officialMax =
-                policy?.simulation.distribution[subject] ?? DEFAULT_OFFICIAL_MAX[subject];
-              const availableMax = Math.min(officialMax, stockCountBySubject[subject]);
-              const topicCount = topicsBySubject[subject];
-              const practicedCount = practicedTopicsBySubject[subject].size;
-
+              const Icon = SUBTEST_ICON[subject];
               return (
                 <button
                   key={subject}
                   type="button"
                   onClick={() => openQuickPractice(subject)}
-                  className="group w-full h-full text-left p-4 sm:p-5 flex flex-col justify-between gap-4 transition-colors duration-100 ease-out hover:bg-practice-tint/45 cursor-pointer"
+                  className="group rounded-xl border border-outline bg-surface p-3 sm:p-4 flex flex-col items-center text-center gap-2 hover:border-practice/50 hover:bg-practice-tint/35 transition-colors duration-100 ease-out cursor-pointer"
                 >
-                  <div className="flex flex-col gap-1">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono text-[18px] leading-[24px] font-bold text-on-surface group-hover:text-practice transition-colors duration-100 ease-out">
-                        {subject}
-                      </span>
-                      <ArrowRight
-                        className="w-4 h-4 text-on-surface-variant group-hover:text-practice transition-colors duration-100 ease-out shrink-0"
-                        aria-hidden="true"
-                      />
+                  <span className="w-10 h-10 rounded-xl bg-practice-tint text-practice inline-flex items-center justify-center shrink-0">
+                    <Icon className="w-5 h-5" aria-hidden="true" />
+                  </span>
+                  <div className="min-w-0">
+                    <div className="text-[13px] sm:text-[14px] leading-[18px] font-semibold text-on-surface">
+                      {subject}
                     </div>
-                    <span className="text-[13px] leading-[18px] text-on-surface-variant">
-                      {SUBTEST_NAMES[subject]}
-                    </span>
-                  </div>
-
-                  <div className="pt-3 border-t border-outline/70 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[12px] leading-[16px]">
-                    <span className="font-mono font-medium text-on-surface-variant tabular-nums">
-                      {topicCount} topik (maks {availableMax})
-                    </span>
-                    {practicedCount > 0 ? (
-                      <span className="inline-flex items-center gap-1 font-medium text-success whitespace-nowrap">
-                        <CheckCircle2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                        <span>{practicedCount} selesai</span>
-                      </span>
-                    ) : (
-                      <span className="text-on-surface-variant whitespace-nowrap">Tanpa timer</span>
-                    )}
+                    <div className="mt-0.5 font-mono text-[11px] leading-[15px] text-on-surface-variant tabular-nums">
+                      {stockCountBySubject[subject]} Soal
+                    </div>
                   </div>
                 </button>
               );
             })}
+          </div>
+        </section>
+      )}
+
+      {/* Simulasi CAT Primary CTA Banner */}
+      {catalogLoading ? (
+        <CardSkeleton lines={2} />
+      ) : (
+        <section aria-label="Simulasi CAT utama">
+          <div className="rounded-xl border border-exam-navy-border bg-exam-navy text-on-exam-navy px-5 py-5 sm:px-6 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="min-w-0">
+              <h2 className="text-[17px] sm:text-[18px] leading-[24px] font-bold text-white">
+                {nextSimulation ? nextSimulation.title : 'Simulasi CAT SKD'}
+              </h2>
+              <p className="mt-1 text-[13px] leading-[19px] text-on-exam-navy-muted">
+                Uji kesiapan SKD dengan {simQuestionCount} soal dalam {simDurationMinutes} menit.
+              </p>
+            </div>
+
+            {nextSimulation ? (
+              <button
+                type="button"
+                onClick={() => openSimulationPreExam(nextSimulation)}
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-lg bg-white text-exam-navy px-5 py-2.5 min-h-[44px] text-[14px] leading-[20px] font-semibold hover:bg-white/90 transition-colors duration-100 ease-out cursor-pointer shrink-0 whitespace-nowrap"
+              >
+                <span>Mulai Simulasi</span>
+                <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+              </button>
+            ) : (
+              <Link
+                to="/simulasi"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-lg bg-white text-exam-navy px-5 py-2.5 min-h-[44px] text-[14px] leading-[20px] font-semibold hover:bg-white/90 transition-colors duration-100 ease-out shrink-0 whitespace-nowrap"
+              >
+                <span>Pilih Paket Simulasi</span>
+                <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+              </Link>
+            )}
           </div>
         </section>
       )}

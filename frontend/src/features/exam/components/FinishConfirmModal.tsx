@@ -31,7 +31,7 @@ export function FinishConfirmModal({
       onClose={onCancel}
       closeDisabled={finishing}
       footer={
-        <div className="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-2">
+        <div className="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-2.5">
           <Button
             variant="secondary"
             size="md"

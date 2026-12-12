@@ -116,10 +116,10 @@ export function PracticePage() {
       <header className="flex items-center justify-between gap-4 pb-4 border-b border-outline">
         <div className="min-w-0">
           <h1 className="text-[24px] leading-[32px] tracking-[-0.3px] font-bold text-on-canvas">
-            Latihan Soal
+            Bank Soal &amp; Latihan
           </h1>
           <p className="mt-0.5 text-[13px] leading-[18px] text-on-surface-variant">
-            Mode santai tanpa batas waktu dengan pembahasan setiap soal.
+            Latihan terfokus per subtes atau topik tanpa batas waktu dengan pembahasan lengkap.
           </p>
         </div>
 

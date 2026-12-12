@@ -19,17 +19,28 @@ function cloneDefaultBundle(): SeedBundle {
 }
 
 describe('Modular JSON Seed Loader & Validation', () => {
-  it('loads all 110 questions (30 TWK, 35 TIU, 45 TKP), 4 packages, and figural assets from JSON', () => {
+  it('loads all 220 questions (60 TWK, 70 TIU, 90 TKP), 5 packages, and figural assets from JSON', () => {
     const bundle = loadSeedData();
-    assert.equal(bundle.questions.length, 110);
-    assert.equal(ALL_SEED_QUESTIONS.length, 110);
-    assert.equal(bundle.packages.length, 4);
+    assert.equal(bundle.questions.length, 220);
+    assert.equal(ALL_SEED_QUESTIONS.length, 220);
+    assert.equal(bundle.packages.length, 5);
 
     const counts = { TWK: 0, TIU: 0, TKP: 0 };
     for (const q of bundle.questions) {
       counts[q.subject] += 1;
     }
-    assert.deepEqual(counts, { TWK: 30, TIU: 35, TKP: 45 });
+    assert.deepEqual(counts, { TWK: 60, TIU: 70, TKP: 90 });
+
+    const simulationPkgs = bundle.packages.filter((p) => p.mode === 'SIMULATION');
+    assert.equal(simulationPkgs.length, 2);
+    const seenSimSlugs = new Set<string>();
+    for (const pkg of simulationPkgs) {
+      assert.equal(pkg.questionSlugs.length, 110);
+      for (const slug of pkg.questionSlugs) {
+        assert.ok(!seenSimSlugs.has(slug), `Soal simulasi tumpang tindih: ${slug}`);
+        seenSimSlugs.add(slug);
+      }
+    }
 
     const assetQuestions = bundle.questions.filter((q) => q.assetPath !== null && q.assetPath !== undefined);
     assert.equal(assetQuestions.length, 5);
