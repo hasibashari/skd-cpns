@@ -54,6 +54,7 @@ export function DesktopSidebar() {
         {mode === 'USER' && user ? (
           <Link
             to="/profil"
+            aria-current={pathname.startsWith('/profil') ? 'page' : undefined}
             className="flex items-center gap-2.5 rounded-lg p-2 hover:bg-canvas transition-colors duration-100 ease-out"
           >
             <UserAvatar name={user.name} size="sm" />
@@ -69,6 +70,7 @@ export function DesktopSidebar() {
         ) : (
           <Link
             to="/masuk"
+            aria-current={pathname.startsWith('/masuk') ? 'page' : undefined}
             className="flex items-center gap-2.5 rounded-lg p-2 hover:bg-canvas transition-colors duration-100 ease-out"
           >
             <UserAvatar size="sm" />

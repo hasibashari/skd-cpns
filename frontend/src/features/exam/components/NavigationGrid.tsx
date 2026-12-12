@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { Button } from '../../../shared/components/Button';
 import type { OptionKey, SubjectCode } from '../../../shared/types/domain';
 import type { ActiveQuestion } from '../types/exam.types';
 
@@ -179,13 +180,9 @@ export function NavigationGrid({
       </div>
 
       {onOpenFinishModal && (
-        <button
-          type="button"
-          onClick={onOpenFinishModal}
-          className="w-full inline-flex items-center justify-center rounded-lg border border-outline bg-surface text-on-surface px-4 py-2.5 text-[14px] leading-[20px] font-semibold hover:bg-canvas transition-colors duration-100 ease-out cursor-pointer"
-        >
+        <Button variant="secondary" size="md" fullWidth onClick={onOpenFinishModal}>
           Selesai Ujian
-        </button>
+        </Button>
       )}
     </div>
   );

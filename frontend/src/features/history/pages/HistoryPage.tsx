@@ -5,6 +5,7 @@ import { Button, buttonClasses } from '../../../shared/components/Button';
 import { Dialog } from '../../../shared/components/Dialog';
 import { EmptyState } from '../../../shared/components/EmptyState';
 import { ErrorAlert } from '../../../shared/components/ErrorAlert';
+import { PageContainer, PageHeader } from '../../../shared/components/PageContainer';
 import { CardSkeleton } from '../../../shared/components/Skeleton';
 import type { SessionSummary } from '../../../shared/types/domain';
 import { useAuth } from '../../auth';
@@ -43,25 +44,24 @@ export function HistoryPage() {
   };
 
   return (
-    <main className="mx-auto w-full max-w-[960px] px-4 md:px-8 py-6 md:py-8 flex flex-col gap-6">
-      <header className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-outline">
-        <h1 className="text-[24px] leading-[32px] tracking-[-0.3px] font-bold text-on-canvas">
-          Riwayat
-        </h1>
-
-        {sessions.length > 0 && (
-          <Button
-            variant="secondary"
-            size="sm"
-            onClick={() => setDeleteTarget({ kind: 'all' })}
-            disabled={deleting}
-            className="text-on-surface-variant hover:text-error hover:border-error hover:bg-error-tint"
-          >
-            <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>Hapus Semua</span>
-          </Button>
-        )}
-      </header>
+    <PageContainer>
+      <PageHeader
+        title="Riwayat"
+        rightSlot={
+          sessions.length > 0 ? (
+            <Button
+              variant="secondary"
+              size="sm"
+              onClick={() => setDeleteTarget({ kind: 'all' })}
+              disabled={deleting}
+              className="text-on-surface-variant hover:text-error hover:border-error hover:bg-error-tint"
+            >
+              <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Hapus Semua</span>
+            </Button>
+          ) : undefined
+        }
+      />
 
       {actionError && <ErrorAlert message={actionError} />}
 
@@ -124,6 +124,6 @@ export function HistoryPage() {
               : ''}
         </p>
       </Dialog>
-    </main>
+    </PageContainer>
   );
 }

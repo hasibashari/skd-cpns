@@ -1,6 +1,7 @@
 import { ArrowRight, BookOpen, CheckCircle2 } from 'lucide-react';
 import { Button } from '../../../shared/components/Button';
 import { EmptyState } from '../../../shared/components/EmptyState';
+import { SegmentedTabs } from '../../../shared/components/SegmentedTabs';
 import type { SubjectCode } from '../../../shared/types/domain';
 import type { PackageItem, TopicSummary } from '../../packages';
 import type { TopicCompletionFilter } from '../hooks/usePracticeFilter';
@@ -42,31 +43,13 @@ export function PracticeSection({
   return (
     <div className="flex flex-col gap-6">
       {/* Architectural Segmented Tab Bar */}
-      <div
-        role="tablist"
-        aria-label="Filter subtes"
-        className="inline-flex flex-wrap items-center gap-1 rounded-lg border border-outline bg-surface p-1 self-start max-w-full"
-      >
-        {SUBJECT_TABS.map((tab) => {
-          const active = selectedSubject === tab.id;
-          return (
-            <button
-              key={tab.id}
-              role="tab"
-              type="button"
-              aria-selected={active}
-              onClick={() => onSelectSubject(tab.id)}
-              className={`min-h-[36px] rounded-md px-4 py-1.5 text-[13px] leading-[18px] font-semibold whitespace-nowrap transition-colors duration-100 ease-out cursor-pointer ${
-                active
-                  ? 'bg-practice text-on-practice'
-                  : 'text-on-surface-variant hover:text-on-surface hover:bg-canvas'
-              }`}
-            >
-              {tab.label}
-            </button>
-          );
-        })}
-      </div>
+      <SegmentedTabs
+        tabs={SUBJECT_TABS}
+        value={selectedSubject}
+        onChange={onSelectSubject}
+        ariaLabel="Filter subtes"
+        tone="practice"
+      />
 
       {!hasAnyResults ? (
         <EmptyState

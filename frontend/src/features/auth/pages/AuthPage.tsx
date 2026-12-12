@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { ArrowLeft, Eye, EyeOff } from 'lucide-react';
-import { Button } from '../../../shared/components/Button';
+import { Button, buttonClasses } from '../../../shared/components/Button';
 import { ErrorAlert } from '../../../shared/components/ErrorAlert';
+import { SegmentedTabs } from '../../../shared/components/SegmentedTabs';
 import { ApiClientError } from '../../../shared/services/httpClient';
 import { useAuth } from '../hooks/AuthProvider';
 
@@ -34,16 +35,10 @@ export function AuthPage() {
             Akun aktif: <strong className="text-on-surface">{user.name}</strong> ({user.email})
           </p>
           <div className="flex items-center justify-center gap-2 pt-2">
-            <Link
-              to="/"
-              className="inline-flex items-center justify-center rounded-lg bg-primary text-on-primary px-4 py-2 text-[14px] font-semibold hover:bg-primary-hover"
-            >
+            <Link to="/" className={buttonClasses({ variant: 'primary', size: 'md' })}>
               Ke Beranda
             </Link>
-            <Link
-              to="/profil"
-              className="inline-flex items-center justify-center rounded-lg border border-outline bg-surface text-on-surface px-4 py-2 text-[14px] font-semibold hover:bg-canvas"
-            >
+            <Link to="/profil" className={buttonClasses({ variant: 'secondary', size: 'md' })}>
               Profil
             </Link>
           </div>
@@ -95,44 +90,21 @@ export function AuthPage() {
 
       <section className="rounded-lg border border-outline bg-surface p-5 sm:p-6 flex flex-col gap-5">
         {/* Architectural Segmented Switch */}
-        <div
-          role="tablist"
-          aria-label="Pilih masuk atau daftar akun"
-          className="grid grid-cols-2 gap-1 rounded-lg border border-outline bg-canvas p-1"
-        >
-          <button
-            type="button"
-            role="tab"
-            aria-selected={tab === 'login'}
-            onClick={() => {
-              setTab('login');
-              setError(null);
-            }}
-            className={`min-h-[36px] rounded-md py-1.5 text-[13px] leading-[18px] font-semibold transition-colors duration-100 ease-out cursor-pointer ${
-              tab === 'login'
-                ? 'bg-primary text-on-primary'
-                : 'text-on-surface-variant hover:text-on-surface'
-            }`}
-          >
-            Masuk
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={tab === 'register'}
-            onClick={() => {
-              setTab('register');
-              setError(null);
-            }}
-            className={`min-h-[36px] rounded-md py-1.5 text-[13px] leading-[18px] font-semibold transition-colors duration-100 ease-out cursor-pointer ${
-              tab === 'register'
-                ? 'bg-primary text-on-primary'
-                : 'text-on-surface-variant hover:text-on-surface'
-            }`}
-          >
-            Daftar
-          </button>
-        </div>
+        <SegmentedTabs
+          tabs={[
+            { id: 'login', label: 'Masuk' },
+            { id: 'register', label: 'Daftar' },
+          ]}
+          value={tab}
+          onChange={(next) => {
+            setTab(next);
+            setError(null);
+          }}
+          ariaLabel="Pilih masuk atau daftar akun"
+          tone="primary"
+          fullWidth
+          className="bg-canvas"
+        />
 
         <div className="flex flex-col gap-1">
           <h1 className="text-[20px] leading-[28px] tracking-[-0.2px] font-semibold text-on-surface">

@@ -1,4 +1,4 @@
-import { useEffect, type RefObject } from 'react';
+import { useEffect, useRef, type RefObject } from 'react';
 
 const FOCUSABLE_SELECTOR = [
   'a[href]',
@@ -9,9 +9,28 @@ const FOCUSABLE_SELECTOR = [
   '[tabindex]:not([tabindex="-1"])',
 ].join(', ');
 
+let activeLockCount = 0;
+let savedOverflow = '';
+
+function lockBodyScroll() {
+  if (activeLockCount === 0) {
+    savedOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+  }
+  activeLockCount += 1;
+}
+
+function unlockBodyScroll() {
+  activeLockCount = Math.max(0, activeLockCount - 1);
+  if (activeLockCount === 0) {
+    document.body.style.overflow = savedOverflow;
+  }
+}
+
 /**
  * Traps keyboard Tab navigation inside a modal/sheet container while open,
  * moves initial focus inside, and restores focus to the triggering element on close.
+ * Uses a ref for `onEscape` so parent re-renders (e.g. exam timer ticks) never reset focus.
  */
 export function useFocusTrap(
   open: boolean,
@@ -19,6 +38,12 @@ export function useFocusTrap(
   onEscape: () => void,
   escapeDisabled = false
 ) {
+  const onEscapeRef = useRef(onEscape);
+  onEscapeRef.current = onEscape;
+
+  const escapeDisabledRef = useRef(escapeDisabled);
+  escapeDisabledRef.current = escapeDisabled;
+
   useEffect(() => {
     if (!open) return;
 
@@ -39,9 +64,9 @@ export function useFocusTrap(
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        if (!escapeDisabled) {
+        if (!escapeDisabledRef.current) {
           e.preventDefault();
-          onEscape();
+          onEscapeRef.current();
         }
         return;
       }
@@ -73,16 +98,15 @@ export function useFocusTrap(
       }
     };
 
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    lockBodyScroll();
     window.addEventListener('keydown', handleKeyDown);
 
     return () => {
-      document.body.style.overflow = prevOverflow;
+      unlockBodyScroll();
       window.removeEventListener('keydown', handleKeyDown);
       if (previouslyFocused && typeof previouslyFocused.focus === 'function') {
         previouslyFocused.focus();
       }
     };
-  }, [open, containerRef, onEscape, escapeDisabled]);
+  }, [open, containerRef]);
 }

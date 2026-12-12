@@ -1,8 +1,10 @@
+import { useState } from 'react';
 import { CheckCircle2, MinusCircle, XCircle } from 'lucide-react';
 import { useReadingPreference } from '../../../shared/hooks/useReadingPreference';
 import type { ReviewItem } from '../types/review.types';
 
 export function ReviewQuestionCard({ item }: { item: ReviewItem }) {
+  const [imageBroken, setImageBroken] = useState(false);
   const { fontSize } = useReadingPreference();
   const isTkp = item.subject === 'TKP';
 
@@ -85,12 +87,19 @@ export function ReviewQuestionCard({ item }: { item: ReviewItem }) {
       {/* Optional Figural Image */}
       {item.assetPath && (
         <div className="rounded-lg border border-outline bg-canvas/50 p-3 flex justify-center">
-          <img
-            src={item.assetPath}
-            alt={`Ilustrasi soal nomor ${item.number}`}
-            referrerPolicy="no-referrer"
-            className="max-w-full h-auto max-h-72 object-contain"
-          />
+          {imageBroken ? (
+            <div className="py-6 px-4 text-center text-[13px] text-on-surface-variant">
+              Ilustrasi figural gagal dimuat ({item.topic}).
+            </div>
+          ) : (
+            <img
+              src={item.assetPath}
+              alt={`Ilustrasi soal nomor ${item.number}`}
+              referrerPolicy="no-referrer"
+              onError={() => setImageBroken(true)}
+              className="max-w-full h-auto max-h-72 object-contain"
+            />
+          )}
         </div>
       )}
 

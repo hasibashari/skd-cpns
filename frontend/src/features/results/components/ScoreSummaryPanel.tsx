@@ -60,7 +60,7 @@ export function ScoreSummaryPanel({ session }: ScoreSummaryPanelProps) {
         {isSimulation && session.isPassed !== null ? (
           <div
             role="status"
-            className={`inline-flex items-center gap-1.5 text-[13px] leading-[18px] font-semibold whitespace-nowrap ${
+            className={`inline-flex items-center gap-1.5 text-[13px] leading-[18px] font-semibold ${
               session.isPassed ? 'text-success' : 'text-error'
             }`}
           >
@@ -74,7 +74,7 @@ export function ScoreSummaryPanel({ session }: ScoreSummaryPanelProps) {
         ) : (
           <div
             role="status"
-            className="inline-flex items-center gap-1.5 text-[13px] leading-[18px] font-semibold text-practice whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 text-[13px] leading-[18px] font-semibold text-practice"
           >
             <CheckCircle2 className="w-4 h-4 shrink-0" aria-hidden="true" />
             <span>

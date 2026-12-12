@@ -55,18 +55,34 @@ function ReviewNumberGrid({
         })}
       </div>
 
-      <div className="flex items-center justify-between pt-3 border-t border-outline">
+      <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-outline">
         <div className="flex items-center gap-1.5">
-          <span className="inline-block w-3 h-3 rounded-[4px] bg-success-tint border border-success" />
+          <span
+            aria-hidden="true"
+            className="inline-block w-3 h-3 rounded-[4px] bg-success-tint border border-success"
+          />
           <span className="text-[12px] font-medium text-on-surface-variant">Benar</span>
         </div>
         <div className="flex items-center gap-1.5">
-          <span className="inline-block w-3 h-3 rounded-[4px] bg-warning-tint border border-warning" />
+          <span
+            aria-hidden="true"
+            className="inline-block w-3 h-3 rounded-[4px] bg-warning-tint border border-warning"
+          />
           <span className="text-[12px] font-medium text-on-surface-variant">TKP &lt; 5</span>
         </div>
         <div className="flex items-center gap-1.5">
-          <span className="inline-block w-3 h-3 rounded-[4px] bg-error-tint border border-error" />
+          <span
+            aria-hidden="true"
+            className="inline-block w-3 h-3 rounded-[4px] bg-error-tint border border-error"
+          />
           <span className="text-[12px] font-medium text-on-surface-variant">Salah</span>
+        </div>
+        <div className="flex items-center gap-1.5">
+          <span
+            aria-hidden="true"
+            className="inline-block w-3 h-3 rounded-[4px] bg-surface border border-outline"
+          />
+          <span className="text-[12px] font-medium text-on-surface-variant">Kosong</span>
         </div>
       </div>
     </div>

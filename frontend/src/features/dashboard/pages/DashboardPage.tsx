@@ -8,8 +8,9 @@ import {
   Timer,
   Users,
 } from 'lucide-react';
-import { buttonClasses } from '../../../shared/components/Button';
+import { Button, buttonClasses } from '../../../shared/components/Button';
 import { ErrorAlert } from '../../../shared/components/ErrorAlert';
+import { PageContainer } from '../../../shared/components/PageContainer';
 import { PreExamModal, type PreExamTarget } from '../../../shared/components/PreExamModal';
 import { CardSkeleton, SkeletonBlock } from '../../../shared/components/Skeleton';
 import { UserAvatar } from '../../../shared/components/UserAvatar';
@@ -180,11 +181,11 @@ export function DashboardPage() {
     authMode === 'USER' && user ? user.name.trim().split(/\s+/)[0] : null;
 
   return (
-    <main className="mx-auto w-full max-w-[960px] px-4 md:px-8 py-5 md:py-7 flex flex-col gap-5 sm:gap-6">
+    <PageContainer>
       {/* Compact Personal Header */}
       <header className="flex items-center justify-between gap-4">
         <div className="min-w-0">
-          <h1 className="text-[22px] sm:text-[24px] leading-[28px] sm:leading-[32px] tracking-[-0.3px] font-bold text-on-canvas truncate">
+          <h1 className="text-[24px] leading-[32px] tracking-[-0.3px] font-bold text-on-canvas truncate">
             {firstName ? `Halo, ${firstName}` : 'Persiapan SKD CPNS'}
           </h1>
           <p className="mt-0.5 text-[13px] leading-[18px] text-on-surface-variant">
@@ -274,9 +275,9 @@ export function DashboardPage() {
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
             <Link
               to="/simulasi"
-              className="group rounded-xl border border-outline bg-surface p-3 sm:p-4 flex flex-col items-center text-center gap-2 hover:border-practice/50 hover:bg-practice-tint/35 transition-colors duration-100 ease-out"
+              className="group rounded-xl border border-outline bg-surface p-3 sm:p-4 flex flex-col items-center text-center gap-2 hover:border-primary/50 hover:bg-primary-tint/35 transition-colors duration-100 ease-out"
             >
-              <span className="w-10 h-10 rounded-xl bg-practice-tint text-practice inline-flex items-center justify-center shrink-0">
+              <span className="w-10 h-10 rounded-xl bg-primary-tint text-primary inline-flex items-center justify-center shrink-0">
                 <Timer className="w-5 h-5" aria-hidden="true" />
               </span>
               <div className="min-w-0">
@@ -332,18 +333,23 @@ export function DashboardPage() {
             </div>
 
             {nextSimulation ? (
-              <button
-                type="button"
+              <Button
+                variant="inverse"
+                size="lg"
                 onClick={() => openSimulationPreExam(nextSimulation)}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-lg bg-white text-exam-navy px-5 py-2.5 min-h-[44px] text-[14px] leading-[20px] font-semibold hover:bg-white/90 transition-colors duration-100 ease-out cursor-pointer shrink-0 whitespace-nowrap"
+                className="w-full sm:w-auto shrink-0"
               >
                 <span>Mulai Simulasi</span>
                 <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
-              </button>
+              </Button>
             ) : (
               <Link
                 to="/simulasi"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-lg bg-white text-exam-navy px-5 py-2.5 min-h-[44px] text-[14px] leading-[20px] font-semibold hover:bg-white/90 transition-colors duration-100 ease-out shrink-0 whitespace-nowrap"
+                className={buttonClasses({
+                  variant: 'inverse',
+                  size: 'lg',
+                  className: 'w-full sm:w-auto shrink-0',
+                })}
               >
                 <span>Pilih Paket Simulasi</span>
                 <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -447,6 +453,6 @@ export function DashboardPage() {
         onClose={() => setQuickPracticeSubject(null)}
         onStart={(payload) => void handleStartQuickPractice(payload)}
       />
-    </main>
+    </PageContainer>
   );
 }

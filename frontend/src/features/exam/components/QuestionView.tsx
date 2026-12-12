@@ -211,41 +211,31 @@ export function QuestionView({
         )}
 
         {/* Bottom Action Bar */}
-        <footer className="pt-4 border-t border-outline flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-4">
-          <div className="flex items-center justify-between sm:justify-start gap-2">
-            <button
-              type="button"
-              onClick={onToggleFlag}
-              aria-pressed={isFlagged}
-              className={`inline-flex items-center justify-center gap-1.5 sm:gap-2 min-h-[42px] rounded-lg border px-3 sm:px-4 py-2 text-[13px] sm:text-[14px] leading-[18px] sm:leading-[20px] font-semibold transition-colors duration-100 ease-out cursor-pointer whitespace-nowrap ${
-                isFlagged
-                  ? 'border-warning bg-warning-tint text-on-warning-tint'
-                  : 'border-outline bg-surface text-on-surface-variant hover:bg-canvas hover:text-on-surface'
-              }`}
-            >
-              <Flag className="w-4 h-4 shrink-0" aria-hidden="true" />
-              <span>Ragu-ragu</span>
-            </button>
+        <footer className="pt-4 border-t border-outline flex flex-wrap items-center justify-between gap-2.5 sm:gap-4">
+          <button
+            type="button"
+            onClick={onToggleFlag}
+            aria-pressed={isFlagged}
+            className={`order-1 inline-flex items-center justify-center gap-1.5 sm:gap-2 min-h-[42px] rounded-lg border px-3 sm:px-4 py-2 text-[13px] sm:text-[14px] leading-[18px] sm:leading-[20px] font-semibold transition-colors duration-100 ease-out cursor-pointer whitespace-nowrap ${
+              isFlagged
+                ? 'border-warning bg-warning-tint text-on-warning-tint'
+                : 'border-outline bg-surface text-on-surface-variant hover:bg-canvas hover:text-on-surface'
+            }`}
+          >
+            <Flag className="w-4 h-4 shrink-0" aria-hidden="true" />
+            <span>Ragu-ragu</span>
+          </button>
 
-            <button
-              type="button"
+          <div className="order-2 sm:order-2 flex items-center gap-2 w-full sm:w-auto sm:ml-auto justify-between sm:justify-end">
+            <Button
+              variant="secondary"
+              size="md"
               onClick={onPrev}
               disabled={currentIndex === 0}
-              className="sm:hidden inline-flex items-center justify-center min-h-[42px] rounded-lg border border-outline bg-surface text-on-surface px-3.5 py-2 text-[14px] leading-[20px] font-semibold hover:bg-canvas disabled:opacity-45 disabled:cursor-not-allowed transition-colors duration-100 ease-out cursor-pointer"
+              className="shrink-0"
             >
               Sebelumnya
-            </button>
-          </div>
-
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={onPrev}
-              disabled={currentIndex === 0}
-              className="hidden sm:inline-flex items-center justify-center min-h-[42px] rounded-lg border border-outline bg-surface text-on-surface px-4 py-2 text-[14px] leading-[20px] font-semibold hover:bg-canvas disabled:opacity-45 disabled:cursor-not-allowed transition-colors duration-100 ease-out cursor-pointer"
-            >
-              Sebelumnya
-            </button>
+            </Button>
 
             <Button
               variant={draftOptionId !== null ? 'primary' : 'secondary'}
@@ -253,7 +243,7 @@ export function QuestionView({
               loading={saving}
               disabled={draftOptionId === null && currentIndex >= totalQuestions - 1}
               onClick={onSaveAndContinue}
-              className="w-full sm:w-auto"
+              className="flex-1 sm:flex-initial sm:w-auto"
             >
               {draftOptionId !== null
                 ? currentIndex < totalQuestions - 1

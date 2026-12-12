@@ -1,13 +1,12 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Check, CheckCircle2, FileText, ShieldCheck, Shuffle } from 'lucide-react';
+import { Check, CheckCircle2, FileText, ShieldCheck } from 'lucide-react';
 import { BottomSheet } from '../../../shared/components/BottomSheet';
 import { Button } from '../../../shared/components/Button';
 import { ErrorAlert } from '../../../shared/components/ErrorAlert';
+import { PracticeOrderSelector } from '../../../shared/components/PracticeOrderSelector';
+import { QuestionCountSelector } from '../../../shared/components/QuestionCountSelector';
 import type { PolicyConfig, SubjectCode } from '../../../shared/types/domain';
-import {
-  DEFAULT_PRACTICE_SHUFFLE,
-  PRACTICE_ORDER_OPTIONS,
-} from '../../../shared/utils/practiceProgress';
+import { DEFAULT_PRACTICE_SHUFFLE } from '../../../shared/utils/practiceProgress';
 import type { TopicSummary } from '../../packages';
 
 export interface QuickPracticeStartPayload {
@@ -40,13 +39,6 @@ const DEFAULT_OFFICIAL_MAX: Record<SubjectCode, number> = {
   TKP: 45,
 };
 
-function buildCountPresets(effectiveMax: number): Array<number | null> {
-  if (effectiveMax <= 1) return effectiveMax === 1 ? [null] : [];
-  const candidates = effectiveMax <= 5 ? [3] : [5, 10, 15, 20, 30];
-  const valid = candidates.filter((n) => n < effectiveMax);
-  return [...valid, null];
-}
-
 export function QuickPracticeModal({
   subject,
   topics,
@@ -63,13 +55,12 @@ export function QuickPracticeModal({
   );
 
   const [selectedTopics, setSelectedTopics] = useState<string[]>([]);
-  const [selectedLimit, setSelectedLimit] = useState<number | null>(null);
+  const [selectedCount, setSelectedCount] = useState<number | null>(null);
   const [shuffle, setShuffle] = useState<boolean>(DEFAULT_PRACTICE_SHUFFLE);
 
   useEffect(() => {
     if (!subject) return;
     setSelectedTopics(subjectTopics.map((t) => t.topic));
-    setSelectedLimit(null);
     setShuffle(DEFAULT_PRACTICE_SHUFFLE);
   }, [subject, subjectTopics]);
 
@@ -90,21 +81,7 @@ export function QuickPracticeModal({
 
   // Rule: min(official SKD subtest cap, selected stock)
   const effectiveMax = Math.min(officialMax, selectedStockCount);
-
-  useEffect(() => {
-    if (selectedLimit !== null && selectedLimit >= effectiveMax) {
-      setSelectedLimit(null);
-    }
-  }, [selectedLimit, effectiveMax]);
-
-  const countPresets = useMemo(() => buildCountPresets(effectiveMax), [effectiveMax]);
-
-  const effectiveCount =
-    effectiveMax === 0
-      ? 0
-      : selectedLimit !== null
-        ? Math.min(selectedLimit, effectiveMax)
-        : effectiveMax;
+  const effectiveCount = effectiveMax > 0 && selectedCount !== null ? selectedCount : 0;
 
   const allSelected =
     subjectTopics.length > 0 && selectedTopics.length === subjectTopics.length;
@@ -124,11 +101,11 @@ export function QuickPracticeModal({
   };
 
   const handleConfirm = () => {
-    if (!subject || selectedTopics.length === 0 || effectiveCount === 0) return;
+    if (!subject || selectedTopics.length === 0 || effectiveCount <= 0) return;
     onStart({
       subject,
       topics: allSelected ? null : selectedTopics,
-      limit: selectedLimit,
+      limit: effectiveCount,
       shuffle,
     });
   };
@@ -153,12 +130,12 @@ export function QuickPracticeModal({
             Batal
           </Button>
           <Button
-            variant="primary"
+            variant="practice"
             size="md"
             loading={starting}
             disabled={starting || selectedTopics.length === 0 || effectiveCount === 0}
             onClick={handleConfirm}
-            className="w-full sm:w-auto bg-practice hover:bg-practice-hover"
+            className="w-full sm:w-auto"
           >
             {starting
               ? 'Menyiapkan...'
@@ -272,90 +249,21 @@ export function QuickPracticeModal({
             )}
           </div>
 
-          {/* Step 2: Question Limit & Ordering (Native Radios) */}
+          {/* Step 2: Question Limit & Ordering */}
           <div className="space-y-4 rounded-lg border border-outline bg-canvas p-4">
-            {countPresets.length > 0 && (
-              <fieldset className="space-y-2 border-0 p-0 m-0">
-                <div className="flex items-center justify-between gap-2">
-                  <legend className="text-[13px] leading-[18px] font-semibold text-on-surface">
-                    Jumlah Soal
-                  </legend>
-                  <span className="font-mono text-[12px] text-on-surface-variant tabular-nums">
-                    Maks {effectiveMax} soal
-                  </span>
-                </div>
+            <QuestionCountSelector
+              legend="Jumlah Soal"
+              maxCount={effectiveMax}
+              resetKey={subject ?? ''}
+              disabled={starting || effectiveMax === 0}
+              onChange={setSelectedCount}
+            />
 
-                <div className="flex flex-wrap items-center gap-2">
-                  {countPresets.map((opt) => {
-                    const active = selectedLimit === opt;
-                    const maxLabel =
-                      selectedStockCount > officialMax
-                        ? `Maks (${effectiveMax})`
-                        : `Semua (${effectiveMax})`;
-                    const label = opt === null ? maxLabel : `${opt} Soal`;
-                    return (
-                      <label
-                        key={opt === null ? 'max' : opt}
-                        className={`inline-flex items-center justify-center min-h-[40px] px-3.5 py-1.5 rounded-lg border text-[13px] leading-[18px] font-medium font-mono tabular-nums whitespace-nowrap transition-colors duration-100 ease-out cursor-pointer has-[:disabled]:opacity-50 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-practice has-[:focus-visible]:outline-offset-2 ${
-                          active
-                            ? 'border-practice bg-practice text-on-practice'
-                            : 'border-outline bg-surface text-on-surface hover:border-on-surface-variant/40'
-                        }`}
-                      >
-                        <input
-                          type="radio"
-                          name="quick-practice-limit"
-                          value={opt === null ? 'max' : String(opt)}
-                          checked={active}
-                          disabled={starting}
-                          onChange={() => setSelectedLimit(opt)}
-                          className="sr-only"
-                        />
-                        {label}
-                      </label>
-                    );
-                  })}
-                </div>
-              </fieldset>
-            )}
-
-            <fieldset className="space-y-2 border-0 p-0 m-0">
-              <legend className="flex items-center gap-1.5 text-[13px] leading-[18px] font-semibold text-on-surface">
-                <Shuffle className="w-3.5 h-3.5 text-practice shrink-0" aria-hidden="true" />
-                <span>Urutan Soal</span>
-              </legend>
-              <div className="grid grid-cols-2 gap-2">
-                {PRACTICE_ORDER_OPTIONS.map((item) => {
-                  const active = shuffle === item.value;
-                  return (
-                    <label
-                      key={String(item.value)}
-                      className={`min-h-[44px] px-3 py-2 rounded-lg border text-left transition-colors duration-100 ease-out cursor-pointer has-[:disabled]:opacity-50 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-practice has-[:focus-visible]:outline-offset-2 ${
-                        active
-                          ? 'border-practice bg-practice-tint text-on-surface'
-                          : 'border-outline bg-surface text-on-surface hover:border-on-surface-variant/40'
-                      }`}
-                    >
-                      <input
-                        type="radio"
-                        name="quick-practice-order"
-                        value={String(item.value)}
-                        checked={active}
-                        disabled={starting}
-                        onChange={() => setShuffle(item.value)}
-                        className="sr-only"
-                      />
-                      <span className="block text-[13px] leading-[18px] font-semibold">
-                        {item.label}
-                      </span>
-                      <span className="block text-[11px] leading-[15px] text-on-surface-variant">
-                        {item.desc}
-                      </span>
-                    </label>
-                  );
-                })}
-              </div>
-            </fieldset>
+            <PracticeOrderSelector
+              value={shuffle}
+              disabled={starting}
+              onChange={setShuffle}
+            />
           </div>
 
           {error && <ErrorAlert message={error} />}

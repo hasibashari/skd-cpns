@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { ErrorAlert } from '../../../shared/components/ErrorAlert';
+import { PageContainer, PageHeader } from '../../../shared/components/PageContainer';
 import {
   PreExamModal,
   type PreExamStartOptions,
@@ -111,34 +112,28 @@ export function PracticePage() {
   };
 
   return (
-    <main className="mx-auto w-full max-w-[960px] px-4 md:px-8 py-6 md:py-8 flex flex-col gap-6">
-      {/* Inline Header */}
-      <header className="flex items-center justify-between gap-4 pb-4 border-b border-outline">
-        <div className="min-w-0">
-          <h1 className="text-[24px] leading-[32px] tracking-[-0.3px] font-bold text-on-canvas">
-            Bank Soal &amp; Latihan
-          </h1>
-          <p className="mt-0.5 text-[13px] leading-[18px] text-on-surface-variant">
-            Latihan terfokus per subtes atau topik tanpa batas waktu dengan pembahasan lengkap.
-          </p>
-        </div>
-
-        <div className="shrink-0">
-          <label htmlFor="topic-filter" className="sr-only">
-            Filter status topik
-          </label>
-          <select
-            id="topic-filter"
-            value={completionFilter}
-            onChange={(e) => setCompletionFilter(e.target.value as TopicCompletionFilter)}
-            className="min-h-[40px] rounded-lg border border-outline bg-surface text-on-surface text-[13px] leading-[18px] font-medium py-2 pl-3 pr-8 focus:border-practice focus:outline-none cursor-pointer"
-          >
-            <option value="all">Semua Topik</option>
-            <option value="unfinished">Belum Dikerjakan</option>
-            <option value="done">Sudah Dikerjakan</option>
-          </select>
-        </div>
-      </header>
+    <PageContainer>
+      <PageHeader
+        title="Bank Soal & Latihan"
+        subtitle="Latihan terfokus per subtes atau topik tanpa batas waktu dengan pembahasan lengkap."
+        rightSlot={
+          <div>
+            <label htmlFor="topic-filter" className="sr-only">
+              Filter status topik
+            </label>
+            <select
+              id="topic-filter"
+              value={completionFilter}
+              onChange={(e) => setCompletionFilter(e.target.value as TopicCompletionFilter)}
+              className="min-h-[40px] rounded-lg border border-outline bg-surface text-on-surface text-[13px] leading-[18px] font-medium py-2 pl-3 pr-8 focus:border-practice focus:outline-none cursor-pointer"
+            >
+              <option value="all">Semua Topik</option>
+              <option value="unfinished">Belum Dikerjakan</option>
+              <option value="done">Sudah Dikerjakan</option>
+            </select>
+          </div>
+        }
+      />
 
       {loading ? (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -175,6 +170,6 @@ export function PracticePage() {
         onClose={() => setPreExamTarget(null)}
         onStart={(options) => void handleStartExam(options)}
       />
-    </main>
+    </PageContainer>
   );
 }

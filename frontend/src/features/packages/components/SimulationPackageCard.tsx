@@ -1,4 +1,5 @@
 import { ArrowRight } from 'lucide-react';
+import { Button } from '../../../shared/components/Button';
 import type { PackageItem } from '../types/packages.types';
 
 export interface PackageAttemptStats {
@@ -42,23 +43,25 @@ export function SimulationPackageCard({
       </div>
 
       {isResumable && stats?.inProgressSessionId ? (
-        <button
-          type="button"
+        <Button
+          variant="exam"
+          size="md"
           onClick={() => onResume?.(stats.inProgressSessionId!)}
-          className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 rounded-lg bg-exam-navy text-white px-4 py-2 min-h-[40px] text-[13px] leading-[18px] font-semibold hover:bg-exam-navy/90 transition-colors duration-100 ease-out cursor-pointer shrink-0 whitespace-nowrap"
+          className="w-full sm:w-auto shrink-0"
         >
           <span>Lanjutkan</span>
           <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
-        </button>
+        </Button>
       ) : (
-        <button
-          type="button"
+        <Button
+          variant="exam"
+          size="md"
           onClick={() => onSelect(pkg)}
-          className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 rounded-lg bg-exam-navy text-white px-4 py-2 min-h-[40px] text-[13px] leading-[18px] font-semibold hover:bg-exam-navy/90 transition-colors duration-100 ease-out cursor-pointer shrink-0 whitespace-nowrap"
+          className="w-full sm:w-auto shrink-0"
         >
           <span>{hasAttempts ? 'Ulangi' : 'Mulai'}</span>
           <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
-        </button>
+        </Button>
       )}
     </article>
   );

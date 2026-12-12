@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Check, ChevronRight, Info, LogOut } from 'lucide-react';
 import { Button, buttonClasses } from '../../../shared/components/Button';
+import { PageContainer, PageHeader } from '../../../shared/components/PageContainer';
 import { UserAvatar } from '../../../shared/components/UserAvatar';
 import { useReadingPreference } from '../../../shared/hooks/useReadingPreference';
 import { AboutAppSheet } from '../components/AboutAppSheet';
@@ -25,12 +26,8 @@ export function ProfilePage() {
   };
 
   return (
-    <main className="mx-auto w-full max-w-[960px] px-4 md:px-8 py-6 md:py-8 flex flex-col gap-6">
-      <header className="flex items-center justify-between gap-4 pb-4 border-b border-outline">
-        <h1 className="text-[24px] leading-[32px] tracking-[-0.3px] font-bold text-on-canvas">
-          Profil
-        </h1>
-      </header>
+    <PageContainer>
+      <PageHeader title="Profil" />
 
       {/* Account / Guest Card */}
       <section className="rounded-lg border border-outline bg-surface p-5 sm:p-6 flex flex-col gap-5">
@@ -168,6 +165,6 @@ export function ProfilePage() {
       </section>
 
       <AboutAppSheet open={aboutOpen} onClose={() => setAboutOpen(false)} />
-    </main>
+    </PageContainer>
   );
 }

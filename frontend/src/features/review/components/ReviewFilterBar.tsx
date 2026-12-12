@@ -1,4 +1,5 @@
 import { LayoutGrid } from 'lucide-react';
+import { SegmentedTabs } from '../../../shared/components/SegmentedTabs';
 import type { SubjectCode } from '../../../shared/types/domain';
 
 interface ReviewFilterBarProps {
@@ -26,33 +27,17 @@ export function ReviewFilterBar({
   }
 
   return (
-    <div className="sticky top-0 z-20 bg-canvas/95 backdrop-blur-xs py-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+    <div className="sticky top-0 z-20 bg-canvas/95 backdrop-blur-xs py-2.5 border-b border-outline/60 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
       {showTabs && (
-        <div
-          role="tablist"
-          aria-label="Filter subtes pembahasan"
-          className="grid grid-cols-3 sm:inline-flex items-center gap-1 rounded-lg border border-outline bg-surface p-1 w-full sm:w-auto"
-        >
-          {availableSubjects.map((subject) => {
-            const active = subjectFilter === subject;
-            return (
-              <button
-                key={subject}
-                role="tab"
-                type="button"
-                aria-selected={active}
-                onClick={() => onSubjectFilterChange(subject)}
-                className={`min-h-[38px] rounded-md px-3 sm:px-4 py-1.5 text-[13px] leading-[18px] font-semibold whitespace-nowrap transition-colors duration-100 ease-out cursor-pointer inline-flex items-center justify-center ${
-                  active
-                    ? 'bg-primary text-on-primary'
-                    : 'text-on-surface-variant hover:text-on-surface hover:bg-canvas'
-                }`}
-              >
-                {subject}
-              </button>
-            );
-          })}
-        </div>
+        <SegmentedTabs
+          tabs={availableSubjects.map((s) => ({ id: s, label: s }))}
+          value={subjectFilter}
+          onChange={onSubjectFilterChange}
+          ariaLabel="Filter subtes pembahasan"
+          tone="primary"
+          fullWidth
+          className="w-full sm:w-auto sm:inline-flex"
+        />
       )}
 
       {showNavigator && (

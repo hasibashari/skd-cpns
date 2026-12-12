@@ -1,13 +1,12 @@
-import { useEffect, useMemo, useState } from 'react';
-import { Clock, FileText, ShieldCheck, Shuffle } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Clock, FileText, ShieldCheck } from 'lucide-react';
 import type { PolicyConfig, SubjectCode } from '../types/domain';
-import {
-  DEFAULT_PRACTICE_SHUFFLE,
-  PRACTICE_ORDER_OPTIONS,
-} from '../utils/practiceProgress';
+import { DEFAULT_PRACTICE_SHUFFLE } from '../utils/practiceProgress';
 import { BottomSheet } from './BottomSheet';
 import { Button } from './Button';
 import { ErrorAlert } from './ErrorAlert';
+import { PracticeOrderSelector } from './PracticeOrderSelector';
+import { QuestionCountSelector } from './QuestionCountSelector';
 
 export interface PreExamTarget {
   title: string;
@@ -34,13 +33,6 @@ interface PreExamModalProps {
   onStart: (options?: PreExamStartOptions) => void;
 }
 
-function buildDrillCountOptions(totalAvailable: number): Array<number | null> {
-  if (totalAvailable <= 1) return [null];
-  const basePresets = totalAvailable <= 5 ? [3] : [5, 10, 20];
-  const validPresets = basePresets.filter((n) => n < totalAvailable);
-  return [...validPresets, null];
-}
-
 export function PreExamModal({
   target,
   policy,
@@ -53,14 +45,8 @@ export function PreExamModal({
   const [shuffle, setShuffle] = useState<boolean>(DEFAULT_PRACTICE_SHUFFLE);
 
   useEffect(() => {
-    setSelectedLimit(null);
     setShuffle(DEFAULT_PRACTICE_SHUFFLE);
   }, [target?.title, target?.mode, target?.questionCount, target?.subject, target?.topic]);
-
-  const countOptions = useMemo(
-    () => (target && target.mode === 'PRACTICE' ? buildDrillCountOptions(target.questionCount) : []),
-    [target]
-  );
 
   const durationMinutes =
     target && target.durationSeconds !== null
@@ -68,14 +54,20 @@ export function PreExamModal({
       : null;
 
   const isPractice = target?.mode === 'PRACTICE';
+  const practiceMaxCount = target
+    ? target.subject && policy
+      ? Math.min(policy.simulation.distribution[target.subject], target.questionCount)
+      : target.questionCount
+    : 0;
   const effectiveQuestionCount = target
-    ? isPractice && selectedLimit !== null
-      ? Math.min(selectedLimit, target.questionCount)
+    ? isPractice
+      ? (selectedLimit ?? 0)
       : target.questionCount
     : 0;
 
   const handleConfirmStart = () => {
     if (isPractice) {
+      if (!selectedLimit || selectedLimit < 1) return;
       onStart({ limit: selectedLimit, shuffle });
       return;
     }
@@ -106,13 +98,12 @@ export function PreExamModal({
             Batal
           </Button>
           <Button
-            variant="primary"
+            variant={isPractice ? 'practice' : 'primary'}
             size="md"
             loading={starting}
+            disabled={starting || (isPractice && (!selectedLimit || selectedLimit < 1))}
             onClick={handleConfirmStart}
-            className={`w-full sm:w-auto ${
-              isPractice ? 'bg-practice hover:bg-practice-hover' : ''
-            }`}
+            className="w-full sm:w-auto"
           >
             {starting ? 'Menyiapkan...' : isPractice ? 'Mulai Latihan' : 'Mulai Ujian'}
           </Button>
@@ -149,86 +140,22 @@ export function PreExamModal({
             </div>
           </div>
 
-          {/* Drill Customization Controls (PRACTICE mode only — Native Radios) */}
+          {/* Drill Customization Controls (PRACTICE mode only) */}
           {isPractice && (
             <div className="space-y-4 rounded-lg border border-outline bg-canvas p-4">
-              {countOptions.length > 1 && (
-                <fieldset className="space-y-2 border-0 p-0 m-0">
-                  <div className="flex items-center justify-between gap-2">
-                    <legend className="text-[13px] leading-[18px] font-semibold text-on-surface">
-                      Jumlah Soal Drill
-                    </legend>
-                    <span className="font-mono text-[12px] text-on-surface-variant tabular-nums">
-                      Tersedia {target.questionCount} soal
-                    </span>
-                  </div>
-                  <div className="flex flex-wrap items-center gap-2">
-                    {countOptions.map((opt) => {
-                      const active = selectedLimit === opt;
-                      const label = opt === null ? `Semua (${target.questionCount})` : `${opt} Soal`;
-                      return (
-                        <label
-                          key={opt === null ? 'all' : opt}
-                          className={`inline-flex items-center justify-center min-h-[40px] px-3.5 py-1.5 rounded-lg border text-[13px] leading-[18px] font-medium font-mono tabular-nums whitespace-nowrap transition-colors duration-100 ease-out cursor-pointer has-[:disabled]:opacity-50 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-practice has-[:focus-visible]:outline-offset-2 ${
-                            active
-                              ? 'border-practice bg-practice text-on-practice'
-                              : 'border-outline bg-surface text-on-surface hover:border-on-surface-variant/40'
-                          }`}
-                        >
-                          <input
-                            type="radio"
-                            name="pre-exam-limit"
-                            value={opt === null ? 'all' : String(opt)}
-                            checked={active}
-                            disabled={starting}
-                            onChange={() => setSelectedLimit(opt)}
-                            className="sr-only"
-                          />
-                          {label}
-                        </label>
-                      );
-                    })}
-                  </div>
-                </fieldset>
-              )}
+              <QuestionCountSelector
+                legend="Jumlah Soal"
+                maxCount={practiceMaxCount}
+                resetKey={`${target?.title ?? ''}:${target?.subject ?? ''}:${target?.topic ?? ''}`}
+                disabled={starting || practiceMaxCount === 0}
+                onChange={setSelectedLimit}
+              />
 
-              <fieldset className="space-y-2 border-0 p-0 m-0">
-                <legend className="flex items-center gap-1.5 text-[13px] leading-[18px] font-semibold text-on-surface">
-                  <Shuffle className="w-3.5 h-3.5 text-practice shrink-0" aria-hidden="true" />
-                  <span>Urutan Soal</span>
-                </legend>
-                <div className="grid grid-cols-2 gap-2">
-                  {PRACTICE_ORDER_OPTIONS.map((item) => {
-                    const active = shuffle === item.value;
-                    return (
-                      <label
-                        key={String(item.value)}
-                        className={`min-h-[44px] px-3 py-2 rounded-lg border text-left transition-colors duration-100 ease-out cursor-pointer has-[:disabled]:opacity-50 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-practice has-[:focus-visible]:outline-offset-2 ${
-                          active
-                            ? 'border-practice bg-practice-tint text-on-surface'
-                            : 'border-outline bg-surface text-on-surface hover:border-on-surface-variant/40'
-                        }`}
-                      >
-                        <input
-                          type="radio"
-                          name="pre-exam-order"
-                          value={String(item.value)}
-                          checked={active}
-                          disabled={starting}
-                          onChange={() => setShuffle(item.value)}
-                          className="sr-only"
-                        />
-                        <span className="block text-[13px] leading-[18px] font-semibold">
-                          {item.label}
-                        </span>
-                        <span className="block text-[11px] leading-[15px] text-on-surface-variant">
-                          {item.desc}
-                        </span>
-                      </label>
-                    );
-                  })}
-                </div>
-              </fieldset>
+              <PracticeOrderSelector
+                value={shuffle}
+                disabled={starting}
+                onChange={setShuffle}
+              />
             </div>
           )}
 

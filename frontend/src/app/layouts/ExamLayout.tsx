@@ -7,7 +7,7 @@ import { Outlet } from 'react-router-dom';
  */
 export function ExamLayout() {
   return (
-    <div className="min-h-screen bg-canvas text-ink-900 flex flex-col">
+    <div className="min-h-screen bg-canvas text-on-canvas flex flex-col">
       <Outlet />
     </div>
   );
